@@ -40,14 +40,14 @@
                             <div class="special-order-card-item">
                                 <div
                                     class="special-order-card-img-wrapper d-flex justify-content-between align-items-center">
-                                    <img src="{{ asset($item->image) }}" alt="">
+                                    <img src="{{ asset($item->image ?? '') }}" alt="">
                                     <img src="{{ asset('frontend/assets/images/Arrow.png') }}" alt="">
                                 </div>
                                 <h3 class="common-para fw-700">
-                                    {{ $item->title }}
+                                    {{ $item->title ?? '' }}
                                 </h3>
                                 <p class="common-para">
-                                    {{ $item->description }}
+                                    {!! $item->description ?? '' !!}
                                 </p>
                             </div>
                         @endforeach

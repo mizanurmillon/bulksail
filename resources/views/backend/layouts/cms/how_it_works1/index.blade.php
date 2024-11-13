@@ -11,6 +11,40 @@
         .ck-editor__editable_inline {
             min-height: 150px;
         }
+
+        .dropify-wrapper {
+            background-color: #f5f8fa;
+            /* Light background */
+            border: 2px dashed #007bff;
+            /* Custom border */
+            border-radius: 15px;
+            /* Rounded corners */
+            transition: all 0.3s ease;
+        }
+
+        .dropify-wrapper:hover {
+            border-color: #0056b3;
+            /* Darker border on hover */
+            background-color: #e6f7ff;
+            /* Change background on hover */
+        }
+
+        .dropify-wrapper .dropify-message {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+        }
+
+        .dropify-wrapper .dropify-message p {
+            font-size: 18px;
+            /* Larger font */
+            margin: 10px 0;
+        }
+
+        .dropify-wrapper .dropify-preview .dropify-render img {
+            max-width: 100%;
+            /* Responsive image */
+            border-radius: 10px;
+        }
     </style>
 @endpush
 
@@ -20,11 +54,11 @@
 
         <div class="card">
             <div class="card-header d-flex justify-content-between">
-                <h3 class="card-title">Update How It Works</h3>
+                <h3 class="card-title">Update How It Works section 1</h3>
             </div>
 
             <div class="card-body">
-                <form method="post" action="{{ route('howItWorksUpdate') }}">
+                <form method="post" action="{{ route('howItWorksUpdate') }}" enctype="multipart/form-data">
                     @csrf
 
                     <div>
@@ -39,14 +73,17 @@
                     </div>
 
                     <div>
+
                         <div class="form-group">
-                            <label for="short_description" class="form-label">Short Description</label>
-                            <textarea class="form-control @error('short_description') is-invalid @enderror" id="short_description" name="short_description">
-                            {{ old('short_description', $data->short_description ?? '') }}</textarea>
-                            @error('short_description')
+                            <label for="image" class="form-label">Image</label>
+                            <input type="file" class="dropify form-control @error('image') is-invalid @enderror"
+                                name="image" id="image"
+                                data-default-file="{{ old('image') ?? ($data->image ?? '') }}">
+                            @error('image')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
+
                     </div>
 
                     <div class="form-group">
@@ -66,7 +103,7 @@
 
         <div class="card mt-4">
             <div class="card-header d-flex justify-content-between">
-                <h3 class="card-title">All How It Works</h3>
+                <h3 class="card-title">All How It Works 1</h3>
                 <!-- Add New Page Button -->
                 <a href="{{ route('howItWorks.create') }}" class="btn btn-primary">
                     <i class="bx bx-plus me-sm-1 "></i>Create New
@@ -79,9 +116,8 @@
                         <thead>
                             <tr>
                                 <th class="wd-15p border-bottom-0">#</th>
-                                <th class="wd-15p border-bottom-0">Title</th>
                                 <th class="wd-15p border-bottom-0">Sub Title</th>
-                                <th class="wd-15p border-bottom-0">Icon</th>
+                                <th class="wd-15p border-bottom-0">Description</th>
                                 <th class="wd-20p border-bottom-0">Status</th>
                                 <th class="wd-15p border-bottom-0">Action</th>
                             </tr>
@@ -157,22 +193,19 @@
                             searchable: false
                         },
                         {
-                            data: 'title',
-                            name: 'title',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
                             data: 'sub_title',
                             name: 'sub_title',
                             orderable: true,
                             searchable: true
                         },
                         {
-                            data: 'icon',
-                            name: 'icon',
+                            data: 'description',
+                            name: 'description',
                             orderable: false,
-                            searchable: false
+                            searchable: false,
+                            render: function(data, type, row) {
+                                return data.length > 50 ? data.substring(0, 50) + '...' : data;
+                            }
                         },
                         {
                             data: 'status',
@@ -321,7 +354,6 @@
                 }
             });
         } */
-
     </script>
 
     {{-- <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>

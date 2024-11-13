@@ -46,7 +46,7 @@
           </div>
         </div>
         <div class="product-img">
-          <img src="{{ asset('frontend/assets/images/banner-img-3.png') }}" alt="">
+          <img src="{{ asset($image->image ?? '') }}" alt="">
         </div>
       </div>
    </div>

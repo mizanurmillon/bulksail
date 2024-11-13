@@ -16,13 +16,28 @@ class PageController extends Controller
     {
         $products = Product::where('status', 'active')->limit(12)->get();
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
+        $image = CMS::where('page', page::Homepage)->where('section_name', section::HomePageBanner)->get();
 
-        return view('frontend.layouts.home', compact('products', 'data'));
+        $viewdata = [
+            'image' => $image,
+            'products' => $products,
+            'data' => $data,
+        ];
+
+        return view('frontend.layouts.home', $viewdata);
     }
     public function products(){
         $products = Product::where('status', 'active')->get();
         $categories = Category::all();
-        return view('frontend.layouts.products.index',compact('products', 'categories'));
+        $image = CMS::where('page', page::ProductPage)->where('section_name', section::ProductPageBanner)->first();
+
+        $viewdata = [
+            'image' => $image,
+            'products' => $products,
+            'categories' => $categories,
+        ];
+
+        return view('frontend.layouts.products.index', $viewdata);
 
     }
 
@@ -64,16 +79,46 @@ class PageController extends Controller
         ->where('section_name', section::WhyChooseBulksailSectionDynamic)->limit(4)->get();
 
         $dataStatic2 = CMS::where('page', page::HowItWorks)
-        ->where('section_name', section::HowItWorksSectionStatic)->first();
+        ->where('section_name', section::TitleStaticContent)->first();
 
-        $dataDynamic2 = CMS::where('page', page::HowItWorks)
-        ->where('section_name', section::HowItWorksSectionDynamic)->limit(8)->get();
+        $howWorksStatic1 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionStatic1)->first();
+
+        $howWorksStatic2 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionStatic2)->first();
+
+        $howWorksStatic3 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionStatic3)->first();
+
+        $howWorksStatic4 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionStatic4)->first();
+
+        $howWorksDynamic1 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionDynamic1)->limit(2)->get();
+
+        $howWorksDynamic2 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionDynamic2)->limit(2)->get();
+
+        $howWorksDynamic3 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionDynamic3)->limit(2)->get();
+
+        $howWorksDynamic4 = CMS::where('page', page::HowItWorks)
+            ->where('section_name', section::HowItWorksSectionDynamic4)->limit(2)->get();
+
 
         $viewData = [
             'dataStatic' => $dataStatic,
-            'dataDynamic' => $dataDynamic,
             'dataStatic2' => $dataStatic2,
-            'dataDynamic2' => $dataDynamic2
+            'dataDynamic' => $dataDynamic,
+            'howWorksStatic1' => $howWorksStatic1,
+            'howWorksStatic2' => $howWorksStatic2,
+            'howWorksStatic3' => $howWorksStatic3,
+            'howWorksStatic4' => $howWorksStatic4,
+            'howWorksDynamic1' => $howWorksDynamic1,
+            'howWorksDynamic2' => $howWorksDynamic2,
+            'howWorksDynamic3' => $howWorksDynamic3,
+            'howWorksDynamic4' => $howWorksDynamic4
+
         ];
 
         return view('frontend.layouts.how_works.index', $viewData);
