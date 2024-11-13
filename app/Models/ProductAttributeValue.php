@@ -21,4 +21,14 @@ class ProductAttributeValue extends Model
     {
         return $this->belongsTo(AttributeValue::class);
     }
+
+    public function attribute()
+    {
+        return $this->belongsTo(Attribute::class);
+    }
+
+    public function attributeValue()
+    {
+        return $this->belongsTo(AttributeValue::class);
+    }
 }

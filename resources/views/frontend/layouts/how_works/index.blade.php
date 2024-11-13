@@ -4,17 +4,10 @@
 
 @push('styles')
     <!-- ==== All Css Links ==== -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/aos.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.carousel.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.theme.default.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/fontawesome.min.css') }}">
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/responsive.css') }}" />
 @endpush
@@ -26,10 +19,10 @@
             <div class="special-order-content">
                 <div class="common-heading-wrapper">
                     <h2 class="common-heading text-center mb_15">
-                        {{ $dataStatic2->title }}
+                        {{ $dataStatic2->title ?? '' }}
                     </h2>
                     <p class="common-para-2 text-center">
-                        {{ $dataStatic2->short_description }}
+                        {{ $dataStatic2->short_description  ?? '' }}
                     </p>
                     <div class="how-it-works-item-wrapper">
                         <!-- item-1 -->
@@ -228,14 +221,14 @@
 
     <section class="why-choose-section mb_100">
         <h2 class="common-heading text-center mb_60">
-            {{ $dataStatic->title }}
+            {{ $dataStatic->title ?? '' }}
         </h2>
         <div class="section-padding-x tm-why-choss-div">
             <div class="why-choose-bulksail-content-wrapper">
                 @foreach($dataDynamic as $item)
                 <div class="why-choose-item">
-                    <h4>{{ $item->sub_title }}</h4>
-                    <p class="common-para">{!! $item->description !!}</p>
+                    <h4>{{ $item->sub_title ?? '' }}</h4>
+                    <p class="common-para">{!! $item->description ?? '' !!}</p>
                 </div>
                 @endforeach
             </div>
@@ -247,10 +240,5 @@
 
 @push('scripts')
     <!-- ==== All Js Links ==== -->
-    <!-- ==== All Js Links ==== -->
-    <script src="{{ asset('frontend/assets/js/jquery-3.7.1.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/plugins.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
 @endpush

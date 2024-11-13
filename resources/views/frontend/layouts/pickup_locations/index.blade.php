@@ -4,19 +4,12 @@
 
 @push('styles')
     <!-- ==== All Css Links ==== -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/aos.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.carousel.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.theme.default.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/fontawesome.min.css') }}">
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/responsive.css') }}" />
 @endpush
 
 @section('content')
@@ -24,24 +17,24 @@
     <section class="pickup-location-section section-padding-x m-top m-bottom">
       <div class="pickup-location-content-wrapper">
           <div class="pickup-location-content-left">
-              <h3 class="pickup-location-heading">{{ $data->title }}</h3>
-              <p class="pickup-location-para common-para">{!! $data->description !!}</p>
+              <h3 class="pickup-location-heading">{{ $data->title ?? '' }}</h3>
+              <p class="pickup-location-para common-para">{!! $data->description ?? '' !!}</p>
           </div>
           <div class="pickup-location-content-right">
               <div class="pickup-location-content-left-img-area">
                   <div class="pickup-location-content-left-img-area-div">
                       <div class="pickup-location-image-area">
-                          <img src="{{ asset($image1->image) }}" alt="" srcset="">
+                          <img src="{{ asset($image1->image) ?? '' }}" alt="" srcset="">
                       </div>
 
                       <div class="pickup-location-image-area">
-                          <img src="{{ asset($image2->image) }}" alt="" srcset="">
+                          <img src="{{ asset($image2->image) ?? '' }}" alt="" srcset="">
                       </div>
 
                   </div>
                   <div class="pickup-location-content-left-img-area-div">
                       <div class="pickup-location-image-area">
-                          <img src="{{ asset($image3->image) }}" alt="" srcset="">
+                          <img src="{{ asset($image3->image) ?? '' }}" alt="" srcset="">
                       </div>
                   </div>
               </div>
@@ -120,10 +113,5 @@
 
 @push('scripts')
     <!-- ==== All Js Links ==== -->
-    <!-- ==== All Js Links ==== -->
-    <script src="{{ asset('frontend/assets/js/jquery-3.7.1.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/plugins.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
 @endpush

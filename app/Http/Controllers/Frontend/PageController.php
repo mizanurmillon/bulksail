@@ -5,10 +5,11 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\page;
 use App\Enums\section;
 use App\Http\Controllers\Controller;
+use App\Models\AttributeValue;
 use App\Models\Category;
 use App\Models\CMS;
 use App\Models\Product;
-
+use Illuminate\Http\Request;
 class PageController extends Controller
 {
 
@@ -19,55 +20,80 @@ class PageController extends Controller
 
         return view('frontend.layouts.home', compact('products', 'data'));
     }
-    public function products(){
+    public function products(Request $request)
+    {
+
         $products = Product::where('status', 'active')->get();
         $categories = Category::all();
-        return view('frontend.layouts.products.index',compact('products', 'categories'));
-
+        $subcategoryArray = [];
+        if (!empty($request->get('subcategory_id'))) {
+            $subcategoryArray = explode(',', $request->get('subcategory_id'));
+            $products = Product::where('status', 'active')->whereIn('subcategory_id', $subcategoryArray)->get();
+        }
+        return view('frontend.layouts.products.index', compact('products', 'categories', 'subcategoryArray'));
     }
 
-    public function productDetails($slug){
+    public function productDetails($slug)
+    {
+        $product = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue','images')
+            ->where('slug', $slug)
+            ->first();
 
-        $product = Product::with(['images','attribute_values'])->where('slug', $slug)->first();
+        // Group the attributes by their name and format the output to return only the value and value_id
+        $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
+            return $productAttributeValue->attribute->name; // Group by attribute name (e.g., 'color', 'size')
+        })->map(function ($attributeValues) {
+            // For each group, return only the value and value_id of the attribute_value
+            return $attributeValues->map(function ($productAttributeValue) {
+                return [
+                    'value' => $productAttributeValue->attributeValue->value,
+                    'value_id' => $productAttributeValue->attributeValue->id
+                ];
+            });
+        });
+
+        // Dump and die to inspect the result
+        // dd($groupedAttributes);
         $related_products = Product::where('category_id', $product->category_id)->limit(8)->get();
-        return view('frontend.layouts.product_details.index', compact('product', 'related_products'));
-
+        return view('frontend.layouts.product_details.index', compact('product', 'related_products','groupedAttributes'));
     }
-    public function productsBySubcategory($id){
+    public function productsBySubcategory($id)
+    {
 
         $products = Product::where('status', 'active')->where('subcategory_id', $id)->get();
         return view('frontend.layouts.products.subcategory_product', compact('products'));
     }
-    public function specialOrders(){
+    public function specialOrders()
+    {
 
         $dataDynamic = CMS::where('page', page::SpecialOrders)->where('section_name', section::SpecialOrdersSectionDynamic)->limit(4)->get();
 
         $dataStatic = CMS::where('page', page::SpecialOrders)->where('section_name', section::SpecialOrdersSectionStatic)->first();
 
-        return view('frontend.layouts.special_orders.index', compact('dataDynamic','dataStatic'));
-
+        return view('frontend.layouts.special_orders.index', compact('dataDynamic', 'dataStatic'));
     }
 
-    public function specialOrdersForm(){
+    public function specialOrdersForm()
+    {
 
 
         return view('frontend.layouts.special_orders.form');
-
     }
 
-    public function howWorks(){
+    public function howWorks()
+    {
 
         $dataStatic = CMS::where('page', page::HowItWorks)
-        ->where('section_name', section::WhyChooseBulksailSectionStatic)->first();
+            ->where('section_name', section::WhyChooseBulksailSectionStatic)->first();
 
         $dataDynamic = CMS::where('page', page::HowItWorks)
-        ->where('section_name', section::WhyChooseBulksailSectionDynamic)->limit(4)->get();
+            ->where('section_name', section::WhyChooseBulksailSectionDynamic)->limit(4)->get();
 
         $dataStatic2 = CMS::where('page', page::HowItWorks)
-        ->where('section_name', section::HowItWorksSectionStatic)->first();
+            ->where('section_name', section::HowItWorksSectionStatic)->first();
 
         $dataDynamic2 = CMS::where('page', page::HowItWorks)
-        ->where('section_name', section::HowItWorksSectionDynamic)->limit(8)->get();
+            ->where('section_name', section::HowItWorksSectionDynamic)->limit(8)->get();
 
         $viewData = [
             'dataStatic' => $dataStatic,
@@ -77,22 +103,22 @@ class PageController extends Controller
         ];
 
         return view('frontend.layouts.how_works.index', $viewData);
-
     }
 
-    public function handlingGoods(){
+    public function handlingGoods()
+    {
 
         $dataDynamic = CMS::where('page', page::HandlingFrozenGoods)
-        ->where('section_name', section::HandlingFrozenGoodsDynamic)->limit(4)->get();
+            ->where('section_name', section::HandlingFrozenGoodsDynamic)->limit(4)->get();
 
         $dataStatic = CMS::where('page', page::HandlingFrozenGoods)
-        ->where('section_name', section::HandlingFrozenGoodsStatic)->first();
+            ->where('section_name', section::HandlingFrozenGoodsStatic)->first();
 
-        return view('frontend.layouts.handling_goods.index', compact('dataDynamic','dataStatic'));
-
+        return view('frontend.layouts.handling_goods.index', compact('dataDynamic', 'dataStatic'));
     }
 
-    public function deliveryDetails(){
+    public function deliveryDetails()
+    {
 
         $data = CMS::where('page', page::Delivery)
             ->where('section_name', section::HowDeliveryWorksSectionStatic)
@@ -118,10 +144,10 @@ class PageController extends Controller
         ];
 
         return view('frontend.layouts.delivery_details.index', $viewData);
-
     }
 
-    public function pickupLocations(){
+    public function pickupLocations()
+    {
 
         $data = CMS::where('page', page::Pickup)
             ->where('section_name', section::PickupInstructionsSectionStatic)
@@ -147,33 +173,30 @@ class PageController extends Controller
         ];
 
         return view('frontend.layouts.pickup_locations.index', $viewData);
-
     }
 
-    public function privacyStatement(){
+    public function privacyStatement()
+    {
 
         return view('frontend.layouts.privacy.index');
-
     }
 
-    public function termsAndConditions(){
+    public function termsAndConditions()
+    {
 
         return view('frontend.layouts.terms.index');
-
     }
 
 
-    public function orders() {
+    public function orders()
+    {
 
         return view('frontend.layouts.orders.index');
-
     }
 
-    public function accountDetails(){
+    public function accountDetails()
+    {
 
         return view('frontend.layouts.account_details.index');
-
     }
-
-
 }

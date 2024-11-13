@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\DB;
+
 class Product extends Model
 {
 
@@ -39,9 +41,16 @@ class Product extends Model
     }
     public function attribute_values()
     {
-        return $this->belongsToMany(AttributeValue::class,'product_attribute_values','product_id','attribute_value_id')->withPivot('attribute_id')->groupBy('attribute_id');
+        return $this->belongsToMany(AttributeValue::class, 'product_attribute_values', 'product_id', 'attribute_value_id')->withPivot('attribute_id')->groupBy('attribute_id');
     }
 
-    
+    public function productAttributeValues()
+    {
+        return $this->hasMany(ProductAttributeValue::class);
+    }
 
+    public function attributes()
+    {
+        return $this->hasManyThrough(Attribute::class, ProductAttributeValue::class);
+    }
 }

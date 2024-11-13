@@ -4,17 +4,11 @@
 
 @push('styles')
     <!-- ==== All Css Links ==== -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}" />
+
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/aos.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.carousel.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.theme.default.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/fontawesome.min.css') }}">
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/responsive.css') }}" />
 @endpush
@@ -64,13 +58,13 @@
                         class="pickup-location-content-left-img-area-div">
                         <div class="pickup-location-image-area">
                             <img
-                                src="{{ asset($image1->image) }}"
+                                src="{{ asset($image1->image) ?? '' }}"
                                 alt="Dekivery Img" srcset>
                         </div>
 
                         <div class="pickup-location-image-area">
                             <img
-                                src="{{ asset($image2->image) }}"
+                                src="{{ asset($image2->image) ?? '' }}"
                                 alt="Dekivery Img" srcset>
                         </div>
 
@@ -79,7 +73,7 @@
                         class="pickup-location-content-left-img-area-div">
                         <div class="pickup-location-image-area">
                             <img
-                                src="{{ asset($image3->image) }}"
+                                src="{{ asset($image3->image) ?? '' }}"
                                 alt="Dekivery Img" srcset>
                         </div>
                     </div>
@@ -180,10 +174,5 @@
 
 @push('scripts')
     <!-- ==== All Js Links ==== -->
-    <!-- ==== All Js Links ==== -->
-    <script src="{{ asset('frontend/assets/js/jquery-3.7.1.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/plugins.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
 @endpush

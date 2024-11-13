@@ -29,10 +29,11 @@
                     $subcategories = DB::table('sub_categories')->where('category_id', $item->id)->get();
                     @endphp
                     @if($subcategories->count() > 0)
-                    @foreach ($subcategories as $subCategory)
+                    @foreach ($subcategories as $subcategory)
+                    {{--  {{ dd($subcategory) }}  --}}
                     <div class="item">
-                      <input class="form-check-input" type="checkbox" id="essentials">
-                      <label for="essentials">{{ $subCategory->name }}</label>
+                      <input {{ (in_array($subcategory->id, $subcategoryArray)) ? 'checked' : '' }} class="form-check-input subcategory" type="checkbox" id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" name="subcategory_id[]">
+                      <label for="subcategory_{{ $subcategory->id }}">{{ $subcategory->name }}</label>
                     </div>
                     @endforeach
                     @endif
@@ -136,6 +137,24 @@
     <!-- ==== All Js Links ==== -->
     <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
     <script>
+        $('.subcategory').change(function() {
+            apply_filter();
+        });
+        function apply_filter() {
+            var subcategories =[];
+            $('.subcategory').each(function() {
+                if ($(this).is(":checked")) {
+                    subcategories.push($(this).val());
+                }
+            });
+            console.log(subcategories.toString());
+            var url = '{{ url()->current() }}?';
+            window.location.href = url+'&subcategories='+subcategories.toString();
+
+        }
+    </script>
+
+    <script>
         document.querySelectorAll('.side-products .item').forEach(item => {
             item.addEventListener('click', function() {
                 // Remove 'active' class from all items
@@ -200,7 +219,7 @@
         // Function to validate the input and update the UI
         function validateQuantity() {
             let inputValue = parseInt(quantityInput.value);
-            if (isNaN(inputValue) || inputValue < 1) { // Default to 1 if input is invalid
+            if (isNaN(inputValue) || inputValue <script 1) { // Default to 1 if input is invalid
                 updateQuantity(1);
             } else {
                 updateQuantity(inputValue);
@@ -223,5 +242,6 @@
                 inputElement.value = this.id;
             });
         });
-    </>
+    </script>
+
 @endpush

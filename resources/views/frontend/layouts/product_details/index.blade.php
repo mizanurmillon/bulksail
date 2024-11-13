@@ -34,6 +34,7 @@
 @endpush
 
 @section('content')
+
     <div class="product-details-container section-padding-x m-top m-bottom ">
         <div class="left">
             <div class="side-products">
@@ -51,55 +52,46 @@
                     alt="">
             </div>
         </div>
-        <div class="right">
-            <div class="section-title">
-                {{ $product->title ?? '' }}
-            </div>
-            <div class="product-price mt-4">
-                ${{ $product->customer_price ?? '' }}
-            </div>
-            <div class="section-text mt-3 mb-5">
-                {{ $product->short_description ?? '' }}
-            </div>
-            {{--  @dd($product_attributes)  --}}
-            <div class="sizes-container">
-                <input id="product-size" value="" type="hidden" name="product-size">
-                <div class="title">Size:</div>
-                @if ($product->attribute_values->count() > 0)
-                    @foreach ($product->attribute_values as $key => $attribute_value)
-                        @if ($attribute_value->value->type === 'Size')
-                            <div id="size-{{ $attribute_value->id }}" class="size {{ $key == 0 ? 'active' : '' }}">
-                                Size: {{ $attribute_value->value->value }}<br>
-                                Attribute ID: {{ $attribute_value->product_attribute_values->attribute_id }}<br>
-                                Attribute Value ID: {{ $attribute_value->product_attribute_values->attribute_value_id }}
-                            </div>
-                        @endif
-                    @endforeach
-                @endif
-            </div>
-
-            {{--  <div class="sizes-container mt-3">
-                <input id="product-color" value="" type="hidden" name="product-color">
-                <div class="title mt-3">Color:</div>
-                @if ($product_attributes->count() > 0)
-                    @foreach ($product_attributes as $key => $attribute_value)
-                        @if ($attribute_value->value->type === 'Color')
-                            <div id="{{ $attribute_value->value->id }}" class="color {{ $key == 0 ? 'active' : '' }} mt-3" >
-                                {{ $attribute_value->value->value }}
-                            </div>
-                        @endif
-                    @endforeach
-                @endif
-            </div>  --}}
-
-            <div class="product-details-quantity-container d-flex align-items-center gap-3 mt-5 mb-3">
-                <div id="product-details-minus-btn" class="decrease-btn">-</div>
-                <div class="product-details-quantity">
-                    <input id="product-details-quantity-input" value="1" min="1" type="number">
-                </div>
-                <div id="product-details-plus-btn" class="increase-btn">+</div>
-            </div>
-            <button class="section-btn mt-4">Add to cart</button>
+            <div class="right">
+                <form action="{{ route('add-to-cart') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="product_id" value="{{ $product->id }}">
+                    <input type="hidden" name="title" value="{{ $product->title }}">
+                    <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
+                    <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
+                    <div class="section-title">
+                        {{ $product->title ?? '' }}
+                    </div>
+                    <div class="product-price mt-4">
+                        ${{ $product->customer_price ?? '' }}
+                    </div>
+                    <div class="section-text mt-3 mb-5">
+                        {{ $product->short_description ?? '' }}
+                    </div>
+                    {{--  @dd($groupedAttributes)  --}}
+                    <div class="sizes-container">
+                        <input id="product-size" value="" type="hidden" name="product_size">
+                        <div class="title">Size:</div>
+                        @foreach ($groupedAttributes['Size'] as $key => $size)
+                        <div id="{{ $size['value_id'] }}" class="size">{{ $size['value'] }}</div>
+                        @endforeach
+                    </div>
+                    <div class="sizes-container mt-3">
+                        <input id="product-color" value="" type="hidden" name="product_color">
+                        <div class="title">Color:</div>
+                        @foreach ($groupedAttributes['Color'] as $key => $color)
+                        <div id="{{ $color['value_id'] }}" class="color">{{ $color['value'] }}</div>
+                        @endforeach
+                    </div>
+                    <div class="product-details-quantity-container d-flex align-items-center gap-3 mt-5 mb-3">
+                        <div id="product-details-minus-btn" class="decrease-btn">-</div>
+                        <div class="product-details-quantity">
+                            <input id="product-details-quantity-input" value="1" min="1" type="number" name="quantity">
+                        </div>
+                        <div id="product-details-plus-btn" class="increase-btn">+</div>
+                    </div>
+                <button type="submit" class="section-btn mt-4">Add to cart</button>
+            </form>
         </div>
     </div>
     <!-- product-details-container end -->
