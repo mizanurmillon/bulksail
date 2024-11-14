@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\DestinationIslands;
+use App\Models\DestinationIslands as ModelsDestinationIslands;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,7 +15,7 @@ class DestinationIslands extends Seeder
     {
         // Seeding destination islands data
         // Your code here
-        DestinationIslands::create([
+        ModelsDestinationIslands::create([
             'island' => 'ST Thomas',
             'island_code' => 'BVI',
             'delivery_rate' => 2
