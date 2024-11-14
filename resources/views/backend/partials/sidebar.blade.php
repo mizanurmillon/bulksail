@@ -103,19 +103,19 @@
         </li>
 
     <!-- Order components -->
-    <li class="menu-item {{ Request::routeIs('orders.*') ? 'active open' : '' }}">
+    <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : '' }}">
         <a href="javascript:void(0)" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons bx bx-copy"></i>
             <div data-i18n="Extended UI">Orders</div>
         </a>
         <ul class="menu-sub">
-            <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : ''  }}">
+            <li class="menu-item {{ Request::routeIs('orders.index') && empty(request('status')) ? 'active open' : ''  }}">
                 <a href="{{ route('orders.index') }}" class="menu-link">
                     <div data-i18n="Perfect Scrollbar">All Orders</div>
                 </a>
             </li>
             @foreach(\App\Enums\OrderStatus::keys() as $status)
-            <li class="menu-item {{ Request::routeIs('orders.index', ['status' => $status]) ? 'active open' : '' }}">
+            <li class="menu-item {{ Request::routeIs('orders.index') && request('status') == $status ? 'active open' : '' }}">
                 <a href="{{ route('orders.index', ['status' => $status]) }}" class="menu-link">
                     <div data-i18n="Text Divider">{{ ucfirst($status) }}</div>
                 </a>
