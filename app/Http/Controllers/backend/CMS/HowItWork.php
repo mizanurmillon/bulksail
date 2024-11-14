@@ -20,13 +20,9 @@ class HowItWork extends Controller
 
         if($request->ajax()){
 
-            $data = CMS::where('page', page::HowItWorks)->where('section_name', section::HowItWorksSectionDynamic)->get();
+            $data = CMS::where('page', page::HowItWorks)->where('section_name', section::HowItWorksSectionDynamic1)->get();
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('icon', function ($data) {
-                    $url = asset($data->image);
-                    return '<img src="' . $url . '" alt="icon" class="rounded border" style="padding: 10px; width: 50px ; height: 50px;">';
-                })
                 ->addColumn('status', function ($data) {
                     $status = '<div class="form-check form-switch">';
                     $status .= '<input onclick="changeStatus(event,' . $data->id . ')" type="checkbox" class="form-check-input" style="border-radius: 25rem;"' . $data->id . '" name="status"';
@@ -48,14 +44,14 @@ class HowItWork extends Controller
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['icon','status', 'action'])
+                ->rawColumns(['status', 'action'])
                 ->make(true);
 
         }
 
-        $data = CMS::where('page', page::HowItWorks)->where('section_name', section::HowItWorksSectionStatic)->first();
+        $data = CMS::where('page', page::HowItWorks)->where('section_name', section::HowItWorksSectionStatic1)->first();
 
-        return view('backend.layouts.cms.how_it_works.index', compact('data'));
+        return view('backend.layouts.cms.how_it_works1.index', compact('data'));
 
     }
 
@@ -65,7 +61,7 @@ class HowItWork extends Controller
     public function create()
     {
 
-        return view('backend.layouts.cms.how_it_works.create');
+        return view('backend.layouts.cms.how_it_works1.create');
 
     }
 
@@ -77,10 +73,8 @@ class HowItWork extends Controller
 
         $request->validate([
 
-            'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
-            'image' => 'required|image|mimes:jpg,jpeg,png,svg,gif|max:2048',
+            'description' => 'required|string',
 
         ]);
 
@@ -89,17 +83,10 @@ class HowItWork extends Controller
         if ($data) {
 
             $data->page = page::HowItWorks;
-            $data->section_name = section::HowItWorksSectionDynamic;
-            $data->title = $request->title;
+            $data->section_name = section::HowItWorksSectionDynamic1;
             $data->sub_title = $request->sub_title;
             $data->description = $request->description;
-            $data->image = Helper::fileUpload($request->file('image'), 'cms/how-it-works', getFileName($request->file('image')));
             $data->status = 'active';
-
-            /* if ($request->hasFile('image')) {
-                $file = Helper::fileUpload($request->file('image'), 'cms/handling-frozen-goods', getFileName($request->file('image')));
-                $data->image = $file;
-            } */
 
             $data->save();
 
@@ -127,7 +114,7 @@ class HowItWork extends Controller
     {
 
         $data = CMS::find($id);
-        return view('backend.layouts.cms.how_it_works.edit', compact('data'));
+        return view('backend.layouts.cms.how_it_works1.edit', compact('data'));
 
     }
 
@@ -139,11 +126,8 @@ class HowItWork extends Controller
 
         $request->validate([
 
-            'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
             'description' => 'required|string|max:255',
-            'image' => 'required|image|mimes:jpg,jpeg,png,svg,gif|max:2048',
-
         ]);
 
         $data = CMS::find($id);
@@ -151,11 +135,9 @@ class HowItWork extends Controller
         if ($data) {
 
             $data->page = page::HowItWorks;
-            $data->section_name = section::HowItWorksSectionDynamic;
-            $data->title = $request->title;
+            $data->section_name = section::HowItWorksSectionDynamic1;
             $data->sub_title = $request->sub_title;
             $data->description = $request->description;
-            $data->image = Helper::fileUpload($request->file('image'), 'cms/how-it-works', getFileName($request->file('image')));
             $data->status = 'active';
 
             $data->save();
@@ -196,35 +178,20 @@ class HowItWork extends Controller
         $request->validate([
 
             'title' => 'string|max:255',
-            'short_description' => 'required|string|max:255',
+            'image' => 'required|image|mimes:jpg,jpeg,png,svg,gif|max:3072',
 
         ]);
 
 
 
-        CMS::updateOrCreate(['page' => page::HowItWorks, 'section_name' => section::HowItWorksSectionStatic], [
+        CMS::updateOrCreate(['page' => page::HowItWorks, 'section_name' => section::HowItWorksSectionStatic1], [
 
             'page' => page::HowItWorks,
-            'section_name' => section::HowItWorksSectionStatic,
+            'section_name' => section::HowItWorksSectionStatic1,
             'title' => $request->title,
-            'short_description' => $request->short_description,
-            // 'image' => Helper::fileUpload($request->file('image'), 'cms/handling-frozen-goods', getFileName($request->file('image'))),
+            'image' => Helper::fileUpload($request->file('image'), 'cms/how-it-works', getFileName($request->file('image'))),
 
         ]);
-
-        /* $data = CMS::find($id);
-
-        if ($data) {
-
-            $data->title = $request->title;
-            $data->description = $request->description;
-
-            if ($request->hasFile('image')) {
-                $file = Helper::fileUpload($request->file('image'), 'cms/handling-frozen-goods', getFileName($request->file('image')));
-                $data->image = $file;
-            }
-
-            $data->save(); */
 
         flash()->success('How It works updated successfully');
         return redirect()->route('howItWorks.index');

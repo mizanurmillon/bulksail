@@ -5,10 +5,15 @@ use App\Http\Controllers\backend\AttributesController;
 use App\Http\Controllers\backend\AttributeValueController;
 use App\Http\Controllers\backend\CategoryController;
 use App\Http\Controllers\backend\CMS\HandlingFrozenGoods;
+use App\Http\Controllers\backend\CMS\HomePageBanner;
 use App\Http\Controllers\backend\CMS\HowDeliveryWorks;
+use App\Http\Controllers\backend\CMS\HowItWork2;
+use App\Http\Controllers\backend\CMS\HowItWork3;
+use App\Http\Controllers\backend\CMS\HowItWork4;
 use App\Http\Controllers\backend\CMS\HowItWork;
 use App\Http\Controllers\backend\CMS\HowWorkTitle;
 use App\Http\Controllers\backend\CMS\PickupInstructions;
+use App\Http\Controllers\backend\CMS\ProductPageBanner;
 use App\Http\Controllers\backend\CMS\SpecialOrders;
 use App\Http\Controllers\backend\CMS\StayConnectedWithBulksail;
 use App\Http\Controllers\backend\CMS\WhyChooseBulksail;
@@ -21,7 +26,6 @@ use App\Http\Controllers\backend\settings\SocialLinkController;
 use App\Http\Controllers\backend\settings\SystemController;
 use App\Http\Controllers\backend\SubCategoryController;
 use Illuminate\Support\Facades\Route;
-
 
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth:web', 'admin'])->name('dashboard');
 
@@ -85,6 +89,13 @@ Route::resource('socialLinks', SocialLinkController::class);
 Route::post('/socialLinks/status/{id}', [SocialLinkController::class, 'changeStatus'])->name('socialLinks.status');
 
 //CMS routes
+
+Route::resource('homePageBanner', HomePageBanner::class);
+Route::post('/homePageBanner/status/{id}', [HomePageBanner::class, 'status'])->name('homePageBannerStatus');
+
+Route::get('/productPageBanner', [ProductPageBanner::class, 'index'])->name('productPageBanner');
+Route::post('/productPageBanner/update', [ProductPageBanner::class, 'productPageBannerUpdate'])->name('productPageBannerUpdate');
+
 Route::resource('handlingFrozenGoods', HandlingFrozenGoods::class);
 Route::post('/handlingFrozenGoods/update', [HandlingFrozenGoods::class, 'handlingFrozenGoodsUpdate'])->name('handlingFrozenGoodsUpdate');
 Route::post('/handlingFrozenGoods/status/{id}', [HandlingFrozenGoods::class, 'status'])->name('handlingFrozenGoodsStatus');
@@ -96,6 +107,18 @@ Route::post('/whyChooseBulksail/status/{id}', [WhyChooseBulksail::class, 'status
 Route::resource('howItWorks', HowItWork::class);
 Route::post('/howItWorks/update', [HowItWork::class, 'howItWorksUpdate'])->name('howItWorksUpdate');
 Route::post('/howItWorks/status/{id}', [HowItWork::class, 'status'])->name('howItWorksStatus');
+
+Route::resource('howItWorks2', HowItWork2::class);
+Route::post('/howItWorks2/update', [HowItWork2::class, 'howItWorks2Update'])->name('howItWorks2Update');
+Route::post('/howItWorks2/status/{id}', [HowItWork2::class, 'status'])->name('howItWorks2Status');
+
+Route::resource('howItWorks3', HowItWork3::class);
+Route::post('/howItWorks3/update', [HowItWork3::class, 'howItWorks3Update'])->name('howItWorks3Update');
+Route::post('/howItWorks3/status/{id}', [HowItWork3::class, 'status'])->name('howItWorks3Status');
+
+Route::resource('howItWorks4', HowItWork4::class);
+Route::post('/howItWorks4/update', [HowItWork4::class, 'howItWorks4Update'])->name('howItWorks4Update');
+Route::post('/howItWorks4/status/{id}', [HowItWork4::class, 'status'])->name('howItWorks4Status');
 
 Route::resource('specialOrders', SpecialOrders::class);
 Route::post('/specialOrders/update', [SpecialOrders::class, 'specialOrdersUpdate'])->name('specialOrdersUpdate');

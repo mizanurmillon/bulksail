@@ -7,6 +7,11 @@ use Rexlabs\Enum\Enum;
 
 class section extends Enum
 {
+
+    const HomePageBanner = 'Home Page Banner';
+
+    const ProductPageBanner = 'Product Page Banner';
+
     const TitleStaticContent = 'Title Static Content';
 
     const HandlingFrozenGoodsStatic = 'Handling Frozen Goods Static';
@@ -17,9 +22,21 @@ class section extends Enum
 
     const WhyChooseBulksailSectionDynamic = 'Why Choose Bulksail Dynamic';
 
-    const HowItWorksSectionStatic = 'How It Works static';
+    const HowItWorksSectionStatic1 = 'How It Works static 1';
 
-    const HowItWorksSectionDynamic = 'How It Works Dynamic';
+    const HowItWorksSectionStatic2 = 'How It Works static 2';
+
+    const HowItWorksSectionStatic3 = 'How It Works static 3';
+
+    const HowItWorksSectionStatic4 = 'How It Works static 4';
+
+    const HowItWorksSectionDynamic1 = 'How It Works Dynamic 1';
+
+    const HowItWorksSectionDynamic2 = 'How It Works Dynamic 2';
+
+    const HowItWorksSectionDynamic3 = 'How It Works Dynamic 3';
+
+    const HowItWorksSectionDynamic4 = 'How It Works Dynamic 4';
 
     const HowDeliveryWorksSectionStatic = 'How Delivery Works static';
 

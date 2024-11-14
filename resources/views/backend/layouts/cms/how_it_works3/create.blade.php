@@ -19,27 +19,17 @@
 
         <div class="card box-shadow-0">
             <div class="card-header d-flex justify-content-between">
-                <h3 class="card-title">Edit How It Works</h3>
+                <h3 class="card-title">Create How It Works 3</h3>
             </div>
             <div class="card-body">
-                <form method="post" action="{{ route('howItWorks.update', $data->id) }}" enctype="multipart/form-data">
+                <form method="post" action="{{ route('howItWorks3.store') }}">
                     @csrf
-                    @method('PUT')
                     <div class="row">
 
                         <div class="form-group">
-                            <label for="title" class="form-label">Title</label>
-                            <input class="form-control @error('title') is-invalid @enderror" name="title" id="title"
-                                placeholder="Enter title here" value="{{ old('title') ?? $data->title ?? '' }}">
-                            @error('title')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
                             <label for="sub_title" class="form-label">Sub Title</label>
-                            <input class="form-control @error('sub_title') is-invalid @enderror" name="sub_title" id="sub_title"
-                                placeholder="Enter sub title here" value="{{ old('sub_title') ?? $data->sub_title ?? '' }}">
+                            <input type="text" class="form-control @error('sub_title') is-invalid @enderror" name="sub_title" id="sub_title"
+                                placeholder="Enter sub title here" value="{{ old('sub_title') }}">
                             @error('sub_title')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -47,17 +37,8 @@
 
                         <div class="form-group">
                             <label for="description" class="form-label">Content</label>
-                            <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description">{{ old('description') ?? $data->description ?? '' }}</textarea>
+                            <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description">{{ old('description') }}</textarea>
                             @error('description')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <label for="image" class="form-label">Icon</label>
-                            <input type="file" class="dropify form-control @error('image') is-invalid @enderror" name="image" id="image"
-                            data-default-file="{{ old('image') ?? $data->image ?? '' }}">
-                            @error('image')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
@@ -65,8 +46,8 @@
 
                     </div>
                     <div class="button-group" style="display: flex; gap: 10px;">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
-                        <a href="{{ route('howItWorks.index') }}" class="tm-dashboard-btn"
+                        <button type="submit" class="tm-dashboard-btn">Submit</button>
+                        <a href="{{ route('howItWorks3.index') }}" class="tm-dashboard-btn"
                             style="text-decoration: none; background-color: red; color: #fff;">Cancel</a>
                     </div>
                 </form>
