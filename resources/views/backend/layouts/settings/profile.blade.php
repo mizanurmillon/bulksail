@@ -118,7 +118,7 @@
 
                     </div>
 
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update</button>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update</button>
                 </form>
             </div>
 
@@ -195,7 +195,7 @@
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
 
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update
                         Password</button>
                 </form>
             </div>

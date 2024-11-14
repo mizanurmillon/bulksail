@@ -68,7 +68,7 @@
             <span class="menu-header-text">Products</span>
         </li>
         <li
-            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') || Request::routeIs('freightCharges.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bx-category-alt'></i>
                 <div data-i18n="Layouts">Products</div>
@@ -97,6 +97,11 @@
                 <li class="menu-item {{ Request::routeIs('subcategories.index') ? 'active open' : '' }}">
                     <a href="{{ route('subcategories.index') }}" class="menu-link">
                         <div data-i18n="Notifications">Sub Category</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('freightCharges.index')? 'active open' : '' }} ">
+                    <a href="{{ route('freightCharges.index') }}" class="menu-link">
+                        <div data-i18n="Without sidebar">Freight Charges</div>
                     </a>
                 </li>
             </ul>

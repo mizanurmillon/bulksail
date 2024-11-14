@@ -32,6 +32,8 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             DestinationIslands::class,
+            CategorySeeder::class,
+            SubCategorySeeder::class,
         ]);
 
     }

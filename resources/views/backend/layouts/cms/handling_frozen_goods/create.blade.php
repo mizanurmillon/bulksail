@@ -32,7 +32,7 @@
                             @enderror
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group mb-3">
                             <label for="short_description" class="form-label">Content</label>
                             <textarea class="form-control @error('short_description') is-invalid @enderror" name="short_description" id="short_description">{{ old('short_description') }}</textarea>
                             @error('short_description')
@@ -40,10 +40,9 @@
                             @enderror
                         </div>
                     </div>
-                    <div class="button-group" style="display: flex; gap: 10px;">
-                        <button type="submit" class="tm-dashboard-btn">Submit</button>
-                        <a href="{{ route('handlingFrozenGoods.index') }}" class="tm-dashboard-btn"
-                            style="text-decoration: none; background-color: red; color: #fff;">Cancel</a>
+                    <div class="button-group " style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <a href="{{ route('handlingFrozenGoods.index') }}" class="btn btn-danger">Cancel</a>
                     </div>
                 </form>
             </div>

@@ -47,9 +47,8 @@
 
                     </div>
                     <div class="button-group" style="display: flex; gap: 10px;">
-                        <button type="submit" class="tm-dashboard-btn">Submit</button>
-                        <a href="{{ route('howItWorks2.index') }}" class="tm-dashboard-btn"
-                            style="text-decoration: none; background-color: red; color: #fff;">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <a href="{{ route('howItWorks2.index') }}" class="btn btn-danger">Cancel</a>
                     </div>
                 </form>
             </div>

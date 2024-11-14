@@ -169,7 +169,7 @@
 
 
 
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update</button>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update</button>
                 </form>
             </div>
 
@@ -256,7 +256,7 @@
                         </div>
                         <div class="form-group"></div>
                     </div>
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update</button>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update</button>
                 </form>
             </div>
 
@@ -303,7 +303,7 @@
                             @enderror
                         </div>
                     </div>
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update</button>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update</button>
                 </form>
             </div>
         </div>

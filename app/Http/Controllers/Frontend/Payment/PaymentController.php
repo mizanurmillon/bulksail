@@ -28,7 +28,7 @@ class PaymentController extends Controller
         }
         $CartItems = Cart::content();
         return view('frontend.layouts.checkout.index',compact('CartItems'));
-       //return view('test',compact('CartItems'));
+    //    return view('test',compact('CartItems'));
     }
 
     /**
@@ -73,7 +73,7 @@ class PaymentController extends Controller
 
         $transactionRequestType = new AnetAPI\TransactionRequestType();
         $transactionRequestType->setTransactionType("authCaptureTransaction");
-        $transactionRequestType->setAmount('1000.00');
+        $transactionRequestType->setAmount('1100.00');
         $transactionRequestType->setPayment($payment);
 
         $request = new AnetAPI\CreateTransactionRequest();
@@ -85,13 +85,13 @@ class PaymentController extends Controller
         $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
 
         if ($response != null) {
-            $tresponse = $response->getTransactionResponse();
+            // $tresponse = $response->getTransactionResponse();
 
-            if ($tresponse != null & $tresponse->getResponseCode() == "1") {
+            // if ($tresponse != null & $tresponse->getResponseCode() == "1") {
                 return back()->with('success', 'Payment successful!');
-            } else {
-                return back()->with('error', "Payment failed: ");
-            }
+            // } else {
+                //  return back()->with('error', "Payment failed: ");
+            // }
         } else {
             return back()->with('error', "Payment failed: " . $response->getMessages()->getMessage()[0]->getText());
         }

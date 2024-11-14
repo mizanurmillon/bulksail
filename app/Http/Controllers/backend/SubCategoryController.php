@@ -22,6 +22,12 @@ class SubCategoryController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('category_name', function ($data) {
+                    return $data->category->name;
+                })
+                ->editColumn('rate_of_duty', function ($data) {
+                    return $data->rate_of_duty . '%';
+                })
                 ->addColumn('status', function ($data) {
                     $status = '<div class="form-check form-switch">';
                     $status .= '<input onclick="changeStatus(event,' . $data->id . ')" type="checkbox" class="form-check-input" style="border-radius: 25rem;"' . $data->id . '" name="status"';
@@ -51,7 +57,7 @@ class SubCategoryController extends Controller
             </svg></button>
             </div>';
                 })
-                ->rawColumns(['status', 'action'])
+                ->rawColumns(['status','category_name','rate_of_duty','action'])
                 ->make(true);
         }
 

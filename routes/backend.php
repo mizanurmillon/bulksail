@@ -18,6 +18,7 @@ use App\Http\Controllers\backend\CMS\SpecialOrders;
 use App\Http\Controllers\backend\CMS\StayConnectedWithBulksail;
 use App\Http\Controllers\backend\CMS\WhyChooseBulksail;
 use App\Http\Controllers\backend\DashboardController;
+use App\Http\Controllers\Backend\FreightChargesController;
 use App\Http\Controllers\backend\OrderController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\backend\settings\DynamicPageController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\backend\settings\SocialLinkController;
 use App\Http\Controllers\backend\settings\SystemController;
 use App\Http\Controllers\backend\SubCategoryController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth:web', 'admin'])->name('dashboard');
 
@@ -52,7 +54,11 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::post('/products/status/{id}', [ProductController::class, 'Status'])->name('product.status');
     Route::delete('/product/attribute-delete/{id}', [ProductController::class, 'attributeDelete'])->name('product.attribute-delete');
     Route::post('/product/image/delete/{id}', [ProductController::class, 'imageDelete'])->name('product.delete-image');
-});;
+});
+//freightCharges routes
+Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::resource('freightCharges', FreightChargesController::class);
+});
  //Golbal Route Here---------
  Route::get('/get-sub-category/{id}', [ProductController::class, 'getSubcategory']);
  Route::get('/get-attribute-values/{id}', [AttributeValueController::class, 'getAttributeValues'])->name('get-attribute-value');

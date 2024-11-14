@@ -84,7 +84,7 @@
                     </div>
 
                     <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
 
                 </form>
@@ -139,7 +139,7 @@
                     </div>
 
                     <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
                 </div>
             </form>
@@ -161,51 +161,6 @@
     <script src="{{ asset('backend/js/datatables/buttons.print.min.js') }}"></script>
 
     <script type="text/javascript" src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js"></script>
-
-    <script>
-        /* $(document).ready(function() {
-            // AJAX for the text form
-            $('#submitTextForm').click(function(e) {
-                e.preventDefault();
-                let formData = new FormData($('#updateTextForm')[0]);
-
-                $.ajax({
-                    type: 'POST',
-                    url: $('#updateTextForm').attr('action'),
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        alert('Text form updated successfully!');
-                    },
-                    error: function(xhr) {
-                        alert('An error occurred: ' + xhr.responseText);
-                    }
-                });
-            });
-
-            // AJAX for the image form
-            $('#submitImageForm').click(function(e) {
-                e.preventDefault();
-                let formData = new FormData($('#updateImageForm')[0]);
-
-                $.ajax({
-                    type: 'POST',
-                    url: $('#updateImageForm').attr('action'),
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        alert('Image form updated successfully!');
-                    },
-                    error: function(xhr) {
-                        alert('An error occurred: ' + xhr.responseText);
-                    }
-                });
-            });
-        }); */
-    </script>
-
     <script>
         //dropify
 

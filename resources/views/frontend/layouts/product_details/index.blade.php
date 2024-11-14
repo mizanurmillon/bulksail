@@ -71,17 +71,26 @@
                     {{--  @dd($groupedAttributes)  --}}
                     <div class="sizes-container">
                         <input id="product-size" value="" type="hidden" name="product_size">
+                        @if(isset($groupedAttributes['Size']) && $groupedAttributes['Size']->count()>0)
                         <div class="title">Size:</div>
                         @foreach ($groupedAttributes['Size'] as $key => $size)
                         <div id="{{ $size['value_id'] }}" class="size">{{ $size['value'] }}</div>
                         @endforeach
+                        @else
+                        <div class="title">No Size</div>
+                        @endif
                     </div>
                     <div class="sizes-container mt-3">
                         <input id="product-color" value="" type="hidden" name="product_color">
+                        @if(isset($groupedAttributes['Color']) && $groupedAttributes['Color']->count()>0)
                         <div class="title">Color:</div>
                         @foreach ($groupedAttributes['Color'] as $key => $color)
                         <div id="{{ $color['value_id'] }}" class="color">{{ $color['value'] }}</div>
                         @endforeach
+                        @else
+                        <div class="title">No Color</div>
+                        @endif
+
                     </div>
                     <div class="product-details-quantity-container d-flex align-items-center gap-3 mt-5 mb-3">
                         <div id="product-details-minus-btn" class="decrease-btn">-</div>
