@@ -101,10 +101,16 @@
                         searchable: true
                     },
                     {
-                        data: 'name',
-                        name: 'name',
+                        data: 'customer_name',
+                        name: 'customer_name',
                         orderable: true,
                         searchable: true
+                    },
+                    {
+                        data: 'created_at',
+                        name: 'created_at',
+                        orderable: false,
+                        searchable: false,
                     },
                     {
                         data: 'payment_type',

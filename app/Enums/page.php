@@ -10,6 +10,8 @@ class page extends Enum
 
     const Homepage = 'Homepage';
 
+    const ProductPage = 'ProductPage';
+
     const HandlingFrozenGoods = 'Handling Frozen & Refregerator Goods';
 
     const Pickup = 'Pickup Instruction & Locations';

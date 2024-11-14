@@ -64,57 +64,58 @@
             </a>
         </li>
         {{-- Products page start --}}
-    <li class="menu-header small text-uppercase">
-        <span class="menu-header-text">Products</span>
-    </li>
-    <li class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') ? 'active open' : '' }}">
-        <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class='menu-icon tf-icons bx bx-category-alt'></i>
-          <div data-i18n="Layouts">Products</div>
-        </a>
-        <ul class="menu-sub">
-          <li class="menu-item {{ Request::routeIs('products.create') ? 'active open' : '' }} ">
-            <a href="{{ route('products.create') }}" class="menu-link">
-              <div data-i18n="Without menu">Add New Product</div>
+        <li class="menu-header small text-uppercase">
+            <span class="menu-header-text">Products</span>
+        </li>
+        <li
+            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class='menu-icon tf-icons bx bx-category-alt'></i>
+                <div data-i18n="Layouts">Products</div>
             </a>
-          </li>
-          <li class="menu-item {{ Request::routeIs('products.index') ? 'active open' : '' }} ">
-            <a href="{{ route('products.index') }}" class="menu-link">
-              <div data-i18n="Without navbar">All Products</div>
-            </a>
-          </li>
-          <li class="menu-item {{ Request::routeIs('attributes.index') ? 'active open' : '' }}">
-            <a href="{{ route('attributes.index') }}" class="menu-link">
-              <div data-i18n="Container">Attributes</div>
-            </a>
-          </li>
-            <li class="menu-item {{ Request::routeIs('categories.index') ? 'active open' : '' }}">
-                <a href="{{ route('categories.index') }}" class="menu-link">
-                    <div data-i18n="Account">Category</div>
-                </a>
-            </li>
-            <li class="menu-item {{ Request::routeIs('subcategories.index') ? 'active open' : '' }}">
-                <a href="{{ route('subcategories.index') }}" class="menu-link">
-                    <div data-i18n="Notifications">Sub Category</div>
-                </a>
-            </li>
-        </ul>
-    </li>
+            <ul class="menu-sub">
+                <li class="menu-item {{ Request::routeIs('products.create') ? 'active open' : '' }} ">
+                    <a href="{{ route('products.create') }}" class="menu-link">
+                        <div data-i18n="Without menu">Add New Product</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('products.index') ? 'active open' : '' }} ">
+                    <a href="{{ route('products.index') }}" class="menu-link">
+                        <div data-i18n="Without navbar">All Products</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('attributes.index') ? 'active open' : '' }}">
+                    <a href="{{ route('attributes.index') }}" class="menu-link">
+                        <div data-i18n="Container">Attributes</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('categories.index') ? 'active open' : '' }}">
+                    <a href="{{ route('categories.index') }}" class="menu-link">
+                        <div data-i18n="Account">Category</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('subcategories.index') ? 'active open' : '' }}">
+                    <a href="{{ route('subcategories.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">Sub Category</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
 
     <!-- Order components -->
-    <li class="menu-item {{ Request::routeIs('orders.*') ? 'active open' : '' }}">
+    <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : '' }}">
         <a href="javascript:void(0)" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons bx bx-copy"></i>
             <div data-i18n="Extended UI">Orders</div>
         </a>
         <ul class="menu-sub">
-            <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : ''  }}">
+            <li class="menu-item {{ Request::routeIs('orders.index') && empty(request('status')) ? 'active open' : ''  }}">
                 <a href="{{ route('orders.index') }}" class="menu-link">
                     <div data-i18n="Perfect Scrollbar">All Orders</div>
                 </a>
             </li>
             @foreach(\App\Enums\OrderStatus::keys() as $status)
-            <li class="menu-item {{ Request::routeIs('orders.index', ['status' => $status]) ? 'active open' : '' }}">
+            <li class="menu-item {{ Request::routeIs('orders.index') && request('status') == $status ? 'active open' : '' }}">
                 <a href="{{ route('orders.index', ['status' => $status]) }}" class="menu-link">
                     <div data-i18n="Text Divider">{{ ucfirst($status) }}</div>
                 </a>
@@ -125,91 +126,107 @@
 
         {{-- settings page ends here --}}
 
-    {{-- settings page starts here --}}
+        {{-- settings page starts here --}}
 
-    <li class="menu-header small text-uppercase">
-        <span class="menu-header-text">Settings</span>
-    </li>
-    <li class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') ? 'active open' : '' }}">
-        <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class='menu-icon tf-icons bx bx-cog' ></i>
-          <div data-i18n="Layouts">Settings</div>
-        </a>
-        <ul class="menu-sub">
-          <li class="menu-item {{ Request::routeIs('profile.index') ? 'active open' : '' }}">
-            <a href="{{ route('profile.index') }}" class="menu-link">
-              <div data-i18n="Container">Profile Settings</div>
+        <li class="menu-header small text-uppercase">
+            <span class="menu-header-text">Settings</span>
+        </li>
+        <li
+            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class='menu-icon tf-icons bx bx-cog'></i>
+                <div data-i18n="Layouts">Settings</div>
             </a>
-          </li>
-            <li class="menu-item {{ Request::routeIs('system.index') ? 'active open' : '' }}">
-                <a href="{{ route('system.index') }}" class="menu-link">
-                    <div data-i18n="Account">System Settings</div>
-                </a>
-            </li>
-            <li class="menu-item {{ Request::routeIs('dynamicPages.index') ? 'active open' : ''  }}">
-                <a href="{{ route('dynamicPages.index') }}" class="menu-link">
-                    <div data-i18n="Notifications">Dynamic Page</div>
-                </a>
-            </li>
-        </ul>
-    </li>
-    {{-- CMS page starts here --}}
+            <ul class="menu-sub">
+                <li class="menu-item {{ Request::routeIs('profile.index') ? 'active open' : '' }}">
+                    <a href="{{ route('profile.index') }}" class="menu-link">
+                        <div data-i18n="Container">Profile Settings</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('system.index') ? 'active open' : '' }}">
+                    <a href="{{ route('system.index') }}" class="menu-link">
+                        <div data-i18n="Account">System Settings</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('dynamicPages.index') ? 'active open' : '' }}">
+                    <a href="{{ route('dynamicPages.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">Dynamic Page</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        {{-- CMS page starts here --}}
 
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">CMS</span>
         </li>
-        <li class="menu-item">
+    <li class="menu-item {{ Request::routeIs('homePageBanner.index') || Request::routeIs('productPageBanner') || Request::routeIs('stayConnectedWithBulksail') || Request::routeIs('specialOrders.index') || Request::routeIs('deliveryDetails.index') || Request::routeIs('pickupInstructions') || Request::routeIs('howDeliveryWorks') || Request::routeIs('howWorksTitle') || Request::routeIs('howItWorks*') || Request::routeIs('whyChooseBulksail.*') || Request::routeIs('handlingFrozenGoods.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bxs-book-content'></i>
                 <div data-i18n="Layouts">CMS</div>
             </a>
             <ul class="menu-sub">
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('homePageBanner.index') ? 'active open' : '' }}">
+                    <a href="{{ route('homePageBanner.index') }}" class="menu-link">
+                        <div data-i18n="Container">Home Page Banner</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('productPageBanner') ? 'active open' : '' }}">
+                    <a href="{{ route('productPageBanner') }}" class="menu-link">
+                        <div data-i18n="Container">Product Page Banner</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('stayConnectedWithBulksail') ? 'active open' : '' }}">
                     <a href="{{ route('stayConnectedWithBulksail') }}" class="menu-link">
                         <div data-i18n="Container">Stay Connected With Bulksail</div>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('specialOrders.index') ? 'active open' : '' }}">
                     <a href="{{ route('specialOrders.index') }}" class="menu-link">
                         <div data-i18n="Container">Special Orders</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="" class="menu-link">
-                        <div data-i18n="Account">Delivery Details</div>
-                    </a>
-                </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('pickupInstructions') ? 'active open' : '' }}">
                     <a href="{{ route('pickupInstructions') }}" class="menu-link">
                         <div data-i18n="Notifications">Pickup Instructions</div>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="" class="menu-link">
-                        <div data-i18n="Notifications">Pickup Locations</div>
-                    </a>
-                </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('howDeliveryWorks') ? 'active open' : '' }}">
                     <a href="{{ route('howDeliveryWorks') }}" class="menu-link">
                         <div data-i18n="Notifications">How Delivery Works</div>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('howWorksTitle') ? 'active open' : '' }}">
                     <a href="{{ route('howWorksTitle') }}" class="menu-link">
                         <div data-i18n="Notifications">How Works Title</div>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('howItWorks.index') ? 'active open' : '' }}">
                     <a href="{{ route('howItWorks.index') }}" class="menu-link">
-                        <div data-i18n="Notifications">How It Works</div>
+                        <div data-i18n="Notifications">How It Works 1</div>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('howItWorks2.index') ? 'active open' : '' }}">
+                    <a href="{{ route('howItWorks2.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">How It Works 2</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('howItWorks3.index') ? 'active open' : '' }}">
+                    <a href="{{ route('howItWorks3.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">How It Works 3</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('howItWorks4.index') ? 'active open' : '' }}">
+                    <a href="{{ route('howItWorks4.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">How It Works 4</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('whyChooseBulksail.index') ? 'active open' : '' }}">
                     <a href="{{ route('whyChooseBulksail.index') }}" class="menu-link">
                         <div data-i18n="Notifications">Why Choose Bulksail</div>
                     </a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item {{ Request::routeIs('handlingFrozenGoods.index') ? 'active open' : '' }}">
                     <a href="{{ route('handlingFrozenGoods.index') }}" class="menu-link">
                         <div data-i18n="Notifications">Handling Frozen Goods</div>
                     </a>
