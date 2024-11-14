@@ -102,6 +102,28 @@
             </ul>
         </li>
 
+    <!-- Order components -->
+    <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : '' }}">
+        <a href="javascript:void(0)" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons bx bx-copy"></i>
+            <div data-i18n="Extended UI">Orders</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ Request::routeIs('orders.index') && empty(request('status')) ? 'active open' : ''  }}">
+                <a href="{{ route('orders.index') }}" class="menu-link">
+                    <div data-i18n="Perfect Scrollbar">All Orders</div>
+                </a>
+            </li>
+            @foreach(\App\Enums\OrderStatus::keys() as $status)
+            <li class="menu-item {{ Request::routeIs('orders.index') && request('status') == $status ? 'active open' : '' }}">
+                <a href="{{ route('orders.index', ['status' => $status]) }}" class="menu-link">
+                    <div data-i18n="Text Divider">{{ ucfirst($status) }}</div>
+                </a>
+            </li>
+            @endforeach
+        </ul>
+    </li>
+
         {{-- settings page ends here --}}
 
         {{-- settings page starts here --}}
@@ -210,56 +232,7 @@
                     </a>
                 </li>
             </ul>
-
         </li>
-
         {{-- CMS page ends here --}}
-
-        <!-- Extended components -->
-        <li class="menu-item">
-            <a href="javascript:void(0)" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-copy"></i>
-                <div data-i18n="Extended UI">Extended UI</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="extended-ui-perfect-scrollbar.html" class="menu-link">
-                        <div data-i18n="Perfect Scrollbar">Perfect scrollbar</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="extended-ui-text-divider.html" class="menu-link">
-                        <div data-i18n="Text Divider">Text Divider</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
-
-        <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Pages</span>
-        </li>
-        <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-dock-top"></i>
-                <div data-i18n="Account Settings">Account Settings</div>
-            </a>
-            <ul class="menu-sub">
-                <li class="menu-item">
-                    <a href="pages-account-settings-account.html" class="menu-link">
-                        <div data-i18n="Account">Account</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="pages-account-settings-notifications.html" class="menu-link">
-                        <div data-i18n="Notifications">Notifications</div>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="pages-account-settings-connections.html" class="menu-link">
-                        <div data-i18n="Connections">Connections</div>
-                    </a>
-                </li>
-            </ul>
-        </li>
     </ul>
 </aside>

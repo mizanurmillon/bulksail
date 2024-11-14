@@ -11,14 +11,14 @@ class CartController extends Controller
     public function index()
     {
         // Display the cart page
-       $items = Cart::content();
+        $items = Cart::content();
         return view('frontend.layouts.my_cart.index', compact('items'));
     }
 
     public function addToCart(Request $request)
     {
         // Add the product to the cart
-        Cart::add(['id' => $request->product_id, 'name' => $request->title, 'qty' => $request->quantity, 'price' => $request->customer_price, 'options' => ['thumbnail' => $request->thumbnail]]);
+        Cart::add(['id' => $request->product_id, 'name' => $request->title, 'qty' => $request->quantity, 'price' => $request->customer_price, 'options' => ['thumbnail' => $request->thumbnail,'size' => $request->product_size, 'color' => $request->product_color]]);
         flash()->success('Product added to cart successfully');
         return redirect()->back();
 

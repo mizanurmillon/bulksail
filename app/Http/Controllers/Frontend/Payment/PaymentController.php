@@ -73,7 +73,7 @@ class PaymentController extends Controller
 
         $transactionRequestType = new AnetAPI\TransactionRequestType();
         $transactionRequestType->setTransactionType("authCaptureTransaction");
-        $transactionRequestType->setAmount('3455.00');
+        $transactionRequestType->setAmount('1000.00');
         $transactionRequestType->setPayment($payment);
 
         $request = new AnetAPI\CreateTransactionRequest();

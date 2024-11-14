@@ -16,4 +16,13 @@ class OrderItem extends Model
         'size',
         'color',
     ];
+    public function order(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+       return $this->belongsTo(Order::class);
+    }
+    public function product(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+
 }

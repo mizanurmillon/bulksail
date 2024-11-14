@@ -120,21 +120,18 @@ class ProductController extends Controller
 
             ]);
             if ($request->product_attribute && is_array($request->product_attribute)) {
-                foreach ($request->product_attribute as $attribute) {
-                    if (isset($attribute['attribute_id']) && isset($attribute['attribute_value_id'])) {
-                        $attributeValues = is_array($attribute['attribute_value_id'])
-                            ? $attribute['attribute_value_id']
-                            : [$attribute['attribute_value_id']];
-                        // Save each value
-                        foreach ($attributeValues as $valueId) {
-                            ProductAttributeValue::create([
-                                'product_id' => $product->id,
-                                'attribute_id' => $attribute['attribute_id'],
-                                'attribute_value_id' => $valueId,
-                            ]);
-                        }
+
+                if (isset($product_attribute['attribute_id']) && isset($product_attribute['attribute_value_id'])) {
+                    $attribute_value_ids = (array) $product_attribute['attribute_value_id'];
+                    foreach ($attribute_value_ids as $attribute_value_id) {
+                        ProductAttributeValue::create([
+                            'product_id' => $product->id,
+                            'attribute_id' => $product_attribute['attribute_id'],
+                            'attribute_value_id' => $attribute_value_id,
+                        ]);
                     }
                 }
+
             }
 
             if ($request->hasFile('gallery_images')) {

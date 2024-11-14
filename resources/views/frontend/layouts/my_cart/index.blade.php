@@ -50,7 +50,7 @@
                 <td>
                     <div class="table-product-container">
                         <div class="cart-table-img">
-                            <img src="{{ $item->options->thumbnail }}" alt="">
+                            <img src="{{ $item->options->thumbnail ?? '' }}" alt="{{ $item->name ?? '' }}">
                         </div>
                         <div class="cart-product-title">
                             {{ $item->name ?? '' }}

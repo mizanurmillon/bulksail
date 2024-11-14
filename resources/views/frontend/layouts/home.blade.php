@@ -1,5 +1,10 @@
 @extends('frontend.main')
 
+@push('styles')
+    <!-- All custom CSS Links -->
+
+@endpush
+
 @section('title', 'Home')
 
 @section('content')
