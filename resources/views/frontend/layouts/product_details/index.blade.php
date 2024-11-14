@@ -302,5 +302,20 @@
                 inputElement.value = this.id;
             });
         });
+        //   update size input
+        /*const colorElements = document.querySelectorAll('.color');
+        const inputElement = document.getElementById('product-color');
+        colorElements.forEach(color => {
+            color.addEventListener('click', function() {
+                // Remove 'active' class from all sizes
+                colorElements.forEach(s => s.classList.remove('active'));
+
+                // Add 'active' class to clicked size
+                this.classList.add('active');
+
+                // Set hidden input value to clicked size's id
+                inputElement.value = this.id;
+            });
+        });*/
     </script>
 @endpush
