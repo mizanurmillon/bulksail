@@ -48,7 +48,8 @@
                         <div class="form-group">
                             <label for="category_id">Category<span class="text-danger">*</span></label>
                             <select class="form-select @error('category_id') is-invalid @enderror" id="category_id"
-                                name="category_id" style="z-index: 1; position: relative;"> <!-- Add z-index and position -->
+                                name="category_id" style="z-index: 1; position: relative;">
+                                <option value="">Select Category</option>
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
                                 @endforeach
@@ -62,10 +63,20 @@
                     {{-- Name Field --}}
                     <div class="form-field-wrapper">
                         <div class="form-group">
-                            <label for="name">Name<span class="text-danger">*</span></label>
+                            <label for="name">Subcategory<span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('name') is-invalid @enderror" id="name"
                                 name="name" value="{{ old('name') }}" placeholder="Enter sub category name">
                             @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="form-field-wrapper mt-4">
+                        <div class="form-group">
+                            <label for="rate_of_duty">Rate of Duty<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('rate_of_duty') is-invalid @enderror" id="rate_of_duty"
+                                name="rate_of_duty" value="{{ old('rate_of_duty') }}">
+                            @error('rate_of_duty')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

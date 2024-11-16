@@ -59,7 +59,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mt-3">
                         <button type="submit" class="btn btn-primary">Update</button>
                     </div>
                 </form>

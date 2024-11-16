@@ -23,7 +23,7 @@ class ViewServiceProvider extends ServiceProvider
     public function boot(): void
     {
         view::composer('frontend.main', function ($view) {
-            $categories =Category::where('status','active')->get();
+            $categories =Category::where('status','active')->with('subCategories')->get();
             $view->with('categories', $categories);
         });
     }

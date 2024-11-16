@@ -12,6 +12,7 @@ class Product extends Model
     protected $fillable = [
         'category_id',
         'subcategory_id',
+        'freight_charge_id',
         'title',
         'slug',
         'sku',
@@ -52,5 +53,86 @@ class Product extends Model
     public function attributes()
     {
         return $this->hasManyThrough(Attribute::class, ProductAttributeValue::class);
+    }
+
+
+
+
+
+    public function calculateFinalPrice()
+    {
+        // Get the authenticated user's location
+        // $user = Auth::user();
+        $destination = 'BVI';
+
+        // Base price of the product
+        $productPrice = $this->customer_price;
+
+        // Calculate based on destination
+        switch ($destination) {
+            case 'BVI':
+                return $this->calculateBVIPrice($productPrice);
+
+            case 'USVI':
+                return $this->calculateUSVIPrice($productPrice);
+
+            case 'St. Maarten':
+                return $this->calculateStMaartenPrice($productPrice);
+
+            default:
+                throw new \Exception("Invalid destination");
+        }
+    }
+
+    private function calculateBVIPrice($productPrice)
+    {
+        $freightCharge = $this->getFreightCharge('BVI');
+        $insurance = $productPrice * 0.01;
+        $totalDutyBase = $productPrice + $freightCharge + $insurance;
+
+
+        $dutyRate = $this->getDutyRate('BVI') / 100;
+        // return $dutyRate;
+        $dutyAmount = $totalDutyBase * $dutyRate;
+
+
+        $wharfageCharge = $productPrice * 0.02;
+
+        // Final price
+        return $productPrice + $freightCharge + $dutyAmount + $wharfageCharge;
+    }
+
+    private function calculateUSVIPrice($productPrice)
+    {
+        $freightCharge = $this->getFreightCharge('USVI');
+
+        if ($this->origin != 'USA') {
+            $dutyAmount = $productPrice * 0.06;
+            return $productPrice + $freightCharge + $dutyAmount;
+        } else {
+            return $productPrice + $freightCharge;
+        }
+    }
+
+    private function calculateStMaartenPrice($productPrice)
+    {
+        $freightCharge = $this->getFreightCharge('St. Maarten');
+        return $productPrice + $freightCharge;
+    }
+
+    private function getFreightCharge($destination)
+    {
+
+        return FreightCharge::where('size_category', $this->size)
+            ->where('destination', $destination)
+            ->value('charge');
+    }
+
+    private function getDutyRate($destination)
+    {
+
+        return SubCategory::where('category_id', $this->category_id)
+            // ->where('destination', $destination)
+            ->value('rate_of_duty');
     }
 }

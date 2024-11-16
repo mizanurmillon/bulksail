@@ -83,8 +83,8 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
 
                 </form>
@@ -138,8 +138,8 @@
 
                     </div>
 
-                    <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
                 </div>
             </form>

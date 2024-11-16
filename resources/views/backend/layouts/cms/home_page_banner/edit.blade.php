@@ -62,14 +62,14 @@
                         <div class="form-group">
                             <label for="image" class="form-label">Image</label>
                             <input type="file" class="dropify form-control @error('image') is-invalid @enderror"
-                                name="image" id="image" data-default-file="{{ old('image') ?? $data->image }}">
+                                name="image" id="image" data-default-file="{{ asset(old('image') ?? ($data->image ?? '')) }}">
                             @error('image')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
 
                     </div>
-                    <div class="button-group" style="display: flex; gap: 10px;">
+                    <div class="button-group mt-3" style="display: flex; gap: 10px;">
                         <button type="submit" class="btn btn-primary">Update</button>
                         <a href="{{ route('homePageBanner.index') }}" class="btn btn-danger">Cancel</a>
                     </div>

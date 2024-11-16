@@ -45,7 +45,7 @@
 
 
                     </div>
-                    <div class="button-group" style="display: flex; gap: 10px;">
+                    <div class="button-group mt-3" style="display: flex; gap: 10px;">
                         <button type="submit" class="btn btn-primary">Submit</button>
                         <a href="{{ route('howItWorks.index') }}" class="btn btn-danger">Cancel</a>
                     </div>

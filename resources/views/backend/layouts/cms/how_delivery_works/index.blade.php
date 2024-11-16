@@ -83,7 +83,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mt-3">
                         <button type="submit" class="btn btn-primary">Update</button>
                     </div>
 
@@ -110,7 +110,7 @@
                             <label for="image1" class="form-label">Image 1</label>
                             <input type="file" class="dropify form-control @error('image1') is-invalid @enderror"
                                 name="image1" id="image1"
-                                data-default-file="{{ old('image1') ?? $image1->image ?? '' }}">
+                                data-default-file="{{ asset(old('image1') ?? $image1->image ?? '') }}">
                             @error('image1')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -120,7 +120,7 @@
                             <label for="image2" class="form-label">Image 2</label>
                             <input type="file" class="dropify form-control @error('image2') is-invalid @enderror"
                                 name="image2" id="image2"
-                                data-default-file="{{ old('image2') ?? $image2->image ?? '' }}">
+                                data-default-file="{{ asset(old('image2') ?? $image2->image ?? '') }}">
                             @error('image2')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -130,7 +130,7 @@
                             <label for="image3" class="form-label">Image 3</label>
                             <input type="file" class="dropify form-control @error('image3') is-invalid @enderror"
                                 name="image3" id="image3"
-                                data-default-file="{{ old('image3') ?? $image3->image ?? '' }}">
+                                data-default-file="{{ asset(old('image3') ?? $image3->image ?? '') }}">
                             @error('image3')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -138,7 +138,7 @@
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mt-3">
                         <button type="submit" class="btn btn-primary">Update</button>
                     </div>
                 </div>

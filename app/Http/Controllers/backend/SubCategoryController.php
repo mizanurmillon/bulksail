@@ -87,12 +87,14 @@ class SubCategoryController extends Controller
 
             'name' => 'required|max:255|string',
             'category_id' => 'required',
+            'rate_of_duty' => 'nullable|numeric|min:0',
 
         ]);
 
         $subcategory = new SubCategory();
         $subcategory->name = $request->name;
         $subcategory->category_id = $request->category_id;
+        $subcategory->rate_of_duty = $request->rate_of_duty;
         $subcategory->status = 'active';
         $subcategory->save();
         flash()->success('subcategory created successfully');
@@ -130,12 +132,14 @@ class SubCategoryController extends Controller
 
             'name' => 'required|max:255|string',
             'category_id' => 'required',
+            'rate_of_duty' => 'nullable|numeric|min:0',
 
         ]);
 
         $subcategory = SubCategory::find($id);
         $subcategory->name = $request->name;
         $subcategory->category_id = $request->category_id;
+        $subcategory->rate_of_duty = $request->rate_of_duty;
         $subcategory->status = 'active';
         $subcategory->save();
         flash()->success('subcategory updated successfully');

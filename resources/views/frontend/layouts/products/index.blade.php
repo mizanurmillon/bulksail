@@ -17,33 +17,29 @@
             @if($categories->count() > 0)
             @foreach ($categories as $key => $item)
             <div class="accordion-item">
-              <h2 class="accordion-header" id="headingOne">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" >
-                  {{ $item->name }}
+            <!-- Accordion Header -->
+            <h2 class="accordion-header" id="heading{{ $key }}">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $key }}" aria-expanded="{{ $key == 0 ? 'true' : 'false' }}" aria-controls="collapse{{ $key }}">
+                {{ $item->name }}
                 </button>
-              </h2>
-              <div id="collapseOne" class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }}" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+            </h2>
+            <div id="collapse{{ $key }}" class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }}" aria-labelledby="heading{{ $key }}" data-bs-parent="#accordionExample">
                 <div class="accordion-body">
-                  <div class="filter-items">
-                    @php
-                    $subcategories = DB::table('sub_categories')->where('category_id', $item->id)->get();
-                    @endphp
-                    @if($subcategories->count() > 0)
-                    @foreach ($subcategories as $subcategory)
-                    {{--  {{ dd($subcategory) }}  --}}
+                <div class="filter-items">
+                    @if($item->subcategories->count() > 0)
+                    @foreach ($item->subcategories as $subcategory)
                     <div class="item">
-                      <input {{ (in_array($subcategory->id, $subcategoryArray)) ? 'checked' : '' }} class="form-check-input subcategory" type="checkbox" id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" name="subcategory_id[]">
-                      <label for="subcategory_{{ $subcategory->id }}">{{ $subcategory->name }}</label>
+                    <input {{ in_array($subcategory->id, $subcategoryArray) ? 'checked' : '' }} class="form-check-input subcategory" type="checkbox" id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" name="subcategory_id">
+                    <label for="subcategory_{{ $subcategory->id }}">{{ $subcategory->name }}</label>
                     </div>
                     @endforeach
                     @endif
-                  </div>
                 </div>
-              </div>
+                </div>
+            </div>
             </div>
             @endforeach
             @endif
-
           </div>
         </div>
         <div class="product-img">

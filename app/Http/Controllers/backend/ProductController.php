@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Attribute;
 use App\Models\AttributeValue;
 use App\Models\Category;
+use App\Models\FreightCharge;
 use App\Models\Product;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
@@ -76,7 +77,8 @@ class ProductController extends Controller
     {
         $categories = Category::all();
         $attributes =Attribute::all();
-        return view('backend.layouts.product.create', compact('categories', 'attributes'));
+        $freight_charges = FreightCharge::all();
+        return view('backend.layouts.product.create', compact('categories', 'attributes','freight_charges'));
     }
 
     /**
@@ -89,6 +91,7 @@ class ProductController extends Controller
             'slug' => 'required|max:255|string',
             'category_id' => 'required',
             'subcategory_id' => 'required',
+            'freight_charges' => 'required',
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -110,6 +113,7 @@ class ProductController extends Controller
                 'barcode' => $request->barcode,
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
+                'freight_charge_id' => $request->freight_charges,
                 'customer_price' => $request->customer_price,
                 'business_price' => $request->business_price,
                 'quantity' => $request->quantity,
@@ -187,6 +191,10 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         $product = Product::with(['images'])->find($id);
+        // dd($product->customer_price);
+        $final_price = $product->calculateFinalPrice();
+        // dd($final_price);
+
         if (!$product) {
             flash()->error(__('Product not found.'));
             return redirect()->back();
@@ -195,8 +203,9 @@ class ProductController extends Controller
         $subcategories = SubCategory::all();
         $attributes = Attribute::all();
         $attributeValues = AttributeValue::all();
+        $freight_charges = FreightCharge::all();
 
-        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues'));
+        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges'));
     }
 
     /**
@@ -209,6 +218,7 @@ class ProductController extends Controller
             'slug' => 'required|max:255|string',
             'category_id' => 'required',
             'subcategory_id' => 'required',
+            'freight_charges' => 'required',
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -237,6 +247,7 @@ class ProductController extends Controller
             'slug' => $request->slug,
             'category_id' => $request->category_id,
             'subcategory_id' => $request->subcategory_id,
+            'freight_charge_id' => $request->freight_charges,
             'customer_price' => $request->customer_price,
             'business_price' => $request->business_price,
             'quantity' => $request->quantity,

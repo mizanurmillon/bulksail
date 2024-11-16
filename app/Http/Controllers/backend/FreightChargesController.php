@@ -23,8 +23,8 @@ class FreightChargesController extends Controller
              })
             ->addColumn('action', function ($data) {
                 return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                    <a href="#" type="button" class="btn btn-primary text-white" title="Edit"><i class="bx bx-pencil"></i></a>
-                    <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="btn btn-danger text-white" title="Delete"><i class="bx bx-trash"></i></a></div>';
+                    <a href="' . route('freightCharges.edit', $data->id) . '" type="button" class="btn btn-primary text-white" title="Edit"><i class="bx bx-pencil"></i></a>
+                    <a href="javaScript:void(0)" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="btn btn-danger text-white" title="Delete"><i class="bx bx-trash"></i></a></div>';
             })
             ->rawColumns(['action'])
             ->make(true);
@@ -77,7 +77,12 @@ class FreightChargesController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $freightCharge = FreightCharge::find($id);
+        if (!$freightCharge) {
+            flash()->error('freight charge not found');
+            return redirect()->back();
+        }
+        return view('backend.layouts.freight_charge.edit', compact('freightCharge'));
     }
 
     /**
@@ -85,7 +90,23 @@ class FreightChargesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'size_category' => 'required',
+            'destination' => 'required',
+            'charge' => 'required|numeric'
+        ]);
+        try {
+            FreightCharge::find($id)->update([
+                'size_category' => $request->size_category,
+                'destination' => $request->destination,
+                'charge' => $request->charge
+            ]);
+            flash()->success('freight charge updated successfully');
+            return redirect()->route('freightCharges.index');
+        } catch (\Exception $e) {
+            flash()->error($e->getMessage());
+            return redirect()->back();
+        }
     }
 
     /**

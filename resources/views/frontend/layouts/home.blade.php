@@ -11,19 +11,18 @@
 <!-- banner start -->
     <div id="carouselExampleCaptions" class="carousel slide " data-bs-ride="carousel">
       <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        @foreach ($image as $key => $slider)
+         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="{{ $key }}" class="{{ $key == 0 ? 'active' : '' }}" aria-current="{{ $key == 0 ? 'true' : '' }}" aria-label="Slide {{ $key + 1 }}"></button>
+        @endforeach
       </div>
       <div class="carousel-inner">
 
         @foreach ($image as $key => $slider)
 
-        <div class="carousel-item active">
+        <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
           <img src="{{ asset($slider->image ?? '') }}" class="d-block w-100" alt="banner">
           <div class="banner-section-btn">
-            <a href="#" class="section-btn">Create Your Free Account Today</a>
+            <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
           </div>
         </div>
 

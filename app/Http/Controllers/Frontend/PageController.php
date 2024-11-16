@@ -31,7 +31,7 @@ class PageController extends Controller
     {
 
         $products = Product::where('status', 'active')->get();
-        $categories = Category::all();
+        $categories = Category::where('status','active')->with('subcategories')->get();
         $subcategoryArray = [];
         if (!empty($request->get('subcategory_id'))) {
             $subcategoryArray = explode(',', $request->get('subcategory_id'));

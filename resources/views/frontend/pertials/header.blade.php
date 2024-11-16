@@ -130,24 +130,20 @@
     <!-- home categories list start -->
     <div class="home-categories-list">
     @if($categories->count() > 0)
-      @foreach($categories as $item)
-      <div>
+    @foreach($categories as $item)
+    <div>
         <div class="title">
-          {{ $item->name ?? '' }}
+            {{ $item->name ?? '' }}
         </div>
-        @php
-          $subCategories = DB::table('sub_categories')->where('category_id', $item->id)->get();
-        @endphp
         <div class="items">
-            @if($subCategories->count() > 0)
-            @foreach ($subCategories as $subCategory)
-                <a href="{{ route('subcategorywise.product',$subCategory->id) }}">{{ $subCategory->name ?? '' }}</a>
-            @endforeach
+            @if($item->subCategories->count() > 0)
+                @foreach ($item->subCategories as $subCategory)
+                    <a href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->name ?? '' }}</a>
+                @endforeach
             @endif
         </div>
-
-      </div>
-      @endforeach
+    </div>
+    @endforeach
     @endif
 
     </div>
