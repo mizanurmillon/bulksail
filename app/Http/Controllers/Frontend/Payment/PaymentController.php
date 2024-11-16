@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend\Payment;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,7 +39,7 @@ class PaymentController extends Controller
      */
     public function processPayment(Request $request): RedirectResponse
     {
-        //dd($request->all());
+        // dd($request->all());
         /* $request->validate([
             'name' => 'required|string|max:255',
             'phone' => ['required', 'regex:/^(\+?\d{1,3}[-.\s]?|\d{1,4})?((\d{10})|\d{3}[-.\s]?\d{3}[-.\s]?\d{4})$/'],
@@ -55,6 +56,47 @@ class PaymentController extends Controller
         ]); */
 
 
+        $items = Cart::content();
+
+
+        $total = (float) Cart::total();
+        // dd($total);
+        // order table update
+        $order = new Order;
+        $order->user_id = Auth::user()->id;
+        $order->order_number = generateOrderNumber();
+        $order->name = $request->name;
+        $order->email = $request->email;
+        $order->phone = $request->phone;
+        $order->address = $request->address;
+        $order->city = $request->city;
+        $order->island = $request->island;
+        $order->state = $request->state;
+        $order->postal_code = $request->postal_code;
+        $order->country = $request->country;
+        $order->shipping_cost = 0;
+        $order->tax = 0;
+        $order->total_amount = Cart::total();
+        $order->status = 'pending';
+        $order->save();
+
+        // order item table update
+        foreach ($items as $item) {
+            $orderItem = new OrderItem();
+            $orderItem->order_id = $order->id;
+            $orderItem->product_id = $item->id;
+            $orderItem->quantity = $item->qty;
+            $orderItem->price = $item->price;
+            $orderItem->save();
+        }
+
+
+
+
+
+
+
+        // payment update
         $cardNumber = $request->input('card_number');
         $expirationDate = $request->input('expiration_date');
         $cvv = $request->input('cvv');
@@ -73,7 +115,9 @@ class PaymentController extends Controller
 
         $transactionRequestType = new AnetAPI\TransactionRequestType();
         $transactionRequestType->setTransactionType("authCaptureTransaction");
-        $transactionRequestType->setAmount('1100.00');
+        $transactionRequestType->setAmount($total);
+
+
         $transactionRequestType->setPayment($payment);
 
         $request = new AnetAPI\CreateTransactionRequest();
@@ -87,11 +131,11 @@ class PaymentController extends Controller
         if ($response != null) {
             // $tresponse = $response->getTransactionResponse();
 
-            // if ($tresponse != null & $tresponse->getResponseCode() == "1") {
-                return back()->with('success', 'Payment successful!');
-            // } else {
-                //  return back()->with('error', "Payment failed: ");
-            // }
+            if ($tresponse != null & $tresponse->getResponseCode() == "1") {
+                return back()->with('success', 'Payment  successful!');
+            } else {
+                return back()->with('error', "Payment failed: ");
+            }
         } else {
             return back()->with('error', "Payment failed: " . $response->getMessages()->getMessage()[0]->getText());
         }
