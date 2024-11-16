@@ -68,6 +68,8 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //order routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/order', [OrderController::class, 'index'])->name('orders.index');
+     Route::post('/generate-purchase-order', [OrderController::class, 'generatePO'])->name('generatePO');
+
  });
 
  //suppliers routes
