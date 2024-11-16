@@ -129,9 +129,10 @@ class PaymentController extends Controller
         $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
 
         if ($response != null) {
-            // $tresponse = $response->getTransactionResponse();
+            // changes
+            $tresponse = $response->getTransactionResponse();
 
-            if ($response != null & $response->getResponseCode() == "1") {
+            if ($tresponse != null & $tresponse->getResponseCode() == "1") {
                 return back()->with('success', 'Payment  successful!');
             } else {
                 return back()->with('error', "Payment failed: ");
