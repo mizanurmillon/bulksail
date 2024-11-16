@@ -30,7 +30,14 @@ class PageController extends Controller
     public function products(Request $request)
     {
 
+        // dd($request->all());
+
         $products = Product::where('status', 'active')->get();
+
+
+
+
+
         $categories = Category::all();
         $subcategoryArray = [];
         if (!empty($request->get('subcategory_id'))) {
