@@ -12,6 +12,7 @@ use App\Models\Product;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Models\SubCategory;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -78,7 +79,8 @@ class ProductController extends Controller
         $categories = Category::all();
         $attributes =Attribute::all();
         $freight_charges = FreightCharge::all();
-        return view('backend.layouts.product.create', compact('categories', 'attributes','freight_charges'));
+        $suppliers = Supplier::all();
+        return view('backend.layouts.product.create', compact('categories', 'attributes','freight_charges','suppliers'));
     }
 
     /**
@@ -92,6 +94,7 @@ class ProductController extends Controller
             'category_id' => 'required',
             'subcategory_id' => 'required',
             'freight_charges' => 'required',
+            'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -114,6 +117,7 @@ class ProductController extends Controller
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
                 'freight_charge_id' => $request->freight_charges,
+                'supplier_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
                 'business_price' => $request->business_price,
                 'quantity' => $request->quantity,
@@ -204,8 +208,9 @@ class ProductController extends Controller
         $attributes = Attribute::all();
         $attributeValues = AttributeValue::all();
         $freight_charges = FreightCharge::all();
+        $suppliers = Supplier::all();
 
-        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges'));
+        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges','suppliers'));
     }
 
     /**
@@ -219,6 +224,7 @@ class ProductController extends Controller
             'category_id' => 'required',
             'subcategory_id' => 'required',
             'freight_charges' => 'required',
+            'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -248,6 +254,7 @@ class ProductController extends Controller
             'category_id' => $request->category_id,
             'subcategory_id' => $request->subcategory_id,
             'freight_charge_id' => $request->freight_charges,
+            'supplier_id' => $request->supplier_id,
             'customer_price' => $request->customer_price,
             'business_price' => $request->business_price,
             'quantity' => $request->quantity,

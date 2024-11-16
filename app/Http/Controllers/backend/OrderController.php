@@ -50,6 +50,9 @@ class OrderController extends Controller
                     $paymentStatus = $row->payment?->status == 'paid' ? 'paid' : 'unpaid';
                     return '<span class="badge ' . $badgeClass . '">' . $paymentStatus . '</span>';
                 })
+                ->editColumn('total_amount', function($row) {
+                    return '$'.$row->total_amount;
+                })
                 ->addColumn('status', function ($row) {
                     $statusColors = OrderStatus::map();
                     $currentColor = $statusColors[$row->status] ?? 'gray-500';
@@ -65,12 +68,12 @@ class OrderController extends Controller
 
                 ->addColumn('action', function ($data) {
                     return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                                <a href="#" type="button" class="btn btn-primary text-white" title="Edit">
-                                  <i class="bx bx-view"></i>
+                                <a href="#" type="button" class="btn btn-success text-white" title="Edit">
+                                  <i class="bx bxs-show"></i>
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['thumbnail','order_id','paymentStatus','quantity','payment_type','created_at', 'status', 'action'])
+                ->rawColumns(['thumbnail','order_id','paymentStatus','quantity','payment_type','created_at', 'status','total_amount','action'])
                 ->make(true);
         }
         return view('backend.layouts.order.index');

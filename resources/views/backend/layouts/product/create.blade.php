@@ -76,7 +76,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group mb-3 col-lg-4">
+                                    <div class="form-group mb-3 col-lg-3">
                                         <label for="barcode" class="form-lable">Barcode</label>
                                         <input type="text" id="barcode"
                                             class="form-control @error('barcode') is-invalid @enderror" name="barcode">
@@ -84,7 +84,21 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-                                    <div class="form-group mb-3 col-lg-4">
+                                    <div class="form-group mb-3 col-lg-3">
+                                        <label for="supplier_id" class="form-lable">Supplier <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="supplier_id" id="supplier_id"
+                                            class="form-control @error('supplier_id') is-invalid @enderror">
+                                            <option value="">Select Supplier</option>
+                                            @foreach ($suppliers as $supplier)
+                                                <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('category_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mb-3 col-lg-3">
                                         <label for="category_id" class="form-lable">Category <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="category_id" id="category_id"
@@ -98,7 +112,7 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-                                    <div class="form-group mb-3 col-lg-4">
+                                    <div class="form-group mb-3 col-lg-3">
                                         <label for="subcategory_id" class="form-lable">Sub Category <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="subcategory_id" id="subcategory_id"
@@ -302,6 +316,9 @@
         $(document).ready(function() {
             $('#subcategory_id').select2();
         });
+        $(document).ready(function() {
+            $('#supplier_id').select2();
+        })
         //title to slug
         $("#title").on('keyup', function() {
             $("#slug").val(generateSlug($(this).val()))

@@ -131,7 +131,7 @@ class PaymentController extends Controller
         if ($response != null) {
             // $tresponse = $response->getTransactionResponse();
 
-            if ($tresponse != null & $tresponse->getResponseCode() == "1") {
+            if ($response != null & $response->getResponseCode() == "1") {
                 return back()->with('success', 'Payment  successful!');
             } else {
                 return back()->with('error', "Payment failed: ");

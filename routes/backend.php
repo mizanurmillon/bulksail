@@ -26,7 +26,9 @@ use App\Http\Controllers\backend\settings\ProfileController;
 use App\Http\Controllers\backend\settings\SocialLinkController;
 use App\Http\Controllers\backend\settings\SystemController;
 use App\Http\Controllers\backend\SubCategoryController;
+use App\Http\Controllers\backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
 
 
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth:web', 'admin'])->name('dashboard');
@@ -66,6 +68,12 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //order routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/order', [OrderController::class, 'index'])->name('orders.index');
+ });
+
+ //suppliers routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('suppliers', SupplierController::class);
+     Route::post('/suppliers/status/{id}', [SupplierController::class, 'changeStatus'])->name('suppliers.status');
  });
 
 //Settings Routes

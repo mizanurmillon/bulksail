@@ -19,7 +19,7 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>OrderID</th>
+                                    <th>Order ID</th>
                                     <th>Customer Name</th>
                                     <th>Order Date</th>
                                     <th>Payment Type</th>
@@ -95,8 +95,8 @@
                         searchable: false
                     },
                     {
-                        data: 'order_number',
-                        name: 'order_number',
+                        data: 'order_id',
+                        name: 'order_id',
                         orderable: true,
                         searchable: true
                     },

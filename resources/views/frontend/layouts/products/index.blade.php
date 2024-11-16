@@ -16,7 +16,7 @@
           <div class="accordion" id="accordionExample">
             @if($categories->count() > 0)
             @foreach ($categories as $key => $item)
-            <div class="accordion-item">
+            <div class="accordion-item {{ $key == 0 ? 'active' : '' }}">
             <!-- Accordion Header -->
             <h2 class="accordion-header" id="heading{{ $key }}">
                 <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $key }}" aria-expanded="{{ $key == 0 ? 'true' : 'false' }}" aria-controls="collapse{{ $key }}">
