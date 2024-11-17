@@ -161,8 +161,7 @@
         });
 
         // delete Confirm
-        function showDeleteConfirm(id)
- {
+        function showDeleteConfirm(id) {
             event.preventDefault();
             Swal.fire({
                 title: 'Are you sure you want to delete this record?',
@@ -174,14 +173,12 @@
                 confirmButtonText: 'Yes, delete it!',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    deleteItem(id)
-;
+                    deleteItem(id);
                 }
             });
         };
         // Delete Button
-        function deleteItem(id)
- {
+        function deleteItem(id) {
             var url = '{{ route('attributes.destroy', ':id') }}';
             var csrfToken = '{{ csrf_token() }}';
             $.ajax({
@@ -227,15 +224,19 @@
                 $.ajax({
                     url: "{{ route('generatePO') }}",
                     method: 'POST',
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
                     data: {
                         order_ids: selectedOrders,
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
-                        // Open the response (PDF content) in a new tab
-                        var newWindow = window.open();
-                        newWindow.document.write(response);
-                        newWindow.document.close();
+                        var blob = new Blob([response], {
+                            type: 'application/pdf'
+                        });
+                        var url = window.URL.createObjectURL(blob);
+                        window.open(url, '_blank');
                     },
                     error: function(error) {
                         toastr.error('Error generating PO');

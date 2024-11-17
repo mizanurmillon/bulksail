@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Payment;
+use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -82,9 +83,13 @@ class PaymentController extends Controller
 
         // order item table update
         foreach ($items as $item) {
+            $product = Product::find($item->id);
+            // dd($product);
+
             $orderItem = new OrderItem();
             $orderItem->order_id = $order->id;
             $orderItem->product_id = $item->id;
+            $orderItem->supplier_id = $product->supplier_id;
             $orderItem->quantity = $item->qty;
             $orderItem->price = $item->price;
             $orderItem->save();
