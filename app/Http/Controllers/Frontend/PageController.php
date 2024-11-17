@@ -9,6 +9,7 @@ use App\Models\AttributeValue;
 use App\Models\Category;
 use App\Models\CMS;
 use App\Models\DynamicPage;
+use App\Models\Locations;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -94,8 +95,9 @@ class PageController extends Controller
     public function specialOrdersForm()
     {
 
-
-        return view('frontend.layouts.special_orders.form');
+        $categories = Category::where('status', 'active')->get();
+        $locations = Locations::all();
+        return view('frontend.layouts.special_orders.form',compact('categories','locations'));
     }
 
     public function howWorks()

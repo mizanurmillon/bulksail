@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend\Payment;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\OrderStatusHistory;
 use App\Models\Payment;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
@@ -78,6 +79,12 @@ class PaymentController extends Controller
         $order->total_amount = Cart::total();
         $order->status = 'pending';
         $order->save();
+
+        //order history
+        OrderStatusHistory::create([
+            'order_id' => $order->id,
+            'content' => 'Order Created'
+        ]);
 
         // order item table update
         foreach ($items as $item) {

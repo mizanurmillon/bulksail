@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('destination_islands', function (Blueprint $table) {
+        Schema::create('locations', function (Blueprint $table) {
             $table->id();
-            $table->string('island');
-            $table->string('island_code');
-            $table->float('delivery_rate',8,2);
+            $table->string('location_name')->nullable();
+            $table->string('order_deadline')->nullable();
+            $table->string('pickup_day')->nullable();
+            $table->string('location_phone')->nullable();
+            $table->string('location_address')->nullable();
             $table->timestamps();
         });
     }
@@ -25,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('destination_islands');
+        Schema::dropIfExists('locations');
     }
 };

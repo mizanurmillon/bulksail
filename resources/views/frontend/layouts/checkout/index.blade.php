@@ -215,7 +215,7 @@
 
                                     <input id="cvv" type="text"
                                         class="form-control @error('cvv') is-invalid @enderror" name="cvv" required
-                                        autocomplete="off" maxlength="4" placeholder="1234">
+                                        autocomplete="off" maxlength="4" placeholder="1234" maxlength="4">
 
                                     @error('cvv')
                                         <span class="invalid-feedback" role="alert">
