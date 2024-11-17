@@ -127,7 +127,7 @@ class HowItWork extends Controller
         $request->validate([
 
             'sub_title' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
+            'description' => 'required',
         ]);
 
         $data = CMS::find($id);

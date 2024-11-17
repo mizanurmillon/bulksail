@@ -28,8 +28,11 @@
         <div class="footer-col">
             <h3>About us</h3>
             <ul>
-                <li><a href="{{ route('termsAndConditions') }}">Terms & Conditions</a></li>
-                <li><a href="{{ route('privacyStatement') }}">Privacy Statement</a></li>
+                @if($pages->count() > 0)
+                @foreach($pages as $page)
+                <li><a href="{{ route('dynamicPages.show', $page->page_slug ?? '') }}">{{ $page->page_title }}</a></li>
+                @endforeach
+                @endif
             </ul>
         </div>
         <div class="footer-col">

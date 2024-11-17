@@ -25,7 +25,7 @@ class HowWorkTitle extends Controller
         $request->validate([
 
             'title' => 'string|max:255',
-            'short_description' => 'required|string|max:255',
+            'short_description' => 'required',
 
         ]);
 

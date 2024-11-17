@@ -78,7 +78,7 @@ class HandlingFrozenGoods extends Controller
         $request->validate([
 
             'sub_title' => 'string|max:255',
-            'short_description' => 'string|max:600',
+            'short_description' => 'string|max:1500',
 
         ]);
 
@@ -136,7 +136,7 @@ class HandlingFrozenGoods extends Controller
         $request->validate([
 
             'sub_title' => 'string|max:255',
-            'short_description' => 'string|max:600',
+            'short_description' => 'string|max:1500',
 
         ]);
 

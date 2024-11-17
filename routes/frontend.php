@@ -16,8 +16,7 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/handling-goods', 'handlingGoods')->name('handlingGoods');
     Route::get('/delivery-details', 'deliveryDetails')->name('deliveryDetails');
     Route::get('/pickup-locations', 'pickupLocations')->name('pickupLocations');
-    Route::get('/privacy-statement', 'privacyStatement')->name('privacyStatement');
-    Route::get('/terms-and-conditions', 'termsAndConditions')->name('termsAndConditions');
+    Route::get('/dynamic/page/{slug}', 'dynamicPages')->name('dynamicPages.show');
     Route::get('/products', 'products')->name('products');
     Route::get('/product-details/{slug}', 'productDetails')->name('productDetails');
     Route::get('/subcategorywise/product/{id}', 'productsBySubcategory')->name('subcategorywise.product');
@@ -43,3 +42,4 @@ Route::controller(ProfileController::class)->group(function () {
     Route::get('/profile', 'profile')->name('profile');
     Route::get('/user/logout', 'logout')->name('user.logout');
 });
+

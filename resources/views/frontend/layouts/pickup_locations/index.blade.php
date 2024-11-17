@@ -24,17 +24,17 @@
               <div class="pickup-location-content-left-img-area">
                   <div class="pickup-location-content-left-img-area-div">
                       <div class="pickup-location-image-area">
-                          <img src="{{ asset($image1->image) ?? '' }}" alt="" srcset="">
+                          <img src="{{ asset(isset($image1->image) ? $image1->image : 'frontend/assets/images/pickup-1.png') }}" alt="" srcset="">
                       </div>
 
                       <div class="pickup-location-image-area">
-                          <img src="{{ asset($image2->image) ?? '' }}" alt="" srcset="">
+                          <img src="{{ asset(isset($image2->image) ? $image2->image : 'frontend/assets/images/pickup-2.png') }}" alt="" srcset="">
                       </div>
 
                   </div>
                   <div class="pickup-location-content-left-img-area-div">
                       <div class="pickup-location-image-area">
-                          <img src="{{ asset($image3->image) ?? '' }}" alt="" srcset="">
+                          <img src="{{ asset(isset($image3->image) ? $image3->image : 'frontend/assets/images/pickup-3.png') }}" alt="" srcset="">
                       </div>
                   </div>
               </div>

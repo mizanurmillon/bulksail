@@ -139,7 +139,7 @@ class SpecialOrders extends Controller
         $request->validate([
 
             'title' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
+            'description' => 'required',
             'image' => 'required|image|mimes:jpg,jpeg,png,svg,gif|max:2048',
 
         ]);

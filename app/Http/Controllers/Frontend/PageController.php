@@ -8,8 +8,10 @@ use App\Http\Controllers\Controller;
 use App\Models\AttributeValue;
 use App\Models\Category;
 use App\Models\CMS;
+use App\Models\DynamicPage;
 use App\Models\Product;
 use Illuminate\Http\Request;
+
 class PageController extends Controller
 {
 
@@ -29,14 +31,8 @@ class PageController extends Controller
     }
     public function products(Request $request)
     {
-
         // dd($request->all());
-
         $products = Product::where('status', 'active')->get();
-
-
-
-
 
         $categories = Category::all();
         $subcategoryArray = [];
@@ -227,19 +223,11 @@ class PageController extends Controller
         return view('frontend.layouts.pickup_locations.index', $viewData);
     }
 
-    public function privacyStatement()
+    public function dynamicPages($slug)
     {
-
-        return view('frontend.layouts.privacy.index');
+        $page = DynamicPage::where('page_slug', $slug)->where('status', 'active')->first();
+        return view('frontend.layouts.page.index',compact('page'));
     }
-
-    public function termsAndConditions()
-    {
-
-        return view('frontend.layouts.terms.index');
-    }
-
-
     public function orders()
     {
 

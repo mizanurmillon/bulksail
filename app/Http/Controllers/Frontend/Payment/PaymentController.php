@@ -75,8 +75,6 @@ class PaymentController extends Controller
         $order->state = $request->state;
         $order->postal_code = $request->postal_code;
         $order->country = $request->country;
-        $order->shipping_cost = 0;
-        $order->tax = 0;
         $order->total_amount = Cart::total();
         $order->status = 'pending';
         $order->save();

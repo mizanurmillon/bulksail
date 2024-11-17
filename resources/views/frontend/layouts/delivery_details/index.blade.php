@@ -20,7 +20,7 @@
                 <div class="pickup-location-content-left">
                     <h3 class="pickup-location-heading">{{ $data->title ?? '' }}</h3>
                     <p class="pickup-location-para common-para">{!! $data->description ?? '' !!}</p>
-                    <div class="pickup-location-content-right-wrapper" style="margin-top: 20px;">
+                    {{--  <div class="pickup-location-content-right-wrapper" style="margin-top: 20px;">
                         <p class="common-para"> <span class="mr_5"><svg xmlns="http://www.w3.org/2000/svg" width="10"
                                     height="10" viewBox="0 0 10 10" fill="none">
                                     <circle cx="5" cy="5" r="5" fill="#4D4D4D" />
@@ -40,23 +40,23 @@
                                 </svg></span> Pickup is available from the
                             dispatch warehouse during regular business hours
                         </p>
-                    </div>
+                    </div>  --}}
                 </div>
                 <div class="pickup-location-content-right">
                     <div class="pickup-location-content-left-img-area">
                         <div class="pickup-location-content-left-img-area-div">
                             <div class="pickup-location-image-area">
-                                <img src="{{ asset($image1->image) ?? '' }}" alt="Dekivery Img" srcset>
+                                <img src="{{ asset(isset($image1->image) ? $image1->image : 'frontend/assets/images/delivery-img-1.png') }}" alt="Dekivery Img" srcset>
                             </div>
 
                             <div class="pickup-location-image-area">
-                                <img src="{{ asset($image2->image) ?? '' }}" alt="Dekivery Img" srcset>
+                                <img src="{{ asset(isset($image2->image) ? $image2->image : 'frontend/assets/images/delivery-img-2.png') }}" alt="Dekivery Img" srcset>
                             </div>
 
                         </div>
                         <div class="pickup-location-content-left-img-area-div">
                             <div class="pickup-location-image-area">
-                                <img src="{{ asset($image3->image) ?? '' }}" alt="Dekivery Img" srcset>
+                                <img src="{{ asset(isset($image3->image) ? $image3->image : 'frontend/assets/images/delivery-img-3.png') }}" alt="Dekivery Img" srcset>
                             </div>
                         </div>
                     </div>

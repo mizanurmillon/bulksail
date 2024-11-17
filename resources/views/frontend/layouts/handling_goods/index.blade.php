@@ -19,7 +19,7 @@
       <div class="handling-goods-content-wrapper">
           <div class="handling-goods-content-left">
               <div class="handling-goods-content-left-img-area">
-                  <img src="{{ asset('frontend/assets/images/goods-banner.png') }}" alt="" srcset="">
+                  <img src="{{ asset($image->image ?? '') }}" alt="" srcset="">
               </div>
           </div>
           <div class="handling-goods-content-right">

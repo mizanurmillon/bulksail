@@ -13,7 +13,7 @@ class Product extends Model
         'category_id',
         'subcategory_id',
         'freight_charge_id',
-        'suppliers_id',
+        'supplier_id',
         'title',
         'slug',
         'sku',

@@ -74,7 +74,7 @@ class WhyChooseBulksail extends Controller
         $request->validate([
 
             'sub_title' => 'string|max:255',
-            'description' => 'string|max:255',
+            'description' => 'string',
 
         ]);
 
@@ -130,7 +130,7 @@ class WhyChooseBulksail extends Controller
         $request->validate([
 
             'sub_title' => 'string|max:255',
-            'description' => 'string|max:255',
+            'description' => 'string',
 
         ]);
 
