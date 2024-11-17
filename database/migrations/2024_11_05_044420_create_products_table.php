@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('slug');
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->foreignId('subcategory_id')->constrained('sub_categories')->onDelete('cascade');
-            $table->foreignId('freight_charge_id')->constrained('freight_charges')->onDelete('cascade');
-            $table->foreignId('suppliers_id')->constrained('suppliers')->onDelete('cascade');
+            $table->integer('freight_charge_id');
+            $table->integer('supplier_id');
             $table->string('sku')->nullable();
             $table->string('barcode')->nullable();
             $table->decimal('customer_price', 8, 2);

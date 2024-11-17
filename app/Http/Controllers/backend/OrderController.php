@@ -9,9 +9,11 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
 use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Supplier;
 use Barryvdh\DomPDF\Facade\Pdf;
 
-
+use Illuminate\Support\Facades\DB;
 
 
 class OrderController extends Controller
@@ -107,23 +109,34 @@ class OrderController extends Controller
 
     public function generatePO(Request $request)
     {
-        // Validate order IDs
         $request->validate([
             'order_ids' => 'required|array',
-            'order_ids.*' => 'exists:orders,id',
         ]);
 
-
-        $orders = Order::whereIn('id', $request->order_ids)
-            ->with('orderItems', 'user')
+        $order_items = OrderItem::select([
+            'supplier_id',
+            'product_id',
+            DB::raw('SUM(quantity) as total_quantity'),
+            DB::raw('SUM(price) as total_price')
+        ])
+            ->with(['product', 'supplier'])
+            ->whereIn('order_id', $request->order_ids)
+            ->groupBy('supplier_id', 'product_id')
             ->get();
+        // dd($order_items);
 
+        // $grouped_by_supplier = $order_items->groupBy('supplier_id');
 
-        $pdfContent = view('backend.layouts.order.generate_po', compact('orders'))->render();
+        // // Fetch supplier details
+        // $suppliers = Supplier::whereIn('id', $grouped_by_supplier->keys())->get()->keyBy('id');
 
+        // // Add a fallback for missing suppliers
+        // $missing_suppliers = $grouped_by_supplier->keys()->diff($suppliers->keys());
+        // foreach ($missing_suppliers as $missing_id) {
+        //     $suppliers[$missing_id] = (object) ['name' => 'Unknown Supplier', 'id' => $missing_id];
+        // }
 
-        return response($pdfContent)
-            ->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="purchase_order_' . now()->format('Ymd_His') . '.pdf"');
+        $pdf = PDF::loadView('backend.layouts.order.generate_po', compact('order_items'));
+        return $pdf->download('purchase_order_' . now()->format('Ymd_His') . '.pdf');
     }
 }
