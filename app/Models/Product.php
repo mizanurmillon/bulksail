@@ -13,7 +13,7 @@ class Product extends Model
         'category_id',
         'subcategory_id',
         'freight_charge_id',
-        'supplier_id',
+        'suppliers_id',
         'title',
         'slug',
         'sku',
@@ -56,6 +56,10 @@ class Product extends Model
         return $this->hasManyThrough(Attribute::class, ProductAttributeValue::class);
     }
 
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id');
+    }
 
 
 

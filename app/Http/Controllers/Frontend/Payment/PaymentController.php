@@ -91,11 +91,6 @@ class PaymentController extends Controller
         }
 
 
-
-
-
-
-
         // payment update
         $cardNumber = $request->input('card_number');
         $expirationDate = $request->input('expiration_date');

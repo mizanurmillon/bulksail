@@ -61,7 +61,7 @@ class OrderController extends Controller
                 ->addColumn('status', function ($row) {
                     $statusColors = OrderStatus::map();
                     $currentColor = $statusColors[$row->status] ?? 'gray-500';
-                    $status = '<select onchange="changeStatus(' . $row->id . ',this)" id="order_status" class="bg-gray border border-' . $currentColor . '-500 text-' . $currentColor . '-500 text-sm form-select">';
+                    $status = '<select onchange="changeStatus(' . $row->id . ',this)" id="order_status" class="bg- border border-' . $currentColor . '-500 text-' . $currentColor . '-500 text-sm form-select">';
 
                     foreach ($statusColors as $key => $color) {
                         $selected = ($key == $row->status) ? 'selected' : '';
@@ -73,8 +73,8 @@ class OrderController extends Controller
 
                 ->addColumn('action', function ($data) {
                     $edit =  '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                                <a href="#" type="button" class="btn btn-primary text-white" title="Edit">
-                                  <i class="bx bx-view"></i>
+                                <a href="#" type="button" class="btn btn-success text-white" title="Edit">
+                                  <i class="bx bxs-show"></i>
                                 </a>
                             </div>';
 

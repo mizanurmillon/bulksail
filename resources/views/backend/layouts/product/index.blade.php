@@ -37,6 +37,7 @@
                                         <th>Sl</th>
                                         <th>Thumbnail</th>
                                         <th>Product Name</th>
+                                        <th>Supplier</th>
                                         <th>Category</th>
                                         <th>Sub Category</th>
                                         <th>Price</th>
@@ -131,6 +132,12 @@
                         }
                     },
                     {
+                        data: 'supplier',
+                        name: 'supplier',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'category',
                         name: 'category',
                         orderable: true,
@@ -143,8 +150,8 @@
                         searchable: true
                     },
                     {
-                        data: 'customer_price',
-                        name: 'customer_price',
+                        data: 'price',
+                        name: 'price',
                         orderable: true,
                         searchable: true
                     },

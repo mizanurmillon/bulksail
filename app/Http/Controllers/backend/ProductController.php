@@ -37,6 +37,12 @@ class ProductController extends Controller
                 ->addColumn('subcategory', function ($data) {
                     return $data->subcategory->name;
                 })
+                ->editColumn('price', function ($data) {
+                    return '$'.$data->customer_price;
+                })
+                ->addColumn('supplier', function ($data) {
+                    return $data->supplier->name;
+                })
                 ->editColumn('stock', function ($data) {
                     if($data->quantity > 0){
                         return '<span class="badge bg-success">Stock</span>';
@@ -65,7 +71,7 @@ class ProductController extends Controller
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['status','category','thumbnail','subcategory','stock','action'])
+                ->rawColumns(['status','category','thumbnail','subcategory','stock','action','supplier','price'])
                 ->make(true);
         }
         return view('backend.layouts.product.index');
@@ -117,7 +123,7 @@ class ProductController extends Controller
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
                 'freight_charge_id' => $request->freight_charges,
-                'supplier_id' => $request->supplier_id,
+                'suppliers_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
                 'business_price' => $request->business_price,
                 'quantity' => $request->quantity,
@@ -248,41 +254,44 @@ class ProductController extends Controller
         }else{
             $thumbnail_path = $product->thumbnail;
         }
-        $product->update([
-            'title' => $request->title,
-            'slug' => $request->slug,
-            'category_id' => $request->category_id,
-            'subcategory_id' => $request->subcategory_id,
-            'freight_charge_id' => $request->freight_charges,
-            'supplier_id' => $request->supplier_id,
-            'customer_price' => $request->customer_price,
-            'business_price' => $request->business_price,
-            'quantity' => $request->quantity,
-            'thumbnail' => $thumbnail_path,
-            'description' => $request->description,
-            'short_description' => $request->short_description,
-            'additional_information' => $request->additional_information
-        ]);
-        if ($request->hasFile('gallery_images')) {
-            // Delete existing gallery images
-            //ProductImage::where('product_id', $product->id)->delete();
+        try {
+            $product->update([
+                'title' => $request->title,
+                'slug' => $request->slug,
+                'category_id' => $request->category_id,
+                'subcategory_id' => $request->subcategory_id,
+                'freight_charge_id' => $request->freight_charges,
+                'suppliers_id' => $request->supplier_id,
+                'customer_price' => $request->customer_price,
+                'business_price' => $request->business_price,
+                'quantity' => $request->quantity,
+                'thumbnail' => $thumbnail_path,
+                'description' => $request->description,
+                'short_description' => $request->short_description,
+                'additional_information' => $request->additional_information
+            ]);
+            if ($request->hasFile('gallery_images')) {
 
-            foreach ($request->file('gallery_images') as $key=>$image) {
-                try {
-                    $imagePath = Helper::fileUpload($image, 'products/images', getFileName($image));
-                    ProductImage::create([
-                        'id' => $key,
-                        'product_id' => $product->id,
-                        'image_url' => $imagePath
-                    ]);
-                } catch (\Exception $e) {
-                    // Handle any exceptions (e.g., log error, show error message)
-                    return redirect()->back()->with('error', 'Failed to upload image.');
+                foreach ($request->file('gallery_images') as $key=>$image) {
+                    try {
+                        $imagePath = Helper::fileUpload($image, 'products/images', getFileName($image));
+                        ProductImage::create([
+                            'id' => $key,
+                            'product_id' => $product->id,
+                            'image_url' => $imagePath
+                        ]);
+                    } catch (\Exception $e) {
+                        // Handle any exceptions (e.g., log error, show error message)
+                        return redirect()->back()->with('error', 'Failed to upload image.');
+                    }
                 }
             }
+            flash()->success(__('Product updated successfully.'));
+            return redirect()->route('products.index');
+        } catch (\Exception $e) {
+            // Handle any exceptions (e.g., log error, show error message)
+            return redirect()->back()->with('error', 'Failed to update product.');
         }
-        flash()->success(__('Product updated successfully.'));
-        return redirect()->route('products.index');
     }
 
     /**

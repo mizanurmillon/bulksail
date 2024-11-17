@@ -13,8 +13,6 @@ class OrderItem extends Model
         'quantity',
         'price',
         'product_name',
-        'size',
-        'color',
     ];
     public function order(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

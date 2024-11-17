@@ -54,6 +54,7 @@
                             <div class="form-group mb-3">
                                 <label for="name" class="form-lable">Attribute Type <span class="text-danger">*</span></span></label>
                                 <select class="form-control" name="type" id="">
+                                    <option value="">Select Attribute Type</option>
                                     <option value="Color">Color</option>
                                     <option value="Size">Size</option>
                                     <option value="Material">Material</option>
