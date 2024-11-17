@@ -61,14 +61,20 @@ class Product extends Model
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 
+    public function order_items()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+
 
 
 
     public function calculateFinalPrice()
     {
         // Get the authenticated user's location
-        // $user = Auth::user();
-        $destination = 'BVI';
+        $user = Auth::user();
+        $destination = 'St. Maarten';
 
         // Base price of the product
         $productPrice = $this->customer_price;

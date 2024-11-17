@@ -202,7 +202,7 @@ class ProductController extends Controller
     {
         $product = Product::with(['images'])->find($id);
         // dd($product->customer_price);
-        $final_price = $product->calculateFinalPrice();
+        // $final_price = $product->calculateFinalPrice();
         // dd($final_price);
 
         if (!$product) {

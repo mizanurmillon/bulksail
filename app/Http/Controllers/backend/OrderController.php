@@ -61,17 +61,30 @@ class OrderController extends Controller
                     return '<span class="badge ' . $badgeClass . '">' . $paymentStatus . '</span>';
                 })
                 ->addColumn('status', function ($row) {
+                    // Map of status to colors
                     $statusColors = OrderStatus::map();
-                    $currentColor = $statusColors[$row->status] ?? 'gray-500';
-                    $status = '<select onchange="changeStatus(' . $row->id . ',this)" id="order_status" class="bg- border border-' . $currentColor . '-500 text-' . $currentColor . '-500 text-sm form-select">';
+
+
+                    $currentColor = $statusColors[$row->status] ?? 'gray';
+
+
+                    $status = '<select onchange="changeStatus(' . $row->id . ',this)" id="order_status" class="bg-' . $currentColor . '-500 border border-' . $currentColor . '-500 text-' . $currentColor . '-500 text-sm form-select">';
+
 
                     foreach ($statusColors as $key => $color) {
+
                         $selected = ($key == $row->status) ? 'selected' : '';
-                        $status .= '<option class="text-' . $color . '" ' . $selected . ' value="' . $key . '">' . ucfirst($key) . '</option>';
+                        $status .= '<option class="p-1" ' . $selected . ' value="' . $key . '" style="color: #' . hexColorForStatus($color) . ';">' . ucfirst($key) . '</option>';
                     }
+
                     $status .= '</select>';
+
                     return $status;
                 })
+
+
+
+
 
                 ->addColumn('action', function ($data) {
                     $edit =  '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
@@ -113,30 +126,22 @@ class OrderController extends Controller
             'order_ids' => 'required|array',
         ]);
 
+        // Fetch and group items by supplier
         $order_items = OrderItem::select([
             'supplier_id',
             'product_id',
             DB::raw('SUM(quantity) as total_quantity'),
-            DB::raw('SUM(price) as total_price')
+            DB::raw('SUM(price * quantity) as total_price')
         ])
             ->with(['product', 'supplier'])
             ->whereIn('order_id', $request->order_ids)
             ->groupBy('supplier_id', 'product_id')
             ->get();
-        // dd($order_items);
 
-        // $grouped_by_supplier = $order_items->groupBy('supplier_id');
 
-        // // Fetch supplier details
-        // $suppliers = Supplier::whereIn('id', $grouped_by_supplier->keys())->get()->keyBy('id');
+        $grouped_by_supplier = $order_items->groupBy('supplier_id');
 
-        // // Add a fallback for missing suppliers
-        // $missing_suppliers = $grouped_by_supplier->keys()->diff($suppliers->keys());
-        // foreach ($missing_suppliers as $missing_id) {
-        //     $suppliers[$missing_id] = (object) ['name' => 'Unknown Supplier', 'id' => $missing_id];
-        // }
-
-        $pdf = PDF::loadView('backend.layouts.order.generate_po', compact('order_items'));
+        $pdf = PDF::loadView('backend.layouts.order.generate_po', compact('grouped_by_supplier'));
         return $pdf->download('purchase_order_' . now()->format('Ymd_His') . '.pdf');
     }
 }
