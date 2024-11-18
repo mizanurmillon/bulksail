@@ -31,34 +31,16 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-
-        /* $userId = Auth::user()->id;
-        $businessUser = BusinessUser::find($userId); */
-
-        /* if($businessUser) {
-            $request->validate([
-                'business_name' => ['string', 'required', 'max:255'],
-                'first_name' => ['required', 'string', 'max:255'],
-                'last_name' => ['required', 'string', 'max:255'],
-                'username' => ['required', 'string', 'max:255', 'unique:'.User::class],
-                'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-                'password' => ['required', 'confirmed', Rules\Password::defaults()],
-                'terms' => ['accepted'],
-                'accountType' => ['required'],
-                'trade_license' => ['required', 'image', 'max:2048'],
-            ]);
-        } */
-
+        // dd($request->all());
         $request->validate([
-            'business_name' => ['string', 'required', 'max:255'],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:'.User::class],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'terms' => ['accepted'],
-            'accountType' => ['required'],
-            'trade_license' => ['required', 'image', 'max:2048'],
+            'account_type' => ['required'],
+            'island' => ['required'],
         ]);
 
         if ($request->hasFile('trade_license') && $request->file('trade_license')->isValid()) {
@@ -73,7 +55,7 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
-            'account_type' => $request->accountType,
+            'account_type' => $request->account_type,
             'island' => $request->island,
             'address' => $request->address,
         ]);
@@ -87,7 +69,7 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
-
+        flash()->success('Registration Successfully');
         return redirect(route('home', absolute: false));
     }
 }

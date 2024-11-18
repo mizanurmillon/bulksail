@@ -10,8 +10,10 @@ use App\Models\Category;
 use App\Models\CMS;
 use App\Models\DynamicPage;
 use App\Models\Locations;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PageController extends Controller
 {
@@ -232,13 +234,11 @@ class PageController extends Controller
     }
     public function orders()
     {
-
-        return view('frontend.layouts.orders.index');
-    }
-
-    public function accountDetails()
-    {
-
-        return view('frontend.layouts.account_details.index');
+        if(!Auth::check()){
+            session()->flash('error', 'Please login first');
+            return redirect()->route('login');
+        }
+        $orders = Order::where('user_id', Auth::user()->id)->with(['orderItems'])->get();
+        return view('frontend.layouts.orders.index',compact('orders'));
     }
 }

@@ -23,7 +23,6 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/product-details/{slug}', 'productDetails')->name('productDetails');
     Route::get('/subcategorywise/product/{id}', 'productsBySubcategory')->name('subcategorywise.product');
     Route::get('/orders', 'orders')->name('orders');
-    Route::get('/account-details', 'accountDetails')->name('accountDetails');
 });
 
 Route::controller(CartController::class)->group(function () {

@@ -4,20 +4,12 @@
 
 @push('styles')
     <!-- ==== All Css Links ==== -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/aos.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.carousel.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.theme.default.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/magnific-popup.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/all.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/fontawesome.min.css') }}">
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
-    {{-- <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/product.css') }}" /> --}}
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/responsive.css') }}" />
 @endpush
 
@@ -28,9 +20,9 @@
                 <h2 class="common-heading-2 text-start mb-3">Account</h2>
                 <div class="account-details-content-wrapper d-flex align-items-baseline">
                     <div class="menu-wrapper d-flex flex-column">
-                        <a class="menu-wrapper-item" href="{{ route('accountDetails') }}">Account Details</a>
+                        <a class="menu-wrapper-item" href="{{ route('profile') }}">Account Details</a>
                         <a class="menu-wrapper-item active" href="{{ route('orders') }}">Orders</a>
-                        <button class="menu-wrapper-item">Logout</button>
+                        <a class="menu-wrapper-item" href="{{ route('user.logout') }}">Logout</a>
                     </div>
                     <div class="details-component overflow-hidden">
                         <div class="order-table-container table-responsive">
@@ -45,27 +37,35 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @if($orders->count() > 0)
+                                    @foreach($orders as $order)
                                     <tr class="tm-tr">
-                                        <td>#1921</td>
-                                        <td>March 12, 2025</td>
-                                        <td>Processing</td>
-                                        <td>$125.0 for 2 items</td>
+                                        <td>#{{ $order->order_number }}</td>
+                                        <td>{{ $order->created_at->format('F d, Y') }}</td>
+                                        <td>
+                                            @if($order->status == 'pending')
+                                            <span class="badge badge-warning bg-warning">Pending</span>
+                                            @elseif($order->status == 'processing')
+                                            <span class="badge badge-primary bg-primary">Processing</span>
+                                            @elseif($order->status == 'delivered')
+                                            <span class="badge badge-success bg-success">Delivered</span>
+                                            @elseif($order->status == 'shipped')
+                                            <span class="badge badge-info bg-info">Shipped</span>
+                                            @elseif($order->status == 'canceled')
+                                            <span class="badge badge-danger bg-danger">Canceled</span>
+                                            @else
+                                            <span class="badge badge-danger bg-danger">Unknown</span>
+                                            @endif
+                                        </td>
+                                        <td>${{ $order->total_amount }}</td>
                                         <td><a href="#" class="view-link">View</a></td>
                                     </tr>
-                                    <tr class="tm-tr">
-                                        <td>#1921</td>
-                                        <td>March 12, 2025</td>
-                                        <td>Processing</td>
-                                        <td>$125.0 for 2 items</td>
-                                        <td><a href="#" class="view-link">View</a></td>
+                                    @endforeach
+                                    @else
+                                    <tr>
+                                        <td colspan="5" class="text-center">No orders found</td>
                                     </tr>
-                                    <tr class="tm-tr">
-                                        <td>#1921</td>
-                                        <td>March 12, 2025</td>
-                                        <td>Processing</td>
-                                        <td>$125.0 for 2 items</td>
-                                        <td><a href="#" class="view-link">View</a></td>
-                                    </tr>
+                                    @endif
                                 </tbody>
                             </table>
                         </div>
@@ -79,10 +79,4 @@
 
 @push('scripts')
     <!-- ==== All Js Links ==== -->
-    <!-- ==== All Js Links ==== -->
-    <script src="{{ asset('frontend/assets/js/jquery-3.7.1.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/plugins.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
-    <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
 @endpush

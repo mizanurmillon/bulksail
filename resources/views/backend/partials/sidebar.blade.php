@@ -113,9 +113,9 @@
         </li>
 
     <!-- Order components -->
-    <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : '' }}">
+    <li class="menu-item {{ Request::routeIs('orders.index') || Request::routeIs('orders.show') ? 'active open' : '' }}">
         <a href="javascript:void(0)" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-copy"></i>
+            <i class="menu-icon tf-icons bx bx-cart"></i>
             <div data-i18n="Extended UI">Orders</div>
         </a>
         <ul class="menu-sub">
@@ -132,6 +132,12 @@
             </li>
             @endforeach
         </ul>
+    </li>
+    <li class="menu-item {{ Request::routeIs('customer.index') ? 'active open' : '' }}">
+        <a href="{{ route('customer.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-user"></i>
+            <div data-i18n="Extended UI">Customer</div>
+        </a>
     </li>
 
         {{-- settings page ends here --}}

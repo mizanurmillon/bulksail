@@ -5,15 +5,16 @@ namespace App\Http\Controllers\backend;
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 
-use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
-
 use App\Models\Order;
 use App\Models\OrderItem;
+
+use App\Models\OrderStatusHistory;
 use App\Models\Supplier;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\Facades\DataTables;
 
 
 class OrderController extends Controller
@@ -23,7 +24,7 @@ class OrderController extends Controller
         if ($request->ajax()) {
             $data = Order::latest()->when($request->status, function ($query, $status) {
                 $query->where('status', $status);
-            })->with('user')->with('payment')->withSum('orderItems', 'price')->withSum('orderItems', 'quantity');
+            })->with('user')->with('payments')->withSum('orderItems', 'price')->withSum('orderItems', 'quantity');
             $status = $request->status;
             if (in_array($status, OrderStatus::keys())) {
                 $data->where('status', $status);
@@ -53,72 +54,73 @@ class OrderController extends Controller
                     return $row->order_items_sum_quantity;
                 })
                 ->addColumn('payment_type', function ($row) {
-                    return ucfirst($row->payment?->payment_method);
+                    return ucfirst($row->payments?->payment_method);
                 })
                 ->addColumn('paymentStatus', function ($row) {
-                    $badgeClass = $row->payment?->status == 'paid' ? 'badge-success' : 'badge-danger';
-                    $paymentStatus = $row->payment?->status == 'paid' ? 'paid' : 'unpaid';
+                    $badgeClass = $row->payments?->status == 'paid' ? 'badge-success' : 'badge-danger';
+                    $paymentStatus = $row->payments?->status == 'paid' ? 'paid' : 'unpaid';
                     return '<span class="badge ' . $badgeClass . '">' . $paymentStatus . '</span>';
                 })
                 ->addColumn('status', function ($row) {
                     // Map of status to colors
                     $statusColors = OrderStatus::map();
-
-
                     $currentColor = $statusColors[$row->status] ?? 'gray';
-
-
                     $status = '<select onchange="changeStatus(' . $row->id . ',this)" id="order_status" class="bg-' . $currentColor . '-500 border border-' . $currentColor . '-500 text-' . $currentColor . '-500 text-sm form-select">';
-
-
                     foreach ($statusColors as $key => $color) {
-
                         $selected = ($key == $row->status) ? 'selected' : '';
                         $status .= '<option class="p-1" ' . $selected . ' value="' . $key . '" style="color: #' . hexColorForStatus($color) . ';">' . ucfirst($key) . '</option>';
                     }
-
                     $status .= '</select>';
-
                     return $status;
                 })
-
-
-
-
-
                 ->addColumn('action', function ($data) {
                     $edit =  '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                                <a href="#" type="button" class="btn btn-success text-white" title="Edit">
+                                <a href="' . route('orders.show', $data->id) . '" type="button" class="btn text-white" title="view" style="background-color: #696cff;">
                                   <i class="bx bxs-show"></i>
                                 </a>
                             </div>';
-
-
                     $select = '<input type="checkbox" class="order-checkbox ms-3" value="' . $data->id . '">';
-
                     return $edit . ' ' . $select;
                 })
-
-
-
-
-
-
-
-
                 ->rawColumns(['thumbnail', 'order_id', 'paymentStatus', 'quantity', 'payment_type', 'created_at', 'status', 'action'])
-
-
                 ->make(true);
         }
         return view('backend.layouts.order.index');
     }
 
+    public function changeStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status'=>'required|in:'.implode(',',OrderStatus::keys()),
+        ]);
+        try {
+            $statusDescription = match ($request->status) {
+                OrderStatus::PENDING => 'Order has been created and is pending.',
+                OrderStatus::PROCESSING => 'Order is being processed.',
+                OrderStatus::SHIPPED => 'Order has been shipped.',
+                OrderStatus::DELIVERED => 'Order has been delivered',
+                OrderStatus::CANCELED => 'Order has been canceled.',
+                default => 'Status updated.',
+            };
+            $order = Order::with('user')->findOrFail($id);
+            if (empty($order)) return response()->json(['message'=>'Order not found'],404);
+            $order->status = $request->status;
+            $order->save();
 
-
-
-
-
+            OrderStatusHistory::create([
+                'order_id'=>$order->id,
+                'content' => $statusDescription
+            ]);
+            return response()->json([
+                'status' => $order->status,
+                'message'=>'Status updated successfully.'
+            ]);
+        }catch (\Exception $exception){
+            return response()->json([
+                'message'=>$exception->getMessage()
+            ],500);
+        }
+    }
 
     public function generatePO(Request $request)
     {
@@ -143,5 +145,29 @@ class OrderController extends Controller
 
         $pdf = PDF::loadView('backend.layouts.order.generate_po', compact('grouped_by_supplier'));
         return $pdf->download('purchase_order_' . now()->format('Ymd_His') . '.pdf');
+    }
+
+    public function show($id)
+    {
+        $order = Order::with('user')->with(['payments', 'orderItems', 'orderStatusHistories','notes'])->findOrFail($id);
+        if (empty($order)){
+            abort(404);
+        }
+        return view('backend.layouts.order.show', compact('order'));
+    }
+
+    public function note(Request $request, $id)
+    {
+        $request->validate([
+            'note' => 'required|string|max:500',
+        ]);
+
+        $order = Order::findOrFail($id);
+        $order->notes()->create([
+            'description'=>$request->note,
+        ]);
+        flash()->success("Note added successfully");
+        return redirect()->back();
+
     }
 }

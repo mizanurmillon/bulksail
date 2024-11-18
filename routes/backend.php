@@ -17,9 +17,11 @@ use App\Http\Controllers\backend\CMS\ProductPageBanner;
 use App\Http\Controllers\backend\CMS\SpecialOrders;
 use App\Http\Controllers\backend\CMS\StayConnectedWithBulksail;
 use App\Http\Controllers\backend\CMS\WhyChooseBulksail;
+use App\Http\Controllers\backend\CustomerController;
 use App\Http\Controllers\backend\DashboardController;
 use App\Http\Controllers\Backend\FreightChargesController;
 use App\Http\Controllers\backend\OrderController;
+use App\Http\Controllers\backend\PDF\InvoiceController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\backend\settings\DynamicPageController;
 use App\Http\Controllers\backend\settings\ProfileController;
@@ -28,6 +30,8 @@ use App\Http\Controllers\backend\settings\SystemController;
 use App\Http\Controllers\backend\SubCategoryController;
 use App\Http\Controllers\backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
+
 
 
 
@@ -68,9 +72,28 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //order routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/order', [OrderController::class, 'index'])->name('orders.index');
+     Route::post('/order/status/{id}', [OrderController::class, 'changeStatus'])->name('orders.status');
      Route::post('/generate-purchase-order', [OrderController::class, 'generatePO'])->name('generatePO');
+     Route::get('/order/show/{id}', [OrderController::class, 'show'])->name('orders.show');
+     Route::post('/order/note/{id}', [OrderController::class, 'note'])->name('order.note');
 
  });
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::get('/download/invoice/{id}', [InvoiceController::class, 'invoice'])->name('download.invoice');
+ });
+
+ //customer routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::get('/customers', [CustomerController::class, 'index'])->name('customer.index');
+ });
+
+ //How Work Title routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('howWorkTitle', HowWorkTitle::class);
+     Route::post('/howWorkTitle/status/{id}', [HowWorkTitle::class, 'changeStatus'])->name('howWorkTitle.status');
+ });
+
+ //How It Work routes
 
  //suppliers routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {

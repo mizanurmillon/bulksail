@@ -20,10 +20,6 @@
                                 Generate PO
                             </button>
                         </div>
-
-
-
-
                     </div>
                     <div class="card-body">
                         <div class="table-responsive mt-4 p-4">
@@ -34,7 +30,6 @@
                                         <th>OrderID</th>
                                         <th>Customer Name</th>
                                         <th>Order Date</th>
-
                                         <th>Quantity</th>
                                         <th>Total Amount</th>
                                         <th>Status</th>
@@ -159,60 +154,7 @@
                 });
             }
         });
-
-        // delete Confirm
-        function showDeleteConfirm(id) {
-            event.preventDefault();
-            Swal.fire({
-                title: 'Are you sure you want to delete this record?',
-                text: 'If you delete this, it will be gone forever.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    deleteItem(id);
-                }
-            });
-        };
-        // Delete Button
-        function deleteItem(id) {
-            var url = '{{ route('attributes.destroy', ':id') }}';
-            var csrfToken = '{{ csrf_token() }}';
-            $.ajax({
-                type: "DELETE",
-                url: url.replace(':id', id),
-                headers: {
-                    'X-CSRF-TOKEN': csrfToken
-                },
-                success: function(resp) {
-                    console.log(resp);
-                    // Reloade DataTable
-                    $('#data-table').DataTable().ajax.reload();
-                    if (resp.success === true) {
-                        // show toast message
-                        Swal.fire({
-                            title: "Good job!",
-                            text: resp.message,
-                            icon: "success"
-                        });
-
-                    } else if (resp.errors) {
-                        toastr.error(resp.errors[0]);
-                    } else {
-                        toastr.error(resp.message);
-                    }
-                }, // success end
-                error: function(error) {
-                    // location.reload();
-                } // Error
-            });
-        }
     </script>
-
-
     <script>
         $('#generate-po-btn').on('click', function() {
             var selectedOrders = [];
@@ -250,5 +192,33 @@
                 });
             }
         });
+    </script>
+    <script>
+        function changeStatus(id,element){
+            let url = '{{ route('orders.status', ':id') }}';
+            let csrfToken = '{{ csrf_token() }}';
+            let val = $(element).val()
+            $.ajax({
+                type: "POST",
+                url: url.replace(':id', id),
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken
+                },
+                data:{
+                    'status':  val
+                },
+                success: function(resp) {
+                    $('#data-table').DataTable().ajax.reload();
+                    flasher.success(resp.message);
+                },
+                error: function(error) {
+                    if(error.responseJSON?.message){
+                        flasher.error(error.responseJSON?.message);
+                    }else {
+                        flasher.error('Something went wrong. Please try again later.');
+                    }
+                }
+            });
+        }
     </script>
 @endpush

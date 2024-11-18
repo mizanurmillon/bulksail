@@ -64,7 +64,7 @@
             <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
             <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
          <div class="item">
-          <a href="" class="img-content">
+          <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
             <img src="{{ asset($product->thumbnail ?? 'frontend/assets/images/product-1.png') }}" alt="">
           </a>
           <div class="text-content">

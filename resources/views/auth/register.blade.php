@@ -48,17 +48,17 @@
                             <label>Account Type<span>*</span></label>
                             <div class="account-type-options">
                               <label class="tm-option-label checkbox style-c tm-style-c-checkbox" id="terms">
-                                <input type="radio" name="accountType" value="customer" checked/>
+                                <input type="radio" name="account_type" value="customer" checked/>
                                 <div class="checkbox__checkmark rounded-circle"></div> I am a
                                 customer<span>*</span>
                               </label>
                               <label class="tm-option-label checkbox style-c tm-style-c-checkbox" id="terms">
-                                <input type="radio" name="accountType" value="business"/>
+                                <input type="radio" name="account_type" value="business"/>
                                 <div class="checkbox__checkmark rounded-circle"></div> Business
                                 account
                               </label>
                             </div>
-                            @error('role')
+                            @error('account_type')
                             <div class="invalid-feedback d-block">{{$message}}</div>
                             @enderror
                         </div>
@@ -67,13 +67,16 @@
                         <div class="tm-input-group island-div ">
                             <label for="island">Select your
                                 Island<span>*</span></label>
-                            <select id="island"
-                                class="tm-select-island">
+                            <select id="island" class="tm-select-island @error('island') is-invalid @enderror" name="island">
+                                <option value="">Select your Island</option>
                                 <option value="ST Thoma">ST Thomas</option>
-                                <option value="Tortola 1">Tortola 1</option>
-                                <option value="St. Maarten 2">St. Maarten 2</option>
-                                <option value="St. Croix 2">St. Croix 2</option>
+                                <option value="Tortola">Tortola</option>
+                                <option value="St. Maarten">St. Maarten</option>
+                                <option value="St. Croix">St. Croix</option>
                             </select>
+                            @error('island')
+                            <div class="invalid-feedback d-block">{{$message}}</div>
+                            @enderror
                         </div>
                     </div>
 

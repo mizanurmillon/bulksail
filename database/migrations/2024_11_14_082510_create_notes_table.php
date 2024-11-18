@@ -18,8 +18,8 @@ return new class extends Migration
         });
         Schema::create('order_notes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
-            $table->foreignId('note_id')->constrained('orders')->onDelete('cascade');
+            $table->foreignId('order_id')->constrained();
+            $table->foreignId('note_id')->constrained();
             $table->unique(['order_id', 'note_id']);
             $table->timestamps();
         });
