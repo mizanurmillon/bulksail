@@ -29,6 +29,7 @@ class User extends Authenticatable
         'avatar',
         'trade_license',
         'role',
+        'account_type',
         'island',
         'address',
         'status',
@@ -57,6 +58,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function business_user()
+    {
+        return $this->hasOne(BusinessUser::class, 'user_id', 'id');
+    }
+
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
@@ -64,6 +70,6 @@ class User extends Authenticatable
 
     public function orders(): HasMany
     {
-        return $this->hasMany(Order::class)->whereNot('status','temp');
+        return $this->hasMany(Order::class)->whereNot('status','new');
     }
 }

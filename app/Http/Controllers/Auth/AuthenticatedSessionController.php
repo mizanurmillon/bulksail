@@ -24,7 +24,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+        if (Auth::attempt(['email' => $request->email, 'password' => $request->password, 'status' => 'active'])) {
             $request->authenticate();
             $request->session()->regenerate();
             flash()->success('Login Successfully');
@@ -34,6 +34,7 @@ class AuthenticatedSessionController extends Controller
                 return redirect()->intended(route('home', absolute: false));
             }
         }else{
+            flash()->error('Login Failed! Your account not approved please contact admin');
             return back()->withErrors([
                 'email' => 'The provided credentials do not match our records.',
             ]);

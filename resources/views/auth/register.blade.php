@@ -48,12 +48,12 @@
                             <label>Account Type<span>*</span></label>
                             <div class="account-type-options">
                               <label class="tm-option-label checkbox style-c tm-style-c-checkbox" id="terms">
-                                <input type="radio" name="account_type" value="customer" checked/>
+                                <input type="radio" name="accountType" value="customer" checked/>
                                 <div class="checkbox__checkmark rounded-circle"></div> I am a
                                 customer<span>*</span>
                               </label>
                               <label class="tm-option-label checkbox style-c tm-style-c-checkbox" id="terms">
-                                <input type="radio" name="account_type" value="business"/>
+                                <input type="radio" name="accountType" value="business"/>
                                 <div class="checkbox__checkmark rounded-circle"></div> Business
                                 account
                               </label>

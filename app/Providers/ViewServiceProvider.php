@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Category;
 use App\Models\DynamicPage;
+use App\Models\Locations;
 use App\Models\SubCategory;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -31,6 +32,10 @@ class ViewServiceProvider extends ServiceProvider
         view::composer('frontend.main', function ($view) {
             $pages =DynamicPage::where('status','active')->limit(5)->get(); //get all active pages
             $view->with('pages', $pages);
+        });
+        view::composer('frontend.main', function ($view) {
+            $locations =Locations::all(); //get all active pages
+            $view->with('locations', $locations);
         });
     }
 }

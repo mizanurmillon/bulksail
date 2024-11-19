@@ -31,26 +31,15 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <div class="section-text">
-              Delivery options and delivery speeds may vary for different locations
-            </div>
-            <div class="apply-zip-code mt-5 d-flex gap-3 flex-wrap align-items-center justify-content-between ">
-              <input placeholder="Enter zip code" type="text">
-              <button class="apply-zip-code-btn section-btn ">Apply</button>
-            </div>
-            <div class="or-line-container mt-4">
-              <div class="or-line" ></div>
-              <div>or ship outside the USA</div>
-              <div class="or-line" ></div>
-            </div>
             <select class="nice-select mt-4 w-100 ">
-              <option value="">Usa</option>
-              <option value="">China</option>
-              <option value="">Brazil</option>
+              <option value="St Thomas">St Thomas</option>
+              <option value="Tortola">Tortola</option>
+              <option value="St. Maarten">St. Maarten</option>
+              <option value="St. Croix">St. Croix</option>
             </select>
           </div>
           <div class="modal-footer mt-3">
-            <button data-bs-dismiss="modal" type="button" class="section-btn py-2 px-4 ">Done</button>
+            <button data-bs-dismiss="modal" type="button" class="section-btn py-2 px-4 ">Apply</button>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\backend\AttributesController;
 
 use App\Http\Controllers\backend\AttributeValueController;
+use App\Http\Controllers\backend\BusinessController;
 use App\Http\Controllers\backend\CategoryController;
 use App\Http\Controllers\backend\CMS\HandlingFrozenGoods;
 use App\Http\Controllers\backend\CMS\HomePageBanner;
@@ -30,6 +31,7 @@ use App\Http\Controllers\backend\settings\SystemController;
 use App\Http\Controllers\backend\SubCategoryController;
 use App\Http\Controllers\backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -85,6 +87,20 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //customer routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/customers', [CustomerController::class, 'index'])->name('customer.index');
+     Route::get('/customer/show/{id}', [CustomerController::class, 'show'])->name('customer.show');
+ });
+
+ //business routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/business', [BusinessController::class, 'index'])->name('business.index');
+    route::get('/business/show/{id}', [BusinessController::class, 'show'])->name('business.show');
+    Route::post('/business/status/{id}', [BusinessController::class, 'approve'])->name('business.status');
+ });
+
+ //Stay Connected With Bulksail routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('stayConnectedWithBulksail', StayConnectedWithBulksail::class);
+     Route::post('/stayConnectedWithBulksail/status/{id}', [StayConnectedWithBulksail::class, 'changeStatus'])->name('stayConnectedWithBulksail.status');
  });
 
  //How Work Title routes

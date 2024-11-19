@@ -133,10 +133,16 @@
             @endforeach
         </ul>
     </li>
-    <li class="menu-item {{ Request::routeIs('customer.index') ? 'active open' : '' }}">
+    <li class="menu-item {{ Request::routeIs('customer.index') || Request::routeIs('customer.show') ? 'active open' : '' }}">
         <a href="{{ route('customer.index') }}" class="menu-link">
-            <i class="menu-icon tf-icons bx bx-user"></i>
+            <i class="menu-icon tf-icons bx bx-group"></i>
             <div data-i18n="Extended UI">Customer</div>
+        </a>
+    </li>
+    <li class="menu-item {{ Request::routeIs('business.index') || Request::routeIs('business.show') ? 'active open' : '' }}">
+        <a href="{{ route('business.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-group"></i>
+            <div data-i18n="Extended UI">Business Account</div>
         </a>
     </li>
 
