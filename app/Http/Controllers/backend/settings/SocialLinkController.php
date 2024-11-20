@@ -79,7 +79,7 @@ class SocialLinkController extends Controller
         $request->validate([
 
             'social_name' => 'required|max:255|string',
-            'icon' => 'required|mimes:svg|max:2048',
+            'icon' => 'required|mimes:svg,jpeg,png|max:2048',
             'link' => 'required|max:255|string',
 
         ]);

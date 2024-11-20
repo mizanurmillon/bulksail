@@ -34,22 +34,25 @@ class PageController extends Controller
     public function products(Request $request)
     {
         // dd($request->all());
-        $products = Product::where('status', 'active')->get();
+
 
         $categories = Category::all();
-        $subcategoryArray = [];
-        if (!empty($request->get('subcategory_id'))) {
-            $subcategoryArray = explode(',', $request->get('subcategory_id'));
-            $products = Product::where('status', 'active')->whereIn('subcategory_id', $subcategoryArray)->get();
-        }
         $image = CMS::where('page', page::ProductPage)->where('section_name', section::ProductPageBanner)->first();
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
+        $get_subcategories = $request->query('subcategory_id', ''); // Default to empty string
+        $products = Product::where(function ($query) use ($get_subcategories) {
+            if (!empty($get_subcategories)) {
+                $query->whereIn('subcategory_id', explode(',', $get_subcategories));
+            }
+        })
+        ->where('status', 'active')
+        ->get();
         $viewdata = [
             'image' => $image,
             'products' => $products,
             'categories' => $categories,
-            'subcategoryArray' => $subcategoryArray,
-            'data' => $data
+            'data' => $data,
+            'get_subcategories' => $get_subcategories
         ];
         return view('frontend.layouts.products.index', $viewdata);
     }

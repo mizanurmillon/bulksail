@@ -29,7 +29,7 @@
                     @if($item->subcategories->count() > 0)
                     @foreach ($item->subcategories as $subcategory)
                     <div class="item">
-                    <input {{ in_array($subcategory->id, $subcategoryArray) ? 'checked' : '' }} class="form-check-input subcategory" type="checkbox" id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" name="subcategory_id">
+                    <input class="form-check-input subcategory" type="checkbox" @if(in_array($subcategory->id, explode(',', $get_subcategories) )) checked @endif id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" name="subcategory_id" onChange="filterProductBySubcategory(this.value)">
                     <label for="subcategory_{{ $subcategory->id }}">{{ $subcategory->name }}</label>
                     </div>
                     @endforeach
@@ -117,27 +117,27 @@
   <!-- newsletter start -->
   @include('frontend.pertials.newsletter')
   <!-- newsletter end -->
+  <form id="fromFilter" method="get">
+    <input type="hidden" name="subcategory_id" id="subcategory_id" value="{{ $get_subcategories }}">
+  </form>
 @endsection
 
 @push('scripts')
     <!-- ==== All Js Links ==== -->
     <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
     <script>
-        $('.subcategory').change(function() {
-            apply_filter();
+       function filterProductBySubcategory(subcategory_id) {
+        var subcategory_id = "";
+        $('input[name="subcategory_id"]:checked').each(function() {
+           if(subcategory_id == "") {
+             subcategory_id += this.value;
+           }else{
+             subcategory_id += "," + this.value;
+           }
         });
-        function apply_filter() {
-            var subcategories =[];
-            $('.subcategory').each(function() {
-                if ($(this).is(":checked")) {
-                    subcategories.push($(this).val());
-                }
-            });
-            console.log(subcategories.toString());
-            var url = '{{ url()->current() }}?';
-            window.location.href = url+'&subcategories='+subcategories.toString();
-
-        }
+        $('#subcategory_id').val(subcategory_id);
+        $('#fromFilter').submit();
+       }
     </script>
 
     <script>
