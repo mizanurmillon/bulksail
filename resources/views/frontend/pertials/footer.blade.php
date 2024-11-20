@@ -2,7 +2,7 @@
     <div class="footer-container section-padding-x">
         <div class="footer-col">
             <a href="{{ route('home') }}" class="footer-logo">
-            <img src="{{ $system_settings->icon ? asset($system_settings->icon) : asset('frontend/assets/images/bulksail-01.png') }}">
+            <img src="{{ $system_settings->logo ? asset($system_settings->logo) : asset('frontend/assets/images/bulksail-01.png') }}">
             </a>
             <p class="common-para footer-para">{{ $system_settings->description ?? '' }}</p>
         </div>
