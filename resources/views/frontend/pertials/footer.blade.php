@@ -30,10 +30,12 @@
         <div class="footer-col">
             <h3>Follow Us on</h3>
             <div class="footer-social-icons">
-                <a href="#"><img src="{{ asset('frontend/assets/images/Facebook.png') }}" alt
+                @if($social_links->count() > 0)
+                @foreach($social_links as $social_link)
+                <a href="{{ $social_link->link }}"><img src="{{ asset($social_link->icon) ? asset($social_link->icon) : '' }}" alt
                         srcset></a>
-                <a href="#"><img src="{{ asset('frontend/assets/images/instagram.png') }}" alt
-                        srcset></a>
+                @endforeach
+                @endif
             </div>
         </div>
     </div>

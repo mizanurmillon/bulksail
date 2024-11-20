@@ -96,6 +96,7 @@
                           <th>Payment Status</th>
                           <th>Quantity</th>
                           <th>Total Amount</th>
+                          <th>Status</th>
                           <th>Actions</th>
                         </tr>
                       </thead>

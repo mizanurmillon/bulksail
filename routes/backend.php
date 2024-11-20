@@ -28,9 +28,11 @@ use App\Http\Controllers\Backend\Settings\DynamicPageController;
 use App\Http\Controllers\Backend\Settings\ProfileController;
 use App\Http\Controllers\Backend\Settings\SocialLinkController;
 use App\Http\Controllers\Backend\Settings\SystemController;
+use App\Http\Controllers\Backend\SpecialOrderController;
 use App\Http\Controllers\Backend\SubCategoryController;
 use App\Http\Controllers\Backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -79,6 +81,19 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/order/show/{id}', [OrderController::class, 'show'])->name('orders.show');
      Route::post('/order/note/{id}', [OrderController::class, 'note'])->name('order.note');
 
+ });
+
+ //specialOrders.index
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/special-order', [SpecialOrderController::class, 'index'])->name('special_orders.index');
+    Route::get('/special-order/show/{id}', [SpecialOrderController::class, 'show'])->name('special_orders.show');
+    Route::post('/special-order/status/{id}', [SpecialOrderController::class, 'changeStatus'])->name('special_orders.status');
+ });
+
+ //Why Choose Bulksail routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('whyChooseBulksail', WhyChooseBulksail::class);
+     Route::post('/whyChooseBulksail/status/{id}', [WhyChooseBulksail::class, 'changeStatus'])->name('whyChooseBulksail.status');
  });
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/download/invoice/{id}', [InvoiceController::class, 'invoice'])->name('download.invoice');

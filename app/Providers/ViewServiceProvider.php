@@ -5,7 +5,7 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\DynamicPage;
 use App\Models\Locations;
-use App\Models\SubCategory;
+use App\Models\SocialLink;
 use App\Models\SystemSetting;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -44,7 +44,8 @@ class ViewServiceProvider extends ServiceProvider
         });
 
         view::composer('frontend.main', function ($view) {
-
+            $social_links = SocialLink::all(); //get all active pages
+            $view->with('social_links', $social_links);
         });
 
     }

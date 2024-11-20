@@ -30,7 +30,7 @@ class SubCategorySeeder extends Seeder
         ];
 
         foreach ($subcategories as $subcategory) {
-            \App\Models\Subcategory::create($subcategory);
+            \App\Models\SubCategory::create($subcategory);
         }
     }
 }
