@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\DynamicPage;
 use App\Models\Locations;
 use App\Models\SubCategory;
+use App\Models\SystemSetting;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -37,5 +38,14 @@ class ViewServiceProvider extends ServiceProvider
             $locations =Locations::all(); //get all active pages
             $view->with('locations', $locations);
         });
+        view::composer('frontend.main', function ($view) {
+            $system_settings = SystemSetting::first();
+            $view->with('system_settings', $system_settings);
+        });
+
+        view::composer('frontend.main', function ($view) {
+
+        });
+
     }
 }

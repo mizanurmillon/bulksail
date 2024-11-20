@@ -17,8 +17,8 @@
     <section class="pickup-location-section section-padding-x m-top m-bottom">
       <div class="pickup-location-content-wrapper">
           <div class="pickup-location-content-left">
-              <h3 class="pickup-location-heading">{{ $data->title ?? '' }}</h3>
-              <p class="pickup-location-para common-para">{!! $data->description ?? '' !!}</p>
+              <h3 class="pickup-location-heading">{{ $data1->title ?? '' }}</h3>
+              <p class="pickup-location-para common-para">{!! $data1->description ?? '' !!}</p>
           </div>
           <div class="pickup-location-content-right">
               <div class="pickup-location-content-left-img-area">
@@ -94,17 +94,7 @@
     <!-- second section / map section end -->
 
      <!-- newsletter start -->
-   <div class="newsletter section-padding-x m-top m-bottom ">
-    <div class="section-title text-center">
-      Get Notified
-    </div>
-    <div style="max-width: 803px;" class=" mx-auto w-100 text-center mt-4 section-text">
-      Stay informed about your delivery. We will send you an email or SMS as soon as your order is ready for pickup.
-    </div>
-    <div class="d-flex justify-content-center mt-5" >
-     <a href="sign-up.html" class="section-btn mt-4">Sign Up for Notifications</a>
-    </div>
-  </div>
+     @include('frontend.pertials.newsletter')
  <!-- newsletter end -->
 
   </main>

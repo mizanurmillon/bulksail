@@ -154,7 +154,7 @@
             <span class="menu-header-text">Settings</span>
         </li>
         <li
-            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') || Request::routeIs('socialLinks.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bx-cog'></i>
                 <div data-i18n="Layouts">Settings</div>
@@ -173,6 +173,11 @@
                 <li class="menu-item {{ Request::routeIs('dynamicPages.index') ? 'active open' : '' }}">
                     <a href="{{ route('dynamicPages.index') }}" class="menu-link">
                         <div data-i18n="Notifications">Dynamic Page</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('socialLinks.index') ? 'active open' : '' }}">
+                    <a href="{{ route('socialLinks.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">Social Media</div>
                     </a>
                 </li>
             </ul>

@@ -21,13 +21,12 @@ class PageController extends Controller
     public function home()
     {
         $products = Product::where('status', 'active')->limit(12)->get();
-        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $image = CMS::where('page', page::Homepage)->where('section_name', section::HomePageBanner)->get();
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewdata = [
             'image' => $image,
             'products' => $products,
-            'data' => $data,
+            'data' => $data
         ];
 
         return view('frontend.layouts.home', $viewdata);
@@ -44,12 +43,13 @@ class PageController extends Controller
             $products = Product::where('status', 'active')->whereIn('subcategory_id', $subcategoryArray)->get();
         }
         $image = CMS::where('page', page::ProductPage)->where('section_name', section::ProductPageBanner)->first();
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewdata = [
             'image' => $image,
             'products' => $products,
             'categories' => $categories,
-            'subcategoryArray' => $subcategoryArray
+            'subcategoryArray' => $subcategoryArray,
+            'data' => $data
         ];
         return view('frontend.layouts.products.index', $viewdata);
     }
@@ -90,13 +90,14 @@ class PageController extends Controller
         // Dump and die to inspect the result
         // dd($groupedAttributes);
         $related_products = Product::where('category_id', $product->category_id)->limit(8)->get();
-        return view('frontend.layouts.product_details.index', compact('product', 'related_products','groupedAttributes'));
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
+        return view('frontend.layouts.product_details.index', compact('product', 'related_products','groupedAttributes','data'));
     }
     public function productsBySubcategory($id)
     {
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $products = Product::where('status', 'active')->where('subcategory_id', $id)->get();
-        return view('frontend.layouts.products.subcategory_product', compact('products'));
+        return view('frontend.layouts.products.subcategory_product', compact('products','data'));
     }
     public function specialOrders()
     {
@@ -186,7 +187,7 @@ class PageController extends Controller
     public function deliveryDetails()
     {
 
-        $data = CMS::where('page', page::Delivery)
+        $data1 = CMS::where('page', page::Delivery)
             ->where('section_name', section::HowDeliveryWorksSectionStatic)
             ->first();
 
@@ -201,12 +202,13 @@ class PageController extends Controller
         $image3 = CMS::where('page', page::Delivery)
             ->where('section_name', section::HowDeliveryWorksImage3)
             ->first();
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewData = [
-            'data' => $data,
+            'data1' => $data1,
             'image1' => $image1,
             'image2' => $image2,
             'image3' => $image3,
+            'data' => $data
         ];
 
         return view('frontend.layouts.delivery_details.index', $viewData);
@@ -215,7 +217,7 @@ class PageController extends Controller
     public function pickupLocations()
     {
 
-        $data = CMS::where('page', page::Pickup)
+        $data1 = CMS::where('page', page::Pickup)
             ->where('section_name', section::PickupInstructionsSectionStatic)
             ->first();
 
@@ -230,12 +232,14 @@ class PageController extends Controller
         $image3 = CMS::where('page', page::Pickup)
             ->where('section_name', section::PickupInstructionsImage3)
             ->first();
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
 
         $viewData = [
-            'data' => $data,
+            'data1' => $data1,
             'image1' => $image1,
             'image2' => $image2,
             'image3' => $image3,
+            'data' => $data
         ];
 
         return view('frontend.layouts.pickup_locations.index', $viewData);

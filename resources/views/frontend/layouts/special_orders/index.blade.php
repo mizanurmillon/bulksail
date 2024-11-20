@@ -3,7 +3,10 @@
 @section('title', 'Special Orders')
 
 @push('styles')
-
+<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('/frontend/assets/css/responsive.css') }}" />
 @endpush
 
 @section('content')
@@ -17,7 +20,7 @@
                             {{ $dataStatic->title ?? '' }}
                         </h2>
                         <p class="common-para-2 text-center">
-                            {!! $dataStatic->short_description ?? '' !!}
+                            {{ $dataStatic->short_description ?? '' }}
                         </p>
                     </div>
                     <div class="special-order-card-wrapper pb_60 pt_60">
