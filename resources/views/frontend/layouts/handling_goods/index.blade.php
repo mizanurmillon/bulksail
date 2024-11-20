@@ -19,7 +19,7 @@
       <div class="handling-goods-content-wrapper">
           <div class="handling-goods-content-left">
               <div class="handling-goods-content-left-img-area">
-                  <img src="{{ asset($image->image ?? '') }}" alt="" srcset="">
+                  <img src="{{ asset(isset($dataStatic->image) ? $dataStatic->image : 'frontend/assets/images/placeholder/image_placeholder.png') }}" alt="">
               </div>
           </div>
           <div class="handling-goods-content-right">

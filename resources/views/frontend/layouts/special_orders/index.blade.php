@@ -26,6 +26,7 @@
                     <div class="special-order-card-wrapper pb_60 pt_60">
 
                         <!-- item-1 -->
+                        @if($dataDynamic->count() > 0)
                         @foreach ($dataDynamic as $item)
                             <div class="special-order-card-item">
                                 <div
@@ -41,6 +42,12 @@
                                 </p>
                             </div>
                         @endforeach
+                        @else
+                        <div class="text-center">
+                            <h3>No order Details Found</h3>
+                          </div>
+                        @endif
+
 
                     </div>
                     <a href="{{ route('specialOrdersForm') }}" class="common-btn d-flex mx-auto">Request Form</a>

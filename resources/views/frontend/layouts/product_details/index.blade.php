@@ -48,7 +48,7 @@
             </div>
             <div class="product-img">
                 <img id="main-product-img"
-                    src="{{ asset($product->thumbnail) ? asset($product->thumbnail) : asset('frontend/assets/images/product-1.png') }}"
+                    src="{{ $product->thumbnail ? asset($product->thumbnail) : asset('frontend/assets/images/placeholder/image_placeholder.png') }}"
                     alt="">
             </div>
         </div>
@@ -140,7 +140,7 @@
                 <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
              <div class="item">
                 <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
-                    <img src="{{ asset($product->thumbnail ?? 'frontend/assets/images/product-1.png') }}" alt="">
+                    <img src="{{ $product->thumbnail ? asset($product->thumbnail) : asset('frontend/assets/images/placeholder/image_placeholder.png') }}" alt="">
                 </a>
                 <div class="text-content">
                     <div>
