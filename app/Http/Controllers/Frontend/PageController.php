@@ -54,6 +54,20 @@ class PageController extends Controller
         return view('frontend.layouts.products.index', $viewdata);
     }
 
+    public function getProductPrice(Request $request)
+    {
+        // Assuming the product is authenticated or already loaded
+        $product = Auth::user()->product; // Get the authenticated user's product
+
+        // Call the function to calculate the final price
+        $finalPrice = $product->calculateFinalPrice();
+
+        if ($finalPrice) {
+            return response()->json(['success' => true, 'price' => $price]);
+        }
+        return response()->json(['success' => false]);
+    }
+
     public function productDetails($slug)
     {
         $product = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue','images')

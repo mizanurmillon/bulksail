@@ -6,4 +6,5 @@
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
+    
 @stack('styles')

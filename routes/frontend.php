@@ -24,6 +24,7 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/subcategorywise/product/{id}', 'productsBySubcategory')->name('subcategorywise.product');
     Route::get('/orders', 'orders')->name('orders');
 });
+Route::get('/get-product-price', [PageController::class, 'getProductPrice']);
 
 Route::controller(CartController::class)->group(function () {
     Route::get('/cart', 'index')->name('cart.index');

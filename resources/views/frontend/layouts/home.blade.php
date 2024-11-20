@@ -64,7 +64,7 @@
                   <div >
                     <a class="title" href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title ,0 ,25) }}...</a>
                   </div>
-                  <div class="price">
+                  <div class="price" id="productPrice">
 
                     ${{ $product->customer_price }}
                 </div>

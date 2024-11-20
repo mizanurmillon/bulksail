@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\PDF;
+namespace App\Http\Controllers\Backend\PDF;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;

@@ -1,35 +1,35 @@
 <?php
 
-use App\Http\Controllers\backend\AttributesController;
+use App\Http\Controllers\Backend\AttributesController;
 
-use App\Http\Controllers\backend\AttributeValueController;
-use App\Http\Controllers\backend\BusinessController;
-use App\Http\Controllers\backend\CategoryController;
-use App\Http\Controllers\backend\CMS\HandlingFrozenGoods;
-use App\Http\Controllers\backend\CMS\HomePageBanner;
-use App\Http\Controllers\backend\CMS\HowDeliveryWorks;
-use App\Http\Controllers\backend\CMS\HowItWork2;
-use App\Http\Controllers\backend\CMS\HowItWork3;
-use App\Http\Controllers\backend\CMS\HowItWork4;
-use App\Http\Controllers\backend\CMS\HowItWork;
-use App\Http\Controllers\backend\CMS\HowWorkTitle;
-use App\Http\Controllers\backend\CMS\PickupInstructions;
-use App\Http\Controllers\backend\CMS\ProductPageBanner;
-use App\Http\Controllers\backend\CMS\SpecialOrders;
-use App\Http\Controllers\backend\CMS\StayConnectedWithBulksail;
-use App\Http\Controllers\backend\CMS\WhyChooseBulksail;
-use App\Http\Controllers\backend\CustomerController;
-use App\Http\Controllers\backend\DashboardController;
+use App\Http\Controllers\Backend\AttributeValueController;
+use App\Http\Controllers\Backend\BusinessController;
+use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\Backend\CMS\HandlingFrozenGoods;
+use App\Http\Controllers\Backend\CMS\HomePageBanner;
+use App\Http\Controllers\Backend\CMS\HowDeliveryWorks;
+use App\Http\Controllers\Backend\CMS\HowItWork2;
+use App\Http\Controllers\Backend\CMS\HowItWork3;
+use App\Http\Controllers\Backend\CMS\HowItWork4;
+use App\Http\Controllers\Backend\CMS\HowItWork;
+use App\Http\Controllers\Backend\CMS\HowWorkTitle;
+use App\Http\Controllers\Backend\CMS\PickupInstructions;
+use App\Http\Controllers\Backend\CMS\ProductPageBanner;
+use App\Http\Controllers\Backend\CMS\SpecialOrders;
+use App\Http\Controllers\Backend\CMS\StayConnectedWithBulksail;
+use App\Http\Controllers\Backend\CMS\WhyChooseBulksail;
+use App\Http\Controllers\Backend\CustomerController;
+use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\FreightChargesController;
-use App\Http\Controllers\backend\OrderController;
-use App\Http\Controllers\backend\PDF\InvoiceController;
+use App\Http\Controllers\Backend\OrderController;
+use App\Http\Controllers\Backend\PDF\InvoiceController;
 use App\Http\Controllers\Backend\ProductController;
-use App\Http\Controllers\backend\settings\DynamicPageController;
-use App\Http\Controllers\backend\settings\ProfileController;
-use App\Http\Controllers\backend\settings\SocialLinkController;
-use App\Http\Controllers\backend\settings\SystemController;
-use App\Http\Controllers\backend\SubCategoryController;
-use App\Http\Controllers\backend\SupplierController;
+use App\Http\Controllers\Backend\Settings\DynamicPageController;
+use App\Http\Controllers\Backend\Settings\ProfileController;
+use App\Http\Controllers\Backend\Settings\SocialLinkController;
+use App\Http\Controllers\Backend\Settings\SystemController;
+use App\Http\Controllers\Backend\SubCategoryController;
+use App\Http\Controllers\Backend\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 

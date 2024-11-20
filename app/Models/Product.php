@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class Product extends Model
@@ -67,10 +68,7 @@ class Product extends Model
     }
 
 
-
-
-
-    public function calculateFinalPrice()
+    public  function calculateFinalPrice()
     {
         // Get the authenticated user's location
         $user = Auth::user();
@@ -146,4 +144,82 @@ class Product extends Model
             // ->where('destination', $destination)
             ->value('rate_of_duty');
     }
+    // public function calculateFinalPrice()
+    // {
+    //     $user = Auth::user(); // Current user
+    //     $destination = 'St. Maarten'; // Example destination, can be dynamic
+
+    //     // Base product price
+    //     $productPrice = $this->customer_price;
+
+    //     // Determine price based on destination
+    //     switch ($destination) {
+    //         case 'BVI':
+    //             return $this->calculateBVIPrice($productPrice);
+
+    //         case 'USVI':
+    //             return $this->calculateUSVIPrice($productPrice);
+
+    //         case 'St. Maarten':
+    //             return $this->calculateStMaartenPrice($productPrice);
+
+    //         default:
+    //             throw new \Exception("Invalid destination: $destination");
+    //     }
+    // }
+
+    // private function calculateBVIPrice($productPrice)
+    // {
+    //     $freightCharge = $this->getFreightCharge('BVI') ?? 0;
+    //     $insurance = $productPrice * 0.01;
+    //     $totalDutyBase = $productPrice + $freightCharge + $insurance;
+
+    //     $dutyRate = $this->getDutyRate('BVI') / 100;
+    //     $dutyAmount = $totalDutyBase * $dutyRate;
+
+    //     $wharfageCharge = $productPrice * 0.02;
+
+    //     return $this->calculateFinal($productPrice, $freightCharge, $dutyAmount, $wharfageCharge);
+    // }
+
+    // private function calculateUSVIPrice($productPrice)
+    // {
+    //     $freightCharge = $this->getFreightCharge('USVI') ?? 0;
+
+    //     $dutyAmount = 0;
+    //     if ($this->origin != 'USA') {
+    //         $dutyAmount = $productPrice * 0.06;
+    //     }
+
+    //     return $this->calculateFinal($productPrice, $freightCharge, $dutyAmount);
+    // }
+
+    // private function calculateStMaartenPrice($productPrice)
+    // {
+    //     $freightCharge = $this->getFreightCharge('St. Maarten') ?? 0;
+
+    //     return $this->calculateFinal($productPrice, $freightCharge);
+    // }
+
+    // private function getFreightCharge($destination)
+    // {
+    //     return FreightCharge::where('size_category', $this->size)
+    //         ->where('destination', $destination)
+    //         ->value('charge') ?? 0; // Default to 0 if not found
+    // }
+
+    // private function getDutyRate($destination)
+    // {
+    //     return SubCategory::where('category_id', $this->category_id)
+    //         ->value('rate_of_duty') ?? 0; // Default to 0 if not found
+    // }
+
+    // /**
+    //  * Helper function to calculate final price with dynamic charges
+    //  */
+    // private function calculateFinal($basePrice, ...$charges)
+    // {
+    //     return $basePrice + array_sum($charges);
+    // }
+
 }
