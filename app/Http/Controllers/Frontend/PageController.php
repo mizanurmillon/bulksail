@@ -63,10 +63,10 @@ class PageController extends Controller
         $product = Auth::user()->product; // Get the authenticated user's product
 
         // Call the function to calculate the final price
-        $finalPrice = $product->calculateFinalPrice();
+        $finalPrice = $product ?  $product->customer_price : '';
 
         if ($finalPrice) {
-            return response()->json(['success' => true, 'price' => $price]);
+            return response()->json(['success' => true, 'price' => $finalPrice]);
         }
         return response()->json(['success' => false]);
     }
@@ -262,4 +262,34 @@ class PageController extends Controller
         $orders = Order::where('user_id', Auth::user()->id)->with(['orderItems'])->get();
         return view('frontend.layouts.orders.index',compact('orders'));
     }
+
+
+
+    // updateLocation
+    public function updateLocation(Request $request)
+    {
+        // dd($request->all());
+        $locationId = $request->input('location_id');
+
+        $location = Locations::find($locationId);
+
+        if (!$locationId) {
+            return response()->json(['success' => false, 'message' => 'Invalid location ID']);
+        }
+
+        if (Auth::check()) {
+
+            $user = Auth::user();
+            $user->island = $location->location_name;
+            $user->save();
+        } else {
+            // Store location in session if user is not logged in
+            session(['location_id' => $locationId]);
+        }
+
+        return response()->json(['success' => true, 'message' => 'Location updated successfully']);
+    }
+
+
+
 }
