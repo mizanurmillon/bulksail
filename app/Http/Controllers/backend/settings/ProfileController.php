@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\settings;
+namespace App\Http\Controllers\Backend\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
@@ -88,7 +88,7 @@ class ProfileController extends Controller
                 throw new Exception('Failed to upload image.');
             }
 
-            //! Update user's avatar with the new image path
+            // Update user's avatar with the new image path
             $user->avatar = $imagePath;
             $user->save();
 

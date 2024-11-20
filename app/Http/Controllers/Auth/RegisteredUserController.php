@@ -31,26 +31,8 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-
-        /* $userId = Auth::user()->id;
-        $businessUser = BusinessUser::find($userId); */
-
-        /* if($businessUser) {
-            $request->validate([
-                'business_name' => ['string', 'required', 'max:255'],
-                'first_name' => ['required', 'string', 'max:255'],
-                'last_name' => ['required', 'string', 'max:255'],
-                'username' => ['required', 'string', 'max:255', 'unique:'.User::class],
-                'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-                'password' => ['required', 'confirmed', Rules\Password::defaults()],
-                'terms' => ['accepted'],
-                'accountType' => ['required'],
-                'trade_license' => ['required', 'image', 'max:2048'],
-            ]);
-        } */
-
+        // dd($request->all());
         $request->validate([
-            'business_name' => ['string', 'required', 'max:255'],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:255', 'unique:'.User::class],
@@ -58,13 +40,20 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'terms' => ['accepted'],
             'accountType' => ['required'],
-            'trade_license' => ['required', 'image', 'max:2048'],
+            'island' => ['required'],
         ]);
 
         if ($request->hasFile('trade_license') && $request->file('trade_license')->isValid()) {
             $trade_license = Helper::fileUpload($request->file('trade_license'), 'user/trade_license', getFileName($request->file('trade_license')));
         } else {
             $trade_license = null;
+        }
+        if($request->accountType == 'business') {
+            $role = 'business';
+            $status = 'inactive';
+        }else{
+            $role = 'user';
+            $status = 'active';
         }
         $user = User::create([
             'first_name' => $request->first_name,
@@ -76,6 +65,8 @@ class RegisteredUserController extends Controller
             'account_type' => $request->accountType,
             'island' => $request->island,
             'address' => $request->address,
+            'status' => $status,
+            'role' => $role
         ]);
 
         $businessUser = BusinessUser::create([
@@ -85,9 +76,12 @@ class RegisteredUserController extends Controller
         ]);
 
         event(new Registered($user));
-
+        if ($request->accountType == 'business') {
+            flash()->success('Registration Successfully Please wait for admin approval');
+            return redirect(route('login', absolute: false));
+        }
         Auth::login($user);
-
+        flash()->success('Registration Successfully');
         return redirect(route('home', absolute: false));
     }
 }

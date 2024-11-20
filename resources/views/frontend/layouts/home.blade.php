@@ -11,19 +11,18 @@
 <!-- banner start -->
     <div id="carouselExampleCaptions" class="carousel slide " data-bs-ride="carousel">
       <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        @foreach ($image as $key => $slider)
+         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="{{ $key }}" class="{{ $key == 0 ? 'active' : '' }}" aria-current="{{ $key == 0 ? 'true' : '' }}" aria-label="Slide {{ $key + 1 }}"></button>
+        @endforeach
       </div>
       <div class="carousel-inner">
 
         @foreach ($image as $key => $slider)
 
-        <div class="carousel-item active">
+        <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
           <img src="{{ asset($slider->image ?? '') }}" class="d-block w-100" alt="banner">
           <div class="banner-section-btn">
-            <a href="#" class="section-btn">Create Your Free Account Today</a>
+            <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
           </div>
         </div>
 
@@ -65,7 +64,10 @@
                   <div >
                     <a class="title" href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title ,0 ,25) }}...</a>
                   </div>
-                  <div class="price">${{ $product->customer_price }}</div>
+                  <div class="price" id="productPrice">
+
+                    ${{ $product->customer_price }}
+                </div>
                 </div>
                 <div class="text mt-1">
                  {{ substr($product->short_description ,0 ,120) }}...
@@ -111,18 +113,7 @@
     <!-- products container end -->
 
     <!-- newsletter start -->
-     <div class="newsletter section-padding-x m-top m-bottom">
-       <div class="section-title text-center">
-        {{ $data->title ?? '' }}
-       </div>
-       <div style="max-width: 803px;" class=" mx-auto w-100 text-center mt-4 section-text">
-        {!! $data->short_description ?? '' !!}
-       </div>
-       <div class="d-flex justify-content-center mt-5" >
-        <a href="./sign-up.html" class="section-btn mt-4">Sign up</a>
-       </div>
-     </div>
-
+     @include('frontend.pertials.newsletter')
     <!-- newsletter end -->
 @endsection
 

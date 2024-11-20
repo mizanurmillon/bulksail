@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\backend\settings;
+namespace App\Http\Controllers\Backend\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Models\DynamicPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 
 class DynamicPageController extends Controller
@@ -81,14 +82,14 @@ class DynamicPageController extends Controller
         $request->validate([
 
             'page_title' => 'required|max:255|string',
-            'page_content' => 'required|max:255|string',
+            'page_content' => 'required',
 
         ]);
 
         $page = new DynamicPage();
         $page->page_title = $request->page_title;
         $page->page_content = $request->page_content;
-        $page->page_slug = $page->page_title;
+        $page->page_slug = Str::slug($request->page_title);
         $page->status = 'active';
         $page->save();
         flash()->success('page created successfully');
@@ -125,14 +126,14 @@ class DynamicPageController extends Controller
         $request->validate([
 
             'page_title' => 'required|max:255|string',
-            'page_content' => 'required|max:255|string',
+            'page_content' => 'required',
 
         ]);
 
         $page = DynamicPage::find($id);
         $page->page_title = $request->page_title;
         $page->page_content = $request->page_content;
-        $page->page_slug = $page->page_title;
+        $page->page_slug = Str::slug($request->page_title);
         $page->save();
 
         flash()->success('page updated successfully');

@@ -4,7 +4,9 @@ use App\Http\Controllers\Frontend\Cart\CartController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\Payment\PaymentController;
 use App\Http\Controllers\Frontend\ProfileController;
+use App\Http\Controllers\Frontend\SpecialOrder\SpecialOrderController;
 use Illuminate\Support\Facades\Route;
+
 
 
 
@@ -16,14 +18,13 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/handling-goods', 'handlingGoods')->name('handlingGoods');
     Route::get('/delivery-details', 'deliveryDetails')->name('deliveryDetails');
     Route::get('/pickup-locations', 'pickupLocations')->name('pickupLocations');
-    Route::get('/privacy-statement', 'privacyStatement')->name('privacyStatement');
-    Route::get('/terms-and-conditions', 'termsAndConditions')->name('termsAndConditions');
+    Route::get('/dynamic/page/{slug}', 'dynamicPages')->name('dynamicPages.show');
     Route::get('/products', 'products')->name('products');
     Route::get('/product-details/{slug}', 'productDetails')->name('productDetails');
     Route::get('/subcategorywise/product/{id}', 'productsBySubcategory')->name('subcategorywise.product');
     Route::get('/orders', 'orders')->name('orders');
-    Route::get('/account-details', 'accountDetails')->name('accountDetails');
 });
+Route::get('/get-product-price', [PageController::class, 'getProductPrice']);
 
 Route::controller(CartController::class)->group(function () {
     Route::get('/cart', 'index')->name('cart.index');
@@ -43,3 +44,7 @@ Route::controller(ProfileController::class)->group(function () {
     Route::get('/profile', 'profile')->name('profile');
     Route::get('/user/logout', 'logout')->name('user.logout');
 });
+
+//special_orders.store
+Route::post('/special-orders/store', [SpecialOrderController::class,'store'])->name('special_orders.store');
+

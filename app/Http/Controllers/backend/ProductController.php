@@ -7,10 +7,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Attribute;
 use App\Models\AttributeValue;
 use App\Models\Category;
+use App\Models\FreightCharge;
 use App\Models\Product;
 use App\Models\ProductAttributeValue;
 use App\Models\ProductImage;
 use App\Models\SubCategory;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -34,6 +36,12 @@ class ProductController extends Controller
                 })
                 ->addColumn('subcategory', function ($data) {
                     return $data->subcategory->name;
+                })
+                ->editColumn('price', function ($data) {
+                    return '$'.$data->customer_price;
+                })
+                ->addColumn('supplier', function ($data) {
+                    return $data->supplier->name;
                 })
                 ->editColumn('stock', function ($data) {
                     if($data->quantity > 0){
@@ -63,7 +71,7 @@ class ProductController extends Controller
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['status','category','thumbnail','subcategory','stock','action'])
+                ->rawColumns(['status','category','thumbnail','subcategory','stock','action','supplier','price'])
                 ->make(true);
         }
         return view('backend.layouts.product.index');
@@ -76,7 +84,9 @@ class ProductController extends Controller
     {
         $categories = Category::all();
         $attributes =Attribute::all();
-        return view('backend.layouts.product.create', compact('categories', 'attributes'));
+        $freight_charges = FreightCharge::all();
+        $suppliers = Supplier::all();
+        return view('backend.layouts.product.create', compact('categories', 'attributes','freight_charges','suppliers'));
     }
 
     /**
@@ -89,6 +99,8 @@ class ProductController extends Controller
             'slug' => 'required|max:255|string',
             'category_id' => 'required',
             'subcategory_id' => 'required',
+            'freight_charges' => 'required',
+            'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -110,6 +122,8 @@ class ProductController extends Controller
                 'barcode' => $request->barcode,
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
+                'freight_charge_id' => $request->freight_charges,
+                'supplier_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
                 'business_price' => $request->business_price,
                 'quantity' => $request->quantity,
@@ -187,6 +201,10 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         $product = Product::with(['images'])->find($id);
+        // dd($product->customer_price);
+        // $final_price = $product->calculateFinalPrice();
+        // dd($final_price);
+
         if (!$product) {
             flash()->error(__('Product not found.'));
             return redirect()->back();
@@ -195,8 +213,10 @@ class ProductController extends Controller
         $subcategories = SubCategory::all();
         $attributes = Attribute::all();
         $attributeValues = AttributeValue::all();
+        $freight_charges = FreightCharge::all();
+        $suppliers = Supplier::all();
 
-        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues'));
+        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges','suppliers'));
     }
 
     /**
@@ -209,6 +229,8 @@ class ProductController extends Controller
             'slug' => 'required|max:255|string',
             'category_id' => 'required',
             'subcategory_id' => 'required',
+            'freight_charges' => 'required',
+            'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
@@ -232,39 +254,44 @@ class ProductController extends Controller
         }else{
             $thumbnail_path = $product->thumbnail;
         }
-        $product->update([
-            'title' => $request->title,
-            'slug' => $request->slug,
-            'category_id' => $request->category_id,
-            'subcategory_id' => $request->subcategory_id,
-            'customer_price' => $request->customer_price,
-            'business_price' => $request->business_price,
-            'quantity' => $request->quantity,
-            'thumbnail' => $thumbnail_path,
-            'description' => $request->description,
-            'short_description' => $request->short_description,
-            'additional_information' => $request->additional_information
-        ]);
-        if ($request->hasFile('gallery_images')) {
-            // Delete existing gallery images
-            //ProductImage::where('product_id', $product->id)->delete();
+        try {
+            $product->update([
+                'title' => $request->title,
+                'slug' => $request->slug,
+                'category_id' => $request->category_id,
+                'subcategory_id' => $request->subcategory_id,
+                'freight_charge_id' => $request->freight_charges,
+                'supplier_id' => $request->supplier_id,
+                'customer_price' => $request->customer_price,
+                'business_price' => $request->business_price,
+                'quantity' => $request->quantity,
+                'thumbnail' => $thumbnail_path,
+                'description' => $request->description,
+                'short_description' => $request->short_description,
+                'additional_information' => $request->additional_information
+            ]);
+            if ($request->hasFile('gallery_images')) {
 
-            foreach ($request->file('gallery_images') as $key=>$image) {
-                try {
-                    $imagePath = Helper::fileUpload($image, 'products/images', getFileName($image));
-                    ProductImage::create([
-                        'id' => $key,
-                        'product_id' => $product->id,
-                        'image_url' => $imagePath
-                    ]);
-                } catch (\Exception $e) {
-                    // Handle any exceptions (e.g., log error, show error message)
-                    return redirect()->back()->with('error', 'Failed to upload image.');
+                foreach ($request->file('gallery_images') as $key=>$image) {
+                    try {
+                        $imagePath = Helper::fileUpload($image, 'products/images', getFileName($image));
+                        ProductImage::create([
+                            'id' => $key,
+                            'product_id' => $product->id,
+                            'image_url' => $imagePath
+                        ]);
+                    } catch (\Exception $e) {
+                        // Handle any exceptions (e.g., log error, show error message)
+                        return redirect()->back()->with('error', 'Failed to upload image.');
+                    }
                 }
             }
+            flash()->success(__('Product updated successfully.'));
+            return redirect()->route('products.index');
+        } catch (\Exception $e) {
+            // Handle any exceptions (e.g., log error, show error message)
+            return redirect()->back()->with('error', 'Failed to update product.');
         }
-        flash()->success(__('Product updated successfully.'));
-        return redirect()->route('products.index');
     }
 
     /**

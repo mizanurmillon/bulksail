@@ -82,7 +82,7 @@
                         <div class="form-group">
                             <label for="image" class="form-label">Icon</label>
                             <input type="file" class="dropify form-control @error('image') is-invalid @enderror" name="image" id="image"
-                            data-default-file="{{ old('image') ?? $data->image ?? '' }}">
+                            data-default-file="{{ asset(old('image') ?? $data->image ?? '') }}">
                             @error('image')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -90,10 +90,9 @@
 
 
                     </div>
-                    <div class="button-group" style="display: flex; gap: 10px;">
-                        <button type="submit" class="tm-dashboard-btn">Submit</button>
-                        <a href="{{ route('specialOrders.index') }}" class="tm-dashboard-btn"
-                            style="text-decoration: none; background-color: red; color: #fff;">Cancel</a>
+                    <div class="button-group mt-3" style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <a href="{{ route('specialOrders.index') }}" class="btn btn-danger">Cancel</a>
                     </div>
                 </form>
             </div>

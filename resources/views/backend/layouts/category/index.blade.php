@@ -47,21 +47,14 @@
                                 </svg>
                                 <input type="text" id="customSearchBox" placeholder="Search" class="form-control" />
                             </div>
-                            <a href="{{ route('categories.create') }}" class="button button-pri" type="button">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none">
-                                    <path d="M6 12H18" stroke="black" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    <path d="M12 18V6" stroke="black" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                </svg>
+                            <a href="{{ route('categories.create') }}" class="btn btn-primary" type="button">
                                 <span>Add Category</span>
                             </a>
                         </div>
                         <thead class="table-light">
                             <tr>
                                 <th scope="col">#</th>
-                                <th scope="col">Title</th>
+                                <th scope="col">Category</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Action</th>
                             </tr>

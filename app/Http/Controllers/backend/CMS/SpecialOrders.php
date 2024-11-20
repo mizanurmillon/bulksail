@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\CMS;
+namespace App\Http\Controllers\Backend\CMS;
 
 use App\Helpers\Helper;
 use App\Enums\page;
@@ -139,7 +139,7 @@ class SpecialOrders extends Controller
         $request->validate([
 
             'title' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
+            'description' => 'required',
             'image' => 'required|image|mimes:jpg,jpeg,png,svg,gif|max:2048',
 
         ]);
@@ -202,7 +202,7 @@ class SpecialOrders extends Controller
         $request->validate([
 
             'title' => 'string|max:255',
-            'short_description' => 'required|string|max:255',
+            'short_description' => 'required|string',
 
         ]);
 

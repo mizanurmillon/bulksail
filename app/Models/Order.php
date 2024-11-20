@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['user_id', 'order_number','name', 'email', 'phone', 'address', 'city', 'island', 'state', 'postal_code', 'country', 'shipping_cost', 'tax', 'total', 'status'];
+    protected $fillable = ['user_id', 'order_number','name', 'email', 'phone', 'address', 'city', 'island', 'state', 'postal_code', 'country','total_amount', 'status'];
 
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -18,7 +18,7 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
-    public function payment(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function payments(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(Payment::class);
     }

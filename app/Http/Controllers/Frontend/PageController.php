@@ -8,29 +8,34 @@ use App\Http\Controllers\Controller;
 use App\Models\AttributeValue;
 use App\Models\Category;
 use App\Models\CMS;
+use App\Models\DynamicPage;
+use App\Models\Locations;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 class PageController extends Controller
 {
 
     public function home()
     {
         $products = Product::where('status', 'active')->limit(12)->get();
-        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $image = CMS::where('page', page::Homepage)->where('section_name', section::HomePageBanner)->get();
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewdata = [
             'image' => $image,
             'products' => $products,
-            'data' => $data,
+            'data' => $data
         ];
 
         return view('frontend.layouts.home', $viewdata);
     }
     public function products(Request $request)
     {
-
+        // dd($request->all());
         $products = Product::where('status', 'active')->get();
+
         $categories = Category::all();
         $subcategoryArray = [];
         if (!empty($request->get('subcategory_id'))) {
@@ -38,14 +43,29 @@ class PageController extends Controller
             $products = Product::where('status', 'active')->whereIn('subcategory_id', $subcategoryArray)->get();
         }
         $image = CMS::where('page', page::ProductPage)->where('section_name', section::ProductPageBanner)->first();
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewdata = [
             'image' => $image,
             'products' => $products,
             'categories' => $categories,
-            'subcategoryArray' => $subcategoryArray
+            'subcategoryArray' => $subcategoryArray,
+            'data' => $data
         ];
         return view('frontend.layouts.products.index', $viewdata);
+    }
+
+    public function getProductPrice(Request $request)
+    {
+        // Assuming the product is authenticated or already loaded
+        $product = Auth::user()->product; // Get the authenticated user's product
+
+        // Call the function to calculate the final price
+        $finalPrice = $product->calculateFinalPrice();
+
+        if ($finalPrice) {
+            return response()->json(['success' => true, 'price' => $price]);
+        }
+        return response()->json(['success' => false]);
     }
 
     public function productDetails($slug)
@@ -70,13 +90,14 @@ class PageController extends Controller
         // Dump and die to inspect the result
         // dd($groupedAttributes);
         $related_products = Product::where('category_id', $product->category_id)->limit(8)->get();
-        return view('frontend.layouts.product_details.index', compact('product', 'related_products','groupedAttributes'));
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
+        return view('frontend.layouts.product_details.index', compact('product', 'related_products','groupedAttributes','data'));
     }
     public function productsBySubcategory($id)
     {
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $products = Product::where('status', 'active')->where('subcategory_id', $id)->get();
-        return view('frontend.layouts.products.subcategory_product', compact('products'));
+        return view('frontend.layouts.products.subcategory_product', compact('products','data'));
     }
     public function specialOrders()
     {
@@ -91,8 +112,9 @@ class PageController extends Controller
     public function specialOrdersForm()
     {
 
-
-        return view('frontend.layouts.special_orders.form');
+        $categories = Category::where('status', 'active')->get();
+        $locations = Locations::all();
+        return view('frontend.layouts.special_orders.form',compact('categories','locations'));
     }
 
     public function howWorks()
@@ -165,7 +187,7 @@ class PageController extends Controller
     public function deliveryDetails()
     {
 
-        $data = CMS::where('page', page::Delivery)
+        $data1 = CMS::where('page', page::Delivery)
             ->where('section_name', section::HowDeliveryWorksSectionStatic)
             ->first();
 
@@ -180,12 +202,13 @@ class PageController extends Controller
         $image3 = CMS::where('page', page::Delivery)
             ->where('section_name', section::HowDeliveryWorksImage3)
             ->first();
-
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewData = [
-            'data' => $data,
+            'data1' => $data1,
             'image1' => $image1,
             'image2' => $image2,
             'image3' => $image3,
+            'data' => $data
         ];
 
         return view('frontend.layouts.delivery_details.index', $viewData);
@@ -194,7 +217,7 @@ class PageController extends Controller
     public function pickupLocations()
     {
 
-        $data = CMS::where('page', page::Pickup)
+        $data1 = CMS::where('page', page::Pickup)
             ->where('section_name', section::PickupInstructionsSectionStatic)
             ->first();
 
@@ -209,39 +232,31 @@ class PageController extends Controller
         $image3 = CMS::where('page', page::Pickup)
             ->where('section_name', section::PickupInstructionsImage3)
             ->first();
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
 
         $viewData = [
-            'data' => $data,
+            'data1' => $data1,
             'image1' => $image1,
             'image2' => $image2,
             'image3' => $image3,
+            'data' => $data
         ];
 
         return view('frontend.layouts.pickup_locations.index', $viewData);
     }
 
-    public function privacyStatement()
+    public function dynamicPages($slug)
     {
-
-        return view('frontend.layouts.privacy.index');
+        $page = DynamicPage::where('page_slug', $slug)->where('status', 'active')->first();
+        return view('frontend.layouts.page.index',compact('page'));
     }
-
-    public function termsAndConditions()
-    {
-
-        return view('frontend.layouts.terms.index');
-    }
-
-
     public function orders()
     {
-
-        return view('frontend.layouts.orders.index');
-    }
-
-    public function accountDetails()
-    {
-
-        return view('frontend.layouts.account_details.index');
+        if(!Auth::check()){
+            session()->flash('error', 'Please login first');
+            return redirect()->route('login');
+        }
+        $orders = Order::where('user_id', Auth::user()->id)->with(['orderItems'])->get();
+        return view('frontend.layouts.orders.index',compact('orders'));
     }
 }

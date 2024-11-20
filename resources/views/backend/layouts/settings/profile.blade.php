@@ -12,7 +12,7 @@
 
         <div class="d-flex align-items-center mb-4">
             <img id="profile-picture" class="rounded-circle me-3"
-                src="{{ Auth::user()->avatar ? asset(Auth::user()->avatar) : asset('backend/assets/images/dashboard-profile.png') }}"
+                src="{{ Auth::user()->avatar ? asset(Auth::user()->avatar) : asset('/backend/images/user.png') }}"
                 alt="Profile Picture" style="width: 64px; height: 64px;">
 
             <input type="file" id="profile-image-input" class="d-none">
@@ -118,7 +118,7 @@
 
                     </div>
 
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update</button>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update</button>
                 </form>
             </div>
 
@@ -195,7 +195,7 @@
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
 
-                    <button type="submit" class="tm-dashboard-btn" style="align-self: flex-start;">Update
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Update
                         Password</button>
                 </form>
             </div>
@@ -224,7 +224,6 @@
                     .then(data => {
                         if (data.success) {
                             document.getElementById('profile-picture').src = data.image_url;
-                            // alert('Photo uploaded successfully');
                         } else {
                             alert(data.message || 'Failed to upload photo');
                         }

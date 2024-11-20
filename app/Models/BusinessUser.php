@@ -12,4 +12,5 @@ class BusinessUser extends Model
         'trade_license',
     ];
 
+   
 }

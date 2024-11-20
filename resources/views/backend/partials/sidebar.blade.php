@@ -1,7 +1,7 @@
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a href="{{ route('dashboard') }}" class="app-brand-link">
-            <span class="app-brand-logo demo">
+            {{-- <span class="app-brand-logo demo">
                 <svg width="25" viewBox="0 0 25 42" version="1.1" xmlns="http://www.w3.org/2000/svg"
                     xmlns:xlink="http://www.w3.org/1999/xlink">
                     <defs>
@@ -44,8 +44,8 @@
                         </g>
                     </g>
                 </svg>
-            </span>
-            <span class="app-brand-text demo menu-text fw-bolder ms-2">Sneat</span>
+            </span> --}}
+            <h2>DH CHALAK</h2>
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -68,7 +68,7 @@
             <span class="menu-header-text">Products</span>
         </li>
         <li
-            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') || Request::routeIs('freightCharges.*') || Request::routeIs('suppliers.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bx-category-alt'></i>
                 <div data-i18n="Layouts">Products</div>
@@ -99,13 +99,23 @@
                         <div data-i18n="Notifications">Sub Category</div>
                     </a>
                 </li>
+                <li class="menu-item {{ Request::routeIs('freightCharges.index')? 'active open' : '' }} ">
+                    <a href="{{ route('freightCharges.index') }}" class="menu-link">
+                        <div data-i18n="Without sidebar">Freight Charges</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('suppliers.index')? 'active open' : '' }} ">
+                    <a href="{{ route('suppliers.index') }}" class="menu-link">
+                        <div data-i18n="Without sidebar">Supplier</div>
+                    </a>
+                </li>
             </ul>
         </li>
 
     <!-- Order components -->
-    <li class="menu-item {{ Request::routeIs('orders.index') ? 'active open' : '' }}">
+    <li class="menu-item {{ Request::routeIs('orders.index') || Request::routeIs('orders.show') ? 'active open' : '' }}">
         <a href="javascript:void(0)" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-copy"></i>
+            <i class="menu-icon tf-icons bx bx-cart"></i>
             <div data-i18n="Extended UI">Orders</div>
         </a>
         <ul class="menu-sub">
@@ -123,6 +133,18 @@
             @endforeach
         </ul>
     </li>
+    <li class="menu-item {{ Request::routeIs('customer.index') || Request::routeIs('customer.show') ? 'active open' : '' }}">
+        <a href="{{ route('customer.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-group"></i>
+            <div data-i18n="Extended UI">Customer</div>
+        </a>
+    </li>
+    <li class="menu-item {{ Request::routeIs('business.index') || Request::routeIs('business.show') ? 'active open' : '' }}">
+        <a href="{{ route('business.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-group"></i>
+            <div data-i18n="Extended UI">Business Account</div>
+        </a>
+    </li>
 
         {{-- settings page ends here --}}
 
@@ -132,7 +154,7 @@
             <span class="menu-header-text">Settings</span>
         </li>
         <li
-            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') || Request::routeIs('socialLinks.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bx-cog'></i>
                 <div data-i18n="Layouts">Settings</div>
@@ -151,6 +173,11 @@
                 <li class="menu-item {{ Request::routeIs('dynamicPages.index') ? 'active open' : '' }}">
                     <a href="{{ route('dynamicPages.index') }}" class="menu-link">
                         <div data-i18n="Notifications">Dynamic Page</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('socialLinks.index') ? 'active open' : '' }}">
+                    <a href="{{ route('socialLinks.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">Social Media</div>
                     </a>
                 </li>
             </ul>

@@ -83,8 +83,8 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
 
                 </form>
@@ -110,7 +110,7 @@
                             <label for="image1" class="form-label">Image 1</label>
                             <input type="file" class="dropify form-control @error('image1') is-invalid @enderror"
                                 name="image1" id="image1"
-                                data-default-file="{{ old('image1') ?? $image1->image ?? '' }}">
+                                data-default-file="{{ asset(old('image1') ?? $image1->image ?? '') }}">
                             @error('image1')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -120,7 +120,7 @@
                             <label for="image2" class="form-label">Image 2</label>
                             <input type="file" class="dropify form-control @error('image2') is-invalid @enderror"
                                 name="image2" id="image2"
-                                data-default-file="{{ old('image2') ?? $image2->image ?? '' }}">
+                                data-default-file="{{ asset(old('image2') ?? $image2->image ?? '') }}">
                             @error('image2')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -130,7 +130,7 @@
                             <label for="image3" class="form-label">Image 3</label>
                             <input type="file" class="dropify form-control @error('image3') is-invalid @enderror"
                                 name="image3" id="image3"
-                                data-default-file="{{ old('image3') ?? $image3->image ?? '' }}">
+                                data-default-file="{{ asset(old('image3') ?? $image3->image ?? '') }}">
                             @error('image3')
                                 <span class="text-danger">{{ $message }}</span>
                             @enderror
@@ -138,8 +138,8 @@
 
                     </div>
 
-                    <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
                 </div>
             </form>
@@ -161,51 +161,6 @@
     <script src="{{ asset('backend/js/datatables/buttons.print.min.js') }}"></script>
 
     <script type="text/javascript" src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js"></script>
-
-    <script>
-        /* $(document).ready(function() {
-            // AJAX for the text form
-            $('#submitTextForm').click(function(e) {
-                e.preventDefault();
-                let formData = new FormData($('#updateTextForm')[0]);
-
-                $.ajax({
-                    type: 'POST',
-                    url: $('#updateTextForm').attr('action'),
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        alert('Text form updated successfully!');
-                    },
-                    error: function(xhr) {
-                        alert('An error occurred: ' + xhr.responseText);
-                    }
-                });
-            });
-
-            // AJAX for the image form
-            $('#submitImageForm').click(function(e) {
-                e.preventDefault();
-                let formData = new FormData($('#updateImageForm')[0]);
-
-                $.ajax({
-                    type: 'POST',
-                    url: $('#updateImageForm').attr('action'),
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        alert('Image form updated successfully!');
-                    },
-                    error: function(xhr) {
-                        alert('An error occurred: ' + xhr.responseText);
-                    }
-                });
-            });
-        }); */
-    </script>
-
     <script>
         //dropify
 

@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Models\DynamicPage;
+use App\Models\Locations;
 use App\Models\SubCategory;
-use Illuminate\Support\ServiceProvider;
+use App\Models\SystemSetting;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class ViewServiceProvider extends ServiceProvider
 {
@@ -23,8 +26,26 @@ class ViewServiceProvider extends ServiceProvider
     public function boot(): void
     {
         view::composer('frontend.main', function ($view) {
-            $categories =Category::where('status','active')->get();
+            $categories =Category::where('status','active')->with('subCategories')->get();
             $view->with('categories', $categories);
         });
+
+        view::composer('frontend.main', function ($view) {
+            $pages =DynamicPage::where('status','active')->limit(5)->get(); //get all active pages
+            $view->with('pages', $pages);
+        });
+        view::composer('frontend.main', function ($view) {
+            $locations =Locations::all(); //get all active pages
+            $view->with('locations', $locations);
+        });
+        view::composer('frontend.main', function ($view) {
+            $system_settings = SystemSetting::first();
+            $view->with('system_settings', $system_settings);
+        });
+
+        view::composer('frontend.main', function ($view) {
+
+        });
+
     }
 }

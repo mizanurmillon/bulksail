@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend;
+namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
@@ -22,6 +22,12 @@ class SubCategoryController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('category_name', function ($data) {
+                    return $data->category->name;
+                })
+                ->editColumn('rate_of_duty', function ($data) {
+                    return $data->rate_of_duty . '%';
+                })
                 ->addColumn('status', function ($data) {
                     $status = '<div class="form-check form-switch">';
                     $status .= '<input onclick="changeStatus(event,' . $data->id . ')" type="checkbox" class="form-check-input" style="border-radius: 25rem;"' . $data->id . '" name="status"';
@@ -51,7 +57,7 @@ class SubCategoryController extends Controller
             </svg></button>
             </div>';
                 })
-                ->rawColumns(['status', 'action'])
+                ->rawColumns(['status','category_name','rate_of_duty','action'])
                 ->make(true);
         }
 
@@ -81,12 +87,14 @@ class SubCategoryController extends Controller
 
             'name' => 'required|max:255|string',
             'category_id' => 'required',
+            'rate_of_duty' => 'nullable|numeric|min:0',
 
         ]);
 
         $subcategory = new SubCategory();
         $subcategory->name = $request->name;
         $subcategory->category_id = $request->category_id;
+        $subcategory->rate_of_duty = $request->rate_of_duty;
         $subcategory->status = 'active';
         $subcategory->save();
         flash()->success('subcategory created successfully');
@@ -124,12 +132,14 @@ class SubCategoryController extends Controller
 
             'name' => 'required|max:255|string',
             'category_id' => 'required',
+            'rate_of_duty' => 'nullable|numeric|min:0',
 
         ]);
 
         $subcategory = SubCategory::find($id);
         $subcategory->name = $request->name;
         $subcategory->category_id = $request->category_id;
+        $subcategory->rate_of_duty = $request->rate_of_duty;
         $subcategory->status = 'active';
         $subcategory->save();
         flash()->success('subcategory updated successfully');

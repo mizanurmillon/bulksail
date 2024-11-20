@@ -58,7 +58,7 @@
                                 account
                               </label>
                             </div>
-                            @error('role')
+                            @error('account_type')
                             <div class="invalid-feedback d-block">{{$message}}</div>
                             @enderror
                         </div>
@@ -67,13 +67,16 @@
                         <div class="tm-input-group island-div ">
                             <label for="island">Select your
                                 Island<span>*</span></label>
-                            <select id="island"
-                                class="tm-select-island">
+                            <select id="island" class="tm-select-island @error('island') is-invalid @enderror" name="island">
+                                <option value="">Select your Island</option>
                                 <option value="ST Thoma">ST Thomas</option>
-                                <option value="Tortola 1">Tortola 1</option>
-                                <option value="St. Maarten 2">St. Maarten 2</option>
-                                <option value="St. Croix 2">St. Croix 2</option>
+                                <option value="Tortola">Tortola</option>
+                                <option value="St. Maarten">St. Maarten</option>
+                                <option value="St. Croix">St. Croix</option>
                             </select>
+                            @error('island')
+                            <div class="invalid-feedback d-block">{{$message}}</div>
+                            @enderror
                         </div>
                     </div>
 

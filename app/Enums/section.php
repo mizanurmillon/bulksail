@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-use App\Http\Controllers\backend\CMS\HowDeliveryWorks;
+use App\Http\Controllers\Backend\CMS\HowDeliveryWorks;
 use Rexlabs\Enum\Enum;
 
 class section extends Enum

@@ -109,4 +109,19 @@ if (! function_exists('mask_email')) {
 
         return $masked_name.$domain_part;
     }
+
+
+    // Helper function to get hex code for color (if you're using standard colors)
+    function hexColorForStatus($color) {
+        $colorHexMap = [
+            'yellow' => '00a1ff',
+            'blue' => '0000FF',
+            'orange' => 'FFA500',
+            'green' => '008000',
+            'red' => 'FF0000',
+            'gray' => '808080',
+        ];
+
+        return $colorHexMap[$color] ?? '808080'; // Default to gray if color not found
+    }
 }

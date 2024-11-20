@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers\Frontend\Cart;
 
+use App\Enums\page;
+use App\Enums\section;
 use App\Http\Controllers\Controller;
+use App\Models\CMS;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Surfsidemedia\Shoppingcart\Facades\Cart;
 
@@ -12,7 +16,9 @@ class CartController extends Controller
     {
         // Display the cart page
         $items = Cart::content();
-        return view('frontend.layouts.my_cart.index', compact('items'));
+        $products = Product::where('status', 'active')->limit(8)->get();
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
+        return view('frontend.layouts.my_cart.index', compact('items','products','data'));
     }
 
     public function addToCart(Request $request)

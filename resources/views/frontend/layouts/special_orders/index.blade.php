@@ -3,7 +3,10 @@
 @section('title', 'Special Orders')
 
 @push('styles')
-
+<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
+<link rel="stylesheet" type="text/css" href="{{ asset('/frontend/assets/css/responsive.css') }}" />
 @endpush
 
 @section('content')
@@ -13,7 +16,7 @@
             <div class="section-padding-x">
                 <div class="special-order-content">
                     <div class="common-heading-wrapper">
-                        <h2 class="common-heading text-center mb_15">
+                        <h2 class="common-heading text-center mb_15 mb-3">
                             {{ $dataStatic->title ?? '' }}
                         </h2>
                         <p class="common-para-2 text-center">

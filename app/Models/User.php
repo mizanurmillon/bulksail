@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -28,6 +29,7 @@ class User extends Authenticatable
         'avatar',
         'trade_license',
         'role',
+        'account_type',
         'island',
         'address',
         'status',
@@ -55,5 +57,19 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function business_user()
+    {
+        return $this->hasOne(BusinessUser::class, 'user_id', 'id');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class)->whereNot('status','new');
     }
 }

@@ -1,31 +1,41 @@
 <?php
 
-use App\Http\Controllers\backend\AttributesController;
+use App\Http\Controllers\Backend\AttributesController;
 
-use App\Http\Controllers\backend\AttributeValueController;
-use App\Http\Controllers\backend\CategoryController;
-use App\Http\Controllers\backend\CMS\HandlingFrozenGoods;
-use App\Http\Controllers\backend\CMS\HomePageBanner;
-use App\Http\Controllers\backend\CMS\HowDeliveryWorks;
-use App\Http\Controllers\backend\CMS\HowItWork2;
-use App\Http\Controllers\backend\CMS\HowItWork3;
-use App\Http\Controllers\backend\CMS\HowItWork4;
-use App\Http\Controllers\backend\CMS\HowItWork;
-use App\Http\Controllers\backend\CMS\HowWorkTitle;
-use App\Http\Controllers\backend\CMS\PickupInstructions;
-use App\Http\Controllers\backend\CMS\ProductPageBanner;
-use App\Http\Controllers\backend\CMS\SpecialOrders;
-use App\Http\Controllers\backend\CMS\StayConnectedWithBulksail;
-use App\Http\Controllers\backend\CMS\WhyChooseBulksail;
-use App\Http\Controllers\backend\DashboardController;
-use App\Http\Controllers\backend\OrderController;
+use App\Http\Controllers\Backend\AttributeValueController;
+use App\Http\Controllers\Backend\BusinessController;
+use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\Backend\CMS\HandlingFrozenGoods;
+use App\Http\Controllers\Backend\CMS\HomePageBanner;
+use App\Http\Controllers\Backend\CMS\HowDeliveryWorks;
+use App\Http\Controllers\Backend\CMS\HowItWork2;
+use App\Http\Controllers\Backend\CMS\HowItWork3;
+use App\Http\Controllers\Backend\CMS\HowItWork4;
+use App\Http\Controllers\Backend\CMS\HowItWork;
+use App\Http\Controllers\Backend\CMS\HowWorkTitle;
+use App\Http\Controllers\Backend\CMS\PickupInstructions;
+use App\Http\Controllers\Backend\CMS\ProductPageBanner;
+use App\Http\Controllers\Backend\CMS\SpecialOrders;
+use App\Http\Controllers\Backend\CMS\StayConnectedWithBulksail;
+use App\Http\Controllers\Backend\CMS\WhyChooseBulksail;
+use App\Http\Controllers\Backend\CustomerController;
+use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\FreightChargesController;
+use App\Http\Controllers\Backend\OrderController;
+use App\Http\Controllers\Backend\PDF\InvoiceController;
 use App\Http\Controllers\Backend\ProductController;
-use App\Http\Controllers\backend\settings\DynamicPageController;
-use App\Http\Controllers\backend\settings\ProfileController;
-use App\Http\Controllers\backend\settings\SocialLinkController;
-use App\Http\Controllers\backend\settings\SystemController;
-use App\Http\Controllers\backend\SubCategoryController;
+use App\Http\Controllers\Backend\Settings\DynamicPageController;
+use App\Http\Controllers\Backend\Settings\ProfileController;
+use App\Http\Controllers\Backend\Settings\SocialLinkController;
+use App\Http\Controllers\Backend\Settings\SystemController;
+use App\Http\Controllers\Backend\SubCategoryController;
+use App\Http\Controllers\Backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
+
+
+
+
 
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth:web', 'admin'])->name('dashboard');
 
@@ -52,7 +62,11 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::post('/products/status/{id}', [ProductController::class, 'Status'])->name('product.status');
     Route::delete('/product/attribute-delete/{id}', [ProductController::class, 'attributeDelete'])->name('product.attribute-delete');
     Route::post('/product/image/delete/{id}', [ProductController::class, 'imageDelete'])->name('product.delete-image');
-});;
+});
+//freightCharges routes
+Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::resource('freightCharges', FreightChargesController::class);
+});
  //Golbal Route Here---------
  Route::get('/get-sub-category/{id}', [ProductController::class, 'getSubcategory']);
  Route::get('/get-attribute-values/{id}', [AttributeValueController::class, 'getAttributeValues'])->name('get-attribute-value');
@@ -60,6 +74,47 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //order routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/order', [OrderController::class, 'index'])->name('orders.index');
+     Route::post('/order/status/{id}', [OrderController::class, 'changeStatus'])->name('orders.status');
+     Route::post('/generate-purchase-order', [OrderController::class, 'generatePO'])->name('generatePO');
+     Route::get('/order/show/{id}', [OrderController::class, 'show'])->name('orders.show');
+     Route::post('/order/note/{id}', [OrderController::class, 'note'])->name('order.note');
+
+ });
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::get('/download/invoice/{id}', [InvoiceController::class, 'invoice'])->name('download.invoice');
+ });
+
+ //customer routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::get('/customers', [CustomerController::class, 'index'])->name('customer.index');
+     Route::get('/customer/show/{id}', [CustomerController::class, 'show'])->name('customer.show');
+ });
+
+ //business routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/business', [BusinessController::class, 'index'])->name('business.index');
+    route::get('/business/show/{id}', [BusinessController::class, 'show'])->name('business.show');
+    Route::post('/business/status/{id}', [BusinessController::class, 'approve'])->name('business.status');
+ });
+
+ //Stay Connected With Bulksail routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('stayConnectedWithBulksail', StayConnectedWithBulksail::class);
+     Route::post('/stayConnectedWithBulksail/status/{id}', [StayConnectedWithBulksail::class, 'changeStatus'])->name('stayConnectedWithBulksail.status');
+ });
+
+ //How Work Title routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('howWorkTitle', HowWorkTitle::class);
+     Route::post('/howWorkTitle/status/{id}', [HowWorkTitle::class, 'changeStatus'])->name('howWorkTitle.status');
+ });
+
+ //How It Work routes
+
+ //suppliers routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+     Route::resource('suppliers', SupplierController::class);
+     Route::post('/suppliers/status/{id}', [SupplierController::class, 'changeStatus'])->name('suppliers.status');
  });
 
 //Settings Routes

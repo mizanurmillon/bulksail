@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\settings;
+namespace App\Http\Controllers\Backend\Settings;
 
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;

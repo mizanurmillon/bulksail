@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\CMS;
+namespace App\Http\Controllers\Backend\CMS;
 
 use App\Helpers\Helper;
 use App\Enums\page;

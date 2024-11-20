@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\CMS;
+namespace App\Http\Controllers\Backend\CMS;
 
 use App\Enums\handlingFrozenGoods as EnumsHandlingFrozenGoods;
 use App\Enums\page;
@@ -78,7 +78,7 @@ class HandlingFrozenGoods extends Controller
         $request->validate([
 
             'sub_title' => 'string|max:255',
-            'short_description' => 'string|max:600',
+            'short_description' => 'string|max:1500',
 
         ]);
 
@@ -136,7 +136,7 @@ class HandlingFrozenGoods extends Controller
         $request->validate([
 
             'sub_title' => 'string|max:255',
-            'short_description' => 'string|max:600',
+            'short_description' => 'string|max:1500',
 
         ]);
 

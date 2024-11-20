@@ -65,7 +65,7 @@
                             @enderror
                         </div>
                     </div>
-                    <button type="submit" class="tm-dashboard-btn">Add</button>
+                    <button type="submit" class="btn btn-primary">Add</button>
                 </form>
             </div>
         </div>

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\CMS;
+namespace App\Http\Controllers\Backend\CMS;
 
 
 use App\Enums\page;
@@ -25,7 +25,7 @@ class HowWorkTitle extends Controller
         $request->validate([
 
             'title' => 'string|max:255',
-            'short_description' => 'required|string|max:255',
+            'short_description' => 'required',
 
         ]);
 

@@ -13,16 +13,20 @@ class OrderItem extends Model
         'quantity',
         'price',
         'product_name',
-        'size',
-        'color',
     ];
-    public function order(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function order()
     {
-       return $this->belongsTo(Order::class);
+       return $this->belongsTo(Order::class, 'order_id', 'id');
     }
-    public function product(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function product()
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class, 'product_id', 'id');
+    }
+
+
+    public function supplier()
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id', 'id');
     }
 
 }

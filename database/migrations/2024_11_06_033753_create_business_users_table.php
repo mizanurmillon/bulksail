@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('business_users', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->string('business_name');
-            $table->string('trade_license');
+            $table->string('business_name')->nullable();
+            $table->string('trade_license')->nullable();
             $table->timestamps();
         });
     }

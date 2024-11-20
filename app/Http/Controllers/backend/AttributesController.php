@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend;
+namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Attribute;
@@ -15,14 +15,11 @@ class AttributesController extends Controller
      */
     public function index(Request $request)
     {
-
-
-
         if ($request->ajax()) {
             $data = Attribute::with('values')->get();
             return DataTables::of($data)
-                ->addIndexColumn()
-                ->addColumn('values', function ($data) {
+             ->addIndexColumn()
+            ->addColumn('values', function ($data) {
                     if ($data->values->isEmpty()) {
                         return 'No Value';
                     } else {
@@ -32,9 +29,9 @@ class AttributesController extends Controller
                         }
                         return trim($valueBadges); // Trim any extra whitespace
                     }
-                })
-                ->addColumn('action', function ($data) {
-                    return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+            })
+            ->addColumn('action', function ($data) {
+                return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                                 <a href="' . route('attributes.show', $data->id) . '" type="button" class="btn btn-info text-white" title="Settings">
                                   <i class="bx bx-cog"></i>
                                 </a>
@@ -45,12 +42,10 @@ class AttributesController extends Controller
                                   <i class="bx bx-trash"></i>
                                 </a>
                             </div>';
-                })
-                ->rawColumns(['values', 'action'])
-                ->make(true);
+            })
+            ->rawColumns(['values', 'action'])
+            ->make(true);
         }
-
-
         return view('backend.layouts.attribute.index');
     }
 

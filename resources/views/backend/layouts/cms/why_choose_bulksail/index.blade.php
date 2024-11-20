@@ -21,7 +21,7 @@
                     @csrf
 
                     <div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="title" class="form-label">Title</label>
                             <input type="text" class="form-control @error('title') is-invalid @enderror" name="title"
                                 id="title" value="{{ old('title', $data->title ?? '') }}">
@@ -31,8 +31,8 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <button type="submit" class="tm-dashboard-btn">Update</button>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="btn btn-primary">Update</button>
                     </div>
                 </form>
 

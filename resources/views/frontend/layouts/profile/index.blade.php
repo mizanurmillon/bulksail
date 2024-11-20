@@ -17,9 +17,9 @@
           <div class="account-details-content-wrapper d-flex ">
             <div class="menu-wrapper d-flex flex-column">
               <a class="menu-wrapper-item active"
-                href="account-details.html">Account Details</a>
+                href="{{ route('profile') }}">Account Details</a>
               <a class="menu-wrapper-item"
-                href="order.html">Orders</a>
+                href="{{ route('orders') }}">Orders</a>
               <a href="{{ route('user.logout') }}" class="menu-wrapper-item">Logout</a>
             </div>
             <div class="details-component">
@@ -27,7 +27,7 @@
                 <div
                   class="account-details-edit-wrapper d-flex justify-content-between align-items-center">
                   <p class="common-para fw-700">Personal
-                    Information's</p>
+                    Informations</p>
                   <!-- <button
                     class="border-0 bg-body common-para">
                     <svg xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +54,7 @@
                           id="terms">
                           <input type="radio"
                             name="accountType"
-                            value="customer" checked />
+                            value="customer" {{ Auth::user()->account_type == 'customer' ? 'checked' : '' }} />
                           <div class="checkbox__checkmark rounded-circle"></div>
                           I am a
                           customer<span>*</span>
@@ -64,7 +64,7 @@
                           id="terms">
                           <input type="radio"
                             name="accountType"
-                            value="business" />
+                            value="business" {{ Auth::user()->account_type == 'business' ? 'checked' : '' }} />
                           <div class="checkbox__checkmark rounded-circle"></div>
                           Business
                           account
@@ -78,12 +78,12 @@
                         Island<span>*</span></label>
                       <select id="island"
                         class="tm-select-island">
-                        <option value>Your
+                        <option value="">Your
                           Island</option>
-                        <option value="island1">Island
-                          1</option>
-                        <option value="island2">Island
-                          2</option>
+                        <option value="St Thomas" {{ Auth::user()->island == 'St Thomas' ? 'selected' : '' }}>St Thomas</option>
+                        <option value="Tortola" {{ Auth::user()->island == 'Tortola' ? 'selected' : '' }}>Tortola</option>
+                        <option value="St. Maarten" {{ Auth::user()->island == 'St. Maarten' ? 'selected' : '' }}>St. Maarten</option>
+                        <option value="St. Croix" {{ Auth::user()->island == 'St. Croix' ? 'selected' : '' }}>St. Croix</option>
                       </select>
                     </div>
                   </div>
@@ -94,7 +94,7 @@
                     <label for="businessName">Business
                       Name<span>*</span></label>
                     <input type="text" id="businessName"
-                      placeholder="Business Name">
+                      placeholder="Business Name" value="{{ Auth::user()->business_name ?? '' }}">
                   </div>
 
                   <!-- First and Last Name -->
@@ -102,13 +102,13 @@
                     <label for="firstName">First
                       Name<span>*</span></label>
                     <input type="text" id="firstName"
-                      placeholder="First Name">
+                      placeholder="First Name" value="{{ Auth::user()->first_name ?? '' }}">
                   </div>
                   <div class="tm-input-group">
                     <label for="lastName">Last
                       Name<span>*</span></label>
                     <input type="text" id="lastName"
-                      placeholder="Last Name">
+                      placeholder="Last Name" value="{{ Auth::user()->last_name ?? '' }}">
                   </div>
 
                   <!-- User Name -->
@@ -116,7 +116,7 @@
                     <label for="username">User
                       Name<span>*</span></label>
                     <input type="text" id="username"
-                      placeholder="Adam_Smith">
+                      placeholder="Adam_Smith" value="{{ Auth::user()->username ?? '' }}">
                   </div>
 
                   <!-- Email -->
@@ -124,7 +124,7 @@
                     <label
                       for="email">Email<span>*</span></label>
                     <input type="email" id="email"
-                      placeholder="adam_smith@email.com">
+                      placeholder="adam_smith@email.com" value="{{ Auth::user()->email ?? '' }}">
                   </div>
 
                   <!-- Phone Number -->
@@ -132,7 +132,7 @@
                     <label for="phone">Phone
                       Number<span>*</span></label>
                     <input type="text" id="phone"
-                      placeholder="+669-789213">
+                      placeholder="+669-789213" value="{{ Auth::user()->phone ?? '' }}">
                   </div>
 
                   <!-- Address -->
@@ -140,7 +140,7 @@
                     <label
                       for="address">Address<span>*</span></label>
                     <input type="text" id="address"
-                      placeholder="21st Street, 5 No House">
+                      placeholder="21st Street, 5 No House" value="{{ Auth::user()->address ?? '' }}">
                   </div>
                 </div>
 

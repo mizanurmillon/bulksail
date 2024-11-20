@@ -68,6 +68,16 @@
                         @enderror
                     </div>
                 </div>
+                <div class="form-field-wrapper">
+                    <div class="form-group">
+                        <label for="rate_of_duty">Rate of Duty<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control @error('rate_of_duty') is-invalid @enderror" id="rate_of_duty"
+                            name="rate_of_duty" value="{{ $subCategory->rate_of_duty }}">
+                        @error('rate_of_duty')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
 
 
                 <div class="tm-booking-btn-wrapper" style="justify-content: start;">

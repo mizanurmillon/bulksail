@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\backend\CMS;
+namespace App\Http\Controllers\Backend\CMS;
 
 use App\Enums\page;
 use App\Enums\section;
@@ -127,7 +127,7 @@ class HowItWork extends Controller
         $request->validate([
 
             'sub_title' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
+            'description' => 'required',
         ]);
 
         $data = CMS::find($id);
