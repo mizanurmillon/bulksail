@@ -29,8 +29,12 @@ class ProductController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('thumbnail', function ($data) {
-                    return '<img src="' . asset($data->thumbnail) . '" width="70" height="70">';
-                })
+                    $url = asset($data->thumbnail);
+                    if(empty($data->thumbnail)) {
+                        $url = asset('backend/images/placeholder/image_placeholder.png');
+                    }
+                    return '<img class="rounded" style="width: 50px; height: 50px;" src="'.$url.'">';
+                    })
                 ->addColumn('category', function ($data) {
                     return $data->category->name;
                 })
