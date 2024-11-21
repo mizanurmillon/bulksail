@@ -66,7 +66,7 @@
                   </div>
                   <div class="price" id="productPrice">
 
-                    ${{ $product->customer_price }}
+                    ${{ $product->calculateFinalPrice() }}
                 </div>
                 </div>
                 <div class="text mt-1">

@@ -68,81 +68,96 @@ class Product extends Model
     }
 
 
-    // public  function calculateFinalPrice()
-    // {
-    //     // Get the authenticated user's location
-    //     $user = Auth::user();
-    //     $destination = 'St. Maarten';
+    public  function calculateFinalPrice()
+    {
 
-    //     // Base price of the product
-    //     $productPrice = $this->customer_price;
-
-    //     // Calculate based on destination
-    //     switch ($destination) {
-    //         case 'BVI':
-    //             return $this->calculateBVIPrice($productPrice);
-
-    //         case 'USVI':
-    //             return $this->calculateUSVIPrice($productPrice);
-
-    //         case 'St. Maarten':
-    //             return $this->calculateStMaartenPrice($productPrice);
-
-    //         default:
-    //             throw new \Exception("Invalid destination");
-    //     }
-    // }
-
-    // private function calculateBVIPrice($productPrice)
-    // {
-    //     $freightCharge = $this->getFreightCharge('BVI');
-    //     $insurance = $productPrice * 0.01;
-    //     $totalDutyBase = $productPrice + $freightCharge + $insurance;
+        $locationId = session('location_id', null);
 
 
-    //     $dutyRate = $this->getDutyRate('BVI') / 100;
-    //     // return $dutyRate;
-    //     $dutyAmount = $totalDutyBase * $dutyRate;
+        $session_location = $locationId ? Locations::find($locationId) : null;
+
+        // Get the authenticated user
+        $user = Auth::user();
+
+        // Determine the destination
+        $destination = (Auth::check() && $user)
+            ? $user->island
+            : ($session_location ? $session_location->location_name : 'St. Thomas');
 
 
-    //     $wharfageCharge = $productPrice * 0.02;
 
-    //     // Final price
-    //     return $productPrice + $freightCharge + $dutyAmount + $wharfageCharge;
-    // }
+        $productPrice = $this->customer_price;
 
-    // private function calculateUSVIPrice($productPrice)
-    // {
-    //     $freightCharge = $this->getFreightCharge('USVI');
 
-    //     if ($this->origin != 'USA') {
-    //         $dutyAmount = $productPrice * 0.06;
-    //         return $productPrice + $freightCharge + $dutyAmount;
-    //     } else {
-    //         return $productPrice + $freightCharge;
-    //     }
-    // }
+        // Calculate based on destination
+        switch ($destination) {
+            case 'St. Thomas':
+                return $this->calculateBVIPrice($productPrice);
 
-    // private function calculateStMaartenPrice($productPrice)
-    // {
-    //     $freightCharge = $this->getFreightCharge('St. Maarten');
-    //     return $productPrice + $freightCharge;
-    // }
+            case 'Tortola':
+                return $this->calculateBVIPrice($productPrice);
 
-    // private function getFreightCharge($destination)
-    // {
 
-    //     return FreightCharge::where('size_category', $this->size)
-    //         ->where('destination', $destination)
-    //         ->value('charge');
-    // }
+            case 'St. Croix':
+                return $this->calculateUSVIPrice($productPrice);
 
-    // private function getDutyRate($destination)
-    // {
+            case 'St. Maarten':
+                return $this->calculateStMaartenPrice($productPrice);
 
-    //     return SubCategory::where('category_id', $this->category_id)
-    //         // ->where('destination', $destination)
-    //         ->value('rate_of_duty');
-    // }
+            default:
+                throw new \Exception("Invalid destination");
+        }
+    }
 
+    private function calculateBVIPrice($productPrice)
+    {
+        $freightCharge = $this->getFreightCharge('BVI');
+        $insurance = $productPrice * 0.01;
+        $totalDutyBase = $productPrice + $freightCharge + $insurance;
+
+
+        $dutyRate = $this->getDutyRate('BVI') / 100;
+        // return $dutyRate;
+        $dutyAmount = $totalDutyBase * $dutyRate;
+
+
+        $wharfageCharge = $productPrice * 0.02;
+
+        // Final price
+        return $productPrice + $freightCharge + $dutyAmount + $wharfageCharge;
+    }
+
+    private function calculateUSVIPrice($productPrice)
+    {
+        $freightCharge = $this->getFreightCharge('USVI');
+
+        if ($this->origin != 'USA') {
+            $dutyAmount = $productPrice * 0.06;
+            return $productPrice + $freightCharge + $dutyAmount;
+        } else {
+            return $productPrice + $freightCharge;
+        }
+    }
+
+    private function calculateStMaartenPrice($productPrice)
+    {
+        $freightCharge = $this->getFreightCharge('St. Maarten');
+        return $productPrice + $freightCharge;
+    }
+
+    private function getFreightCharge($destination)
+    {
+
+        return FreightCharge::where('size_category', $this->size)
+            ->where('destination', $destination)
+            ->value('charge');
+    }
+
+    private function getDutyRate($destination)
+    {
+
+        return SubCategory::where('category_id', $this->category_id)
+            // ->where('destination', $destination)
+            ->value('rate_of_duty');
+    }
 }
