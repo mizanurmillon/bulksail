@@ -72,10 +72,10 @@ class Product extends Model
     {
         // Get the authenticated user's location
         $user = Auth::user();
-        $destination = 'St. Maarten';
+        $destination =  $user->island ? $user->island : 'St. Maarten';
 
         // Base price of the product
-        $productPrice = $this->customer_price;
+        $productPrice = (auth()->check() && $user->account_type == 'business') ? $this->business_price : $this->customer_price;
 
         // Calculate based on destination
         switch ($destination) {

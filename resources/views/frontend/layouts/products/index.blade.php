@@ -73,7 +73,7 @@
                 <div >
                   <a class="title" href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title ,0 ,25) }}</a>
                 </div>
-                <div class="price">${{ $product->customer_price }}</div>
+                <div class="price">${{ $product->calculateFinalPrice() }}</div>
               </div>
               <div class="text mt-1">
                 {{ substr($product->short_description ,0 ,120) }}...

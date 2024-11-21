@@ -205,9 +205,9 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         $product = Product::with(['images'])->find($id);
-        // dd($product->customer_price);
-        // $final_price = $product->calculateFinalPrice();
-        // dd($final_price);
+        // dd($product->business_price);
+        $final_price = $product->calculateFinalPrice();
+        dd($final_price);
 
         if (!$product) {
             flash()->error(__('Product not found.'));
