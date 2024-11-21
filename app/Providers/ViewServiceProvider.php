@@ -25,6 +25,10 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        view::composer('backend.app', function ($view) {
+            $system_settings = SystemSetting::first();
+            $view->with('system_settings', $system_settings);
+        });
         view::composer('frontend.main', function ($view) {
             $categories =Category::where('status','active')->with('subCategories')->get();
             $view->with('categories', $categories);

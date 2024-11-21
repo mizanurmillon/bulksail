@@ -7,7 +7,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1 , maximum-scale=1"
     />
-    <title>@yield('title') | {{(!empty($systemSetting) && $systemSetting->system_name) ? $systemSetting->system_name : config('app.name') }}</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ $system_settings->favicon ? asset($system_settings->favicon) : asset("backend/assets/img/avatars/1.png") }}" />
+    <title>@yield('title') | {{(!empty($system_settings) && $system_settings->system_name) ? $system_settings->system_name : config('app.name') }}</title>
 
     <!-- ==== All Css Links ==== -->
     @include('frontend.pertials.style')

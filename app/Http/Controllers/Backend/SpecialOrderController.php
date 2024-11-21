@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Enums\SpecialOrderStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Product;
 use App\Models\SpecialOrder;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -64,8 +65,9 @@ class SpecialOrderController extends Controller
     }
 
     public function show($id){
+        $products = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
         $specialOrder = SpecialOrder::with('category','location')->find($id);
-        return view('backend.layouts.order.special_order_show', compact('specialOrder'));
+        return view('backend.layouts.order.special_order_show', compact('specialOrder','products'));
     }
 
     public function changeStatus($id, Request $request)
