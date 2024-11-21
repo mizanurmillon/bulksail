@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sub_categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories');
             $table->string('name');
             $table->float('rate_of_duty', 8, 2)->nullable();
             $table->enum('type',['percentage','fixed'])->default('fixed');
