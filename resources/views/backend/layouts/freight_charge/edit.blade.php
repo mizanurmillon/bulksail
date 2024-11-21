@@ -34,10 +34,11 @@
                             <div class="form-group mb-3">
                                 <label for="destination" class="form-lable">Destination<span class="text-danger">*</span></span></label>
                                 <select name="destination" class="form-control @error('destination') is-invalid @enderror" id="destination">
-                                    <option value="">Select Destination</option>
-                                    <option value="BVI" @if($freightCharge->destination == 'BVI') selected @endif>BVI</option>
-                                    <option value="USIV" @if($freightCharge->destination == 'USIV') selected @endif>USIV</option>
-                                    <option value="ST Maarten" @if($freightCharge->destination == 'ST Maarten') selected @endif>ST Maarten</option>
+                                    @if($locations->count() > 0)
+                                    @foreach($locations as $location)
+                                    <option value="{{ $location->location_name }}" @if($freightCharge->destination == $location->location_name) selected @endif>{{ $location->location_name }}</option>
+                                    @endforeach
+                                    @endif
                                 </select>
                                 @error('size_category')
                                     <div class="invalid-feedback">{{ $message }}</div>

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->string('name');
             $table->float('rate_of_duty', 8, 2)->nullable();
+            $table->enum('type',['percentage','fixed'])->default('fixed');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });

@@ -15,7 +15,6 @@ class SubCategoryController extends Controller
      */
     public function index(Request $request)
     {
-
         if ($request->ajax()) {
 
             $data = SubCategory::all();
@@ -26,7 +25,11 @@ class SubCategoryController extends Controller
                     return $data->category->name;
                 })
                 ->editColumn('rate_of_duty', function ($data) {
-                    return $data->rate_of_duty . '%';
+                    if($data->type == "percentage") {
+                        return $data->rate_of_duty."%";
+                    }else{
+                        return "$".$data->rate_of_duty;
+                    }
                 })
                 ->addColumn('status', function ($data) {
                     $status = '<div class="form-check form-switch">';
@@ -72,7 +75,6 @@ class SubCategoryController extends Controller
     {
 
         $categories = Category::all();
-
         return view('backend.layouts.sub_category.create', compact('categories'));
 
     }
@@ -88,6 +90,7 @@ class SubCategoryController extends Controller
             'name' => 'required|max:255|string',
             'category_id' => 'required',
             'rate_of_duty' => 'nullable|numeric|min:0',
+            'type' => 'required',
 
         ]);
 
@@ -95,6 +98,7 @@ class SubCategoryController extends Controller
         $subcategory->name = $request->name;
         $subcategory->category_id = $request->category_id;
         $subcategory->rate_of_duty = $request->rate_of_duty;
+        $subcategory->type = $request->type;
         $subcategory->status = 'active';
         $subcategory->save();
         flash()->success('subcategory created successfully');
@@ -133,6 +137,7 @@ class SubCategoryController extends Controller
             'name' => 'required|max:255|string',
             'category_id' => 'required',
             'rate_of_duty' => 'nullable|numeric|min:0',
+            'type' => 'required',
 
         ]);
 
@@ -140,6 +145,7 @@ class SubCategoryController extends Controller
         $subcategory->name = $request->name;
         $subcategory->category_id = $request->category_id;
         $subcategory->rate_of_duty = $request->rate_of_duty;
+        $subcategory->type = $request->type;
         $subcategory->status = 'active';
         $subcategory->save();
         flash()->success('subcategory updated successfully');
