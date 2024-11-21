@@ -16,6 +16,7 @@ class CartController extends Controller
     {
         // Display the cart page
         $items = Cart::content();
+        // dd($items);
         $products = Product::where('status', 'active')->limit(8)->get();
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         return view('frontend.layouts.my_cart.index', compact('items','products','data'));
@@ -23,12 +24,31 @@ class CartController extends Controller
 
     public function addToCart(Request $request)
     {
-        // Add the product to the cart
-        Cart::add(['id' => $request->product_id, 'name' => $request->title, 'qty' => $request->quantity, 'price' => $request->customer_price, 'options' => ['thumbnail' => $request->thumbnail,'size' => $request->product_size, 'color' => $request->product_color]]);
-        flash()->success('Product added to cart successfully');
-        return redirect()->back();
+        // Retrieve all the form data
+        $data = $request->all();
 
+
+        $attributes = $data['attributes'] ?? [];
+
+
+        Cart::add([
+            'id' => $data['product_id'],
+            'name' => $data['title'],
+            'qty' => $data['quantity'],
+            'price' => $data['customer_price'],
+            'options' => [
+                'thumbnail' => $data['thumbnail'],
+                'attributes' => $attributes,
+            ],
+        ]);
+
+        // Flash success message and redirect
+        flash()->success('Product added to cart successfully!');
+        return redirect()->back();
     }
+
+
+
     public function increase_cart_quantity($rowId)
     {
         $product = Cart::get($rowId);

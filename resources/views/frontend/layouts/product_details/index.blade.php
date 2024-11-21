@@ -52,55 +52,51 @@
                     alt="">
             </div>
         </div>
-            <div class="right">
-                <form action="{{ route('add-to-cart') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="product_id" value="{{ $product->id }}">
-                    <input type="hidden" name="title" value="{{ $product->title }}">
-                    <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
-                    <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
-                    <div class="section-title">
-                        {{ $product->title ?? '' }}
-                    </div>
-                    <div class="product-price mt-4">
-                        ${{ $product->customer_price ?? '' }}
-                    </div>
-                    <div class="section-text mt-3 mb-5">
-                        {{ $product->short_description ?? '' }}
-                    </div>
-                    {{--  @dd($groupedAttributes)  --}}
-                    <div class="sizes-container">
-                        <input id="product-size" value="" type="hidden" name="product_size">
-                        @if(isset($groupedAttributes['Size']) && $groupedAttributes['Size']->count()>0)
-                        <div class="title">Size:</div>
-                        @foreach ($groupedAttributes['Size'] as $key => $size)
-                        <div id="{{ $size['value_id'] }}" class="size">{{ $size['value'] }}</div>
-                        @endforeach
-                        @else
-                        <div class="title">No Size</div>
-                        @endif
-                    </div>
-                    <div class="sizes-container mt-3">
-                        <input id="product-color" value="" type="hidden" name="product_color">
-                        @if(isset($groupedAttributes['Color']) && $groupedAttributes['Color']->count()>0)
-                        <div class="title">Color:</div>
-                        @foreach ($groupedAttributes['Color'] as $key => $color)
-                        <div id="{{ $color['value_id'] }}" class="color">{{ $color['value'] }}</div>
-                        @endforeach
-                        @else
-                        <div class="title">No Color</div>
-                        @endif
+        <div class="right">
+            <form action="{{ route('add-to-cart') }}" method="POST">
+                @csrf
+                <!-- Product Data -->
+                <input type="hidden" name="product_id" value="{{ $product->id }}">
+                <input type="hidden" name="title" value="{{ $product->title }}">
+                <input type="hidden" name="customer_price" value="{{ $product->calculateFinalPrice() }}">
+                <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
 
+                <!-- Product Information -->
+                <div class="section-title">{{ $product->title ?? '' }}</div>
+                <div class="product-price mt-4">${{ $product->calculateFinalPrice() }}</div>
+                <div class="section-text mt-3 mb-5">{{ $product->short_description ?? '' }}</div>
+
+                <!-- Product Attributes -->
+                @foreach ($groupedAttributes as $attributeName => $attributeValues)
+                    <div class="sizes-container">
+                        <div class="title">{{ $attributeName }}:</div>
+                        <input type="hidden" name="attributes[{{ $attributeName }}]" id="selected-{{ $attributeName }}">
+                        @foreach ($attributeValues as $attributeValue)
+                            <div id="{{ $attributeValue['value_id'] }}" class="size mb-2" style="width: 60px">
+                                <input type="radio" name="attribute_{{ $attributeName }}"
+                                       value="{{ $attributeValue['value_id'] }}"
+                                       class="attribute-option"
+                                       data-attribute-name="{{ $attributeName }}">
+                                {{ $attributeValue['value'] }}
+                            </div>
+                        @endforeach
                     </div>
-                    <div class="product-details-quantity-container d-flex align-items-center gap-3 mt-5 mb-3">
-                        <div id="product-details-minus-btn" class="decrease-btn">-</div>
-                        <div class="product-details-quantity">
-                            <input id="product-details-quantity-input" value="1" min="1" type="number" name="quantity">
-                        </div>
-                        <div id="product-details-plus-btn" class="increase-btn">+</div>
+                @endforeach
+
+                <!-- Quantity Selector -->
+                <div class="product-details-quantity-container d-flex align-items-center gap-3 mt-5 mb-3">
+                    <div id="product-details-minus-btn" class="decrease-btn">-</div>
+                    <div class="product-details-quantity">
+                        <input id="product-details-quantity-input" value="1" min="1" type="number" name="quantity">
                     </div>
+                    <div id="product-details-plus-btn" class="increase-btn">+</div>
+                </div>
+
+                <!-- Submit Button -->
                 <button type="submit" class="section-btn mt-4">Add to cart</button>
             </form>
+
+
         </div>
     </div>
     <!-- product-details-container end -->
@@ -131,60 +127,63 @@
         </div>
         <div class="products-container">
             @if ($related_products->count() > 0)
-            @foreach ($related_products as $product)
-            <form action="{{ route('add-to-cart') }}" method="POST">
-                @csrf
-                <input type="hidden" name="product_id" value="{{ $product->id }}">
-                <input type="hidden" name="title" value="{{ $product->title }}">
-                <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
-                <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
-             <div class="item">
-                <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
-                    <img src="{{ $product->thumbnail ? asset($product->thumbnail) : asset('frontend/assets/images/placeholder/image_placeholder.png') }}" alt="">
-                </a>
-                <div class="text-content">
-                    <div>
-                        <div class="d-flex align-items-center gap-2 flex-wrap justify-content-between ">
-                            <div>
-                                <a class="title" href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title ,0 ,25) }}...</a>
+                @foreach ($related_products as $product)
+                    <form action="{{ route('add-to-cart') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="product_id" value="{{ $product->id }}">
+                        <input type="hidden" name="title" value="{{ $product->title }}">
+                        <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
+                        <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
+                        <div class="item">
+                            <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
+                                <img src="{{ $product->thumbnail ? asset($product->thumbnail) : asset('frontend/assets/images/placeholder/image_placeholder.png') }}"
+                                    alt="">
+                            </a>
+                            <div class="text-content">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap justify-content-between ">
+                                        <div>
+                                            <a class="title"
+                                                href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title, 0, 25) }}...</a>
+                                        </div>
+                                        <div class="price">${{ $product->calculateFinalPrice() }}</div>
+                                    </div>
+                                    <div class="text mt-1">
+                                        {{ substr($product->short_description, 0, 120) }}...
+                                    </div>
+                                </div>
+                                <div class="action">
+                                    <div class="product-quantity-container">
+                                        <input value="1" type="hidden" class="product-final-quantity"
+                                            name="">
+                                        <div class="quantity-btn">
+                                            <span class="product-quantity">1</span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                viewBox="0 0 16 16" fill="none">
+                                                <path d="M4 6L8 10L12 6" stroke="black" stroke-width="2"
+                                                    stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </div>
+                                        <div class="quantity-modal">
+                                            <div class="quantity-number">1</div>
+                                            <div class="quantity-number">2</div>
+                                            <div class="quantity-number">3</div>
+                                            <div class="quantity-number">4</div>
+                                            <input type="number">
+                                        </div>
+                                    </div>
+                                    <button class="action-btn" type="submit">
+                                        Add to cart
+                                    </button>
+                                </div>
                             </div>
-                            <div class="price">${{ $product->customer_price }}</div>
                         </div>
-                        <div class="text mt-1">
-                            {{ substr($product->short_description ,0 ,120) }}...
-                        </div>
-                    </div>
-                    <div class="action">
-                        <div class="product-quantity-container">
-                            <input value="1" type="hidden" class="product-final-quantity" name="">
-                            <div class="quantity-btn">
-                                <span class="product-quantity">1</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
-                                    fill="none">
-                                    <path d="M4 6L8 10L12 6" stroke="black" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                </svg>
-                            </div>
-                            <div class="quantity-modal">
-                                <div class="quantity-number">1</div>
-                                <div class="quantity-number">2</div>
-                                <div class="quantity-number">3</div>
-                                <div class="quantity-number">4</div>
-                                <input type="number">
-                            </div>
-                        </div>
-                        <button class="action-btn" type="submit">
-                            Add to cart
-                        </button>
-                    </div>
-                </div>
-            </div>
-            </form>
-            @endforeach
+                    </form>
+                @endforeach
             @else
-            <div class="text-center">
-                <h3>No Products Found</h3>
-            </div>
+                <div class="text-center">
+                    <h3>No Products Found</h3>
+                </div>
             @endif
         </div>
 
@@ -217,7 +216,7 @@
             item.addEventListener('click', function() {
                 // Remove 'active' class from all items
                 document.querySelectorAll('.side-products .item').forEach(i => i.classList.remove(
-                'active'));
+                    'active'));
 
                 // Add 'active' class to the clicked item
                 this.classList.add('active');
@@ -315,5 +314,24 @@
                 inputElement.value = this.id;
             });
         });*/
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const attributeOptions = document.querySelectorAll('.attribute-option');
+
+            attributeOptions.forEach(option => {
+                option.addEventListener('change', function () {
+                    const attributeName = this.dataset.attributeName; // Get attribute name (e.g., "Size", "Color")
+                    const selectedValue = this.value; // Get selected value ID
+
+                    // Update the hidden input for the attribute
+                    const hiddenInput = document.getElementById(`selected-${attributeName}`);
+                    if (hiddenInput) {
+                        hiddenInput.value = selectedValue;
+                    }
+                });
+            });
+        });
+
+
     </script>
 @endpush

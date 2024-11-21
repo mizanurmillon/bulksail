@@ -66,8 +66,33 @@ class SpecialOrderController extends Controller
 
     public function show($id){
         $products = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
+
+
+        foreach ($products as $product) {
+            $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
+                return $productAttributeValue->attribute->name; // Group by attribute name (e.g., 'color', 'size')
+            })->map(function ($attributeValues) {
+                // For each group, return only the value and value_id of the attribute_value
+                return $attributeValues->map(function ($productAttributeValue) {
+                    return [
+                        'value' => $productAttributeValue->attributeValue->value,
+                        'value_id' => $productAttributeValue->attributeValue->id
+                    ];
+                });
+            });
+        }
+
+        // dd($groupedAttributes);
+
+
+
+
+
+
+
+
         $specialOrder = SpecialOrder::with('category','location')->find($id);
-        return view('backend.layouts.order.special_order_show', compact('specialOrder','products'));
+        return view('backend.layouts.order.special_order_show', compact('specialOrder','products', 'groupedAttributes'));
     }
 
     public function changeStatus($id, Request $request)

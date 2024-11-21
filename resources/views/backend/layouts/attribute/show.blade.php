@@ -51,7 +51,7 @@
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="form-group mb-3">
+                            {{--  <div class="form-group mb-3">
                                 <label for="name" class="form-lable">Attribute Type <span class="text-danger">*</span></span></label>
                                 <select class="form-control" name="type" id="">
                                     <option value="">Select Attribute Type</option>
@@ -60,7 +60,7 @@
                                     <option value="Material">Material</option>
                                     <option value="Liter">Liter</option>
                                 </select>
-                            </div>
+                            </div>  --}}
                             <div class="mb-3">
                                 <button type="submit" class="btn btn-primary">Submit</button>
                             </div>

@@ -33,75 +33,82 @@
     <div class="data-table mt-2 mt-lg-5 table-responsive">
         <table class="table">
             <thead>
-              <tr>
-                <th scope="col">
-                    Product
-                </th>
-                <th scope="col">Unit Price</th>
-                <th scope="col">Quantity</th>
-                <th scope="col">Sub Total</th>
-                <th scope="col">Action</th>
-              </tr>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Unit Price</th>
+                    <th scope="col">Quantity</th>
+                    {{--  <th scope="col">Attributes</th>  --}}
+                    <th scope="col">Sub Total</th>
+                    <th scope="col">Action</th>
+                </tr>
             </thead>
             <tbody>
-            @if($items->count() > 0)
-            @foreach($items as $item)
-              <tr>
-                <td>
-                    <div class="table-product-container">
-                        <div class="cart-table-img">
-                            <img src="{{ $item->options->thumbnail ?? '' }}" alt="{{ $item->name ?? '' }}">
-                        </div>
-                        <div class="cart-product-title">
-                            {{ $item->name ?? '' }}
-                        </div>
-                    </div>
-
-                </td>
-                <td>${{ $item->price ?? '' }}</td>
-                <td>
-                    <div class="product-details-quantity-container d-flex align-items-center gap-3 ">
-                        <form action="{{ route('cart.decrease-quantity', ['rowId' => $item->rowId]) }}" method="POST">
-                            @csrf
-                            <div class="decrease-btn qty-decrease">-</div>
-                        </form>
-                        <div class="product-details-quantity">
-                          <input class="product-details-quantity-input" value="{{ $item->qty ?? '' }}" min="1" type="number">
-                        </div>
-                        <form action="{{ route('cart.increase-quantity', ['rowId' => $item->rowId]) }}" method="POST">
-                            @csrf
-                            <div class="increase-btn qty-increase">+</div>
-                        </form>
-
-                    </div>
-                </td>
-                <td>
-                    ${{ $item->price * $item->qty ?? '' }}
-                </td>
-                <td>
-                    <form action="{{ route('cart.remove-item', ['rowId' => $item->rowId]) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <div class="remove-item">
-                        <svg style="cursor: pointer;" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                            <path d="M3 5.5H4.66667H18" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16.3337 5.50008V17.1667C16.3337 17.6088 16.1581 18.0327 15.8455 18.3453C15.5329 18.6578 15.109 18.8334 14.667 18.8334H6.33366C5.89163 18.8334 5.46771 18.6578 5.15515 18.3453C4.84259 18.0327 4.66699 17.6088 4.66699 17.1667V5.50008M7.16699 5.50008V3.83341C7.16699 3.39139 7.34259 2.96746 7.65515 2.6549C7.96771 2.34234 8.39163 2.16675 8.83366 2.16675H12.167C12.609 2.16675 13.0329 2.34234 13.3455 2.6549C13.6581 2.96746 13.8337 3.39139 13.8337 3.83341V5.50008" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M8.83301 9.66675V14.6667" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12.167 9.66675V14.6667" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        </div>
-                    </form>
-                </td>
-              </tr>
-            @endforeach
-            @else
-            <tr>
-                <td colspan="6" class="text-center">Cart is empty</td>
-            </tr>
-            @endif
+                @if($items->count() > 0)
+                    @foreach($items as $item)
+                        <tr>
+                            <td>
+                                <div class="table-product-container">
+                                    <div class="cart-table-img">
+                                        <img src="{{ $item->options->thumbnail ?? '' }}" alt="{{ $item->name ?? '' }}">
+                                    </div>
+                                    <div class="cart-product-title">
+                                        {{ $item->name ?? '' }}
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${{ $item->price ?? '' }}</td>
+                            <td>
+                                <div class="product-details-quantity-container d-flex align-items-center gap-3 ">
+                                    <form action="{{ route('cart.decrease-quantity', ['rowId' => $item->rowId]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="decrease-btn qty-decrease">-</button>
+                                    </form>
+                                    <div class="product-details-quantity">
+                                        <input class="product-details-quantity-input" value="{{ $item->qty ?? '' }}" min="1" type="number">
+                                    </div>
+                                    <form action="{{ route('cart.increase-quantity', ['rowId' => $item->rowId]) }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="increase-btn qty-increase">+</button>
+                                    </form>
+                                </div>
+                            </td>
+                            {{--  <td>
+                                <ul class="product-attributes">
+                                    @if(isset($item->options->items))
+                                        @foreach($item->options->items->attributes as $attributeName => $attributeValue)
+                                            <li><strong>{{ $attributeName }}:</strong> {{ $attributeValue }}</li>
+                                        @endforeach
+                                    @else
+                                        <li>No attributes selected</li>
+                                    @endif
+                                </ul>
+                            </td>  --}}
+                            <td>${{ $item->price * $item->qty ?? '' }}</td>
+                            <td>
+                                <form action="{{ route('cart.remove-item', ['rowId' => $item->rowId]) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="remove-item" title="Remove Item" style="border: none; background-color: transparent">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                                            <path d="M3 5.5H4.66667H18" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16.3337 5.50008V17.1667C16.3337 17.6088 16.1581 18.0327 15.8455 18.3453C15.5329 18.6578 15.109 18.8334 14.667 18.8334H6.33366C5.89163 18.8334 5.46771 18.6578 5.15515 18.3453C4.84259 18.0327 4.66699 17.6088 4.66699 17.1667V5.50008M7.16699 5.50008V3.83341C7.16699 3.39139 7.34259 2.96746 7.65515 2.6549C7.96771 2.34234 8.39163 2.16675 8.83366 2.16675H12.167C12.609 2.16675 13.0329 2.34234 13.3455 2.6549C13.6581 2.96746 13.8337 3.39139 13.8337 3.83341V5.50008" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M8.83301 9.66675V14.6667" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M12.167 9.66675V14.6667" stroke="#F64C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                @else
+                    <tr>
+                        <td colspan="6" class="text-center">Cart is empty</td>
+                    </tr>
+                @endif
             </tbody>
         </table>
     </div>
+
     <!-- cart table end -->
 
     <!-- cart calculation start -->
@@ -142,7 +149,7 @@
         @csrf
         <input type="hidden" name="product_id" value="{{ $product->id }}">
         <input type="hidden" name="title" value="{{ $product->title }}">
-        <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
+        <input type="hidden" name="customer_price" value="{{ $product->calculateFinalPrice() }}">
         <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
         <div class="item">
         <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
@@ -154,7 +161,7 @@
                 <div >
                 <a class="title" href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title ,0 ,25) ?? '' }}</a>
                 </div>
-                <div class="price">${{ $product->customer_price ?? '' }} </div>
+                <div class="price">${{ $product->calculateFinalPrice() }} </div>
             </div>
             <div class="text mt-1">
                 {{ substr($product->short_description ,0 ,120) ?? '' }}...

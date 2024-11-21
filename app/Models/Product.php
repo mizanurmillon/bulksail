@@ -81,14 +81,12 @@ class Product extends Model
 
         // Determine the destination
         $destination = (Auth::check() && $user)
-            ? $user->island
+            ? ($user->island ? $user->island : 'St. Thomas')
             : ($session_location ? $session_location->location_name : 'St. Thomas');
 
 
 
         $productPrice = $this->customer_price;
-
-
         // Calculate based on destination
         switch ($destination) {
             case 'St. Thomas':
