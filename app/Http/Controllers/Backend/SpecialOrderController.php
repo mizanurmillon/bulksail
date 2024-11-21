@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Enums\SpecialOrderStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Product;
 use App\Models\SpecialOrder;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -64,8 +65,28 @@ class SpecialOrderController extends Controller
     }
 
     public function show($id){
+        $products = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
+
+
+        foreach ($products as $product) {
+            $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
+                return $productAttributeValue->attribute->name; // Group by attribute name (e.g., 'color', 'size')
+            })->map(function ($attributeValues) {
+                // For each group, return only the value and value_id of the attribute_value
+                return $attributeValues->map(function ($productAttributeValue) {
+                    return [
+                        'value' => $productAttributeValue->attributeValue->value,
+                        'value_id' => $productAttributeValue->attributeValue->id
+                    ];
+                });
+            });
+        }
+
+        // dd($groupedAttributes);
+        $cart = session()->get('cart', []);
+
         $specialOrder = SpecialOrder::with('category','location')->find($id);
-        return view('backend.layouts.order.special_order_show', compact('specialOrder'));
+        return view('backend.layouts.order.special_order_show', compact('specialOrder','products', 'groupedAttributes','cart'));
     }
 
     public function changeStatus($id, Request $request)

@@ -68,12 +68,23 @@
                         @enderror
                     </div>
                 </div>
-                <div class="form-field-wrapper">
-                    <div class="form-group">
+                <div class="form-field-wrapper row">
+                    <div class="form-group col-lg-6">
                         <label for="rate_of_duty">Rate of Duty<span class="text-danger">*</span></label>
                         <input type="text" class="form-control @error('rate_of_duty') is-invalid @enderror" id="rate_of_duty"
                             name="rate_of_duty" value="{{ $subCategory->rate_of_duty }}">
                         @error('rate_of_duty')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="form-group col-lg-6">
+                        <label for="gst">Type<span class="text-danger">*</span></label>
+                        <select name="type" id="type" class="form-control @error('type') is-invalid @enderror">
+                            <option value="">Select Type</option>
+                            <option value="fixed" {{ $subCategory->type == 'fixed' ? 'selected' : '' }}>Fixed</option>
+                            <option value="percentage" {{ $subCategory->type == 'percentage' ? 'selected' : '' }}>Percentage</option>
+                        </select>
+                        @error('type')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>

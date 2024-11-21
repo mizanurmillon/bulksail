@@ -52,7 +52,7 @@
           @csrf
           <input type="hidden" name="product_id" value="{{ $product->id }}">
           <input type="hidden" name="title" value="{{ $product->title }}">
-          <input type="hidden" name="customer_price" value="{{ $product->customer_price }}">
+          <input type="hidden" name="customer_price" value="{{ $product->calculateFinalPrice() }}">
           <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
           <div class="item">
             <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
@@ -66,7 +66,7 @@
                   </div>
                   <div class="price" id="productPrice">
 
-                    ${{ $product->customer_price }}
+                    ${{ $product->calculateFinalPrice() }}
                 </div>
                 </div>
                 <div class="text mt-1">

@@ -72,7 +72,6 @@ class CategorySeeder extends Seeder
             ['name' => 'Other Vegetable Textile Materials'],
             ['name' => 'Carpets, Mats, and Tapestries'],
             ['name' => 'Wadding and Felt'],
-
         ];
         foreach ($categories as $category) {
             \App\Models\Category::create($category);

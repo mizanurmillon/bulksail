@@ -23,6 +23,9 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/product-details/{slug}', 'productDetails')->name('productDetails');
     Route::get('/subcategorywise/product/{id}', 'productsBySubcategory')->name('subcategorywise.product');
     Route::get('/orders', 'orders')->name('orders');
+
+    Route::post('/update-location', 'updateLocation')->name('updateLocation');
+
 });
 Route::get('/get-product-price', [PageController::class, 'getProductPrice']);
 
