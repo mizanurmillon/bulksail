@@ -83,16 +83,10 @@ class SpecialOrderController extends Controller
         }
 
         // dd($groupedAttributes);
-
-
-
-
-
-
-
+        $cart = session()->get('cart', []);
 
         $specialOrder = SpecialOrder::with('category','location')->find($id);
-        return view('backend.layouts.order.special_order_show', compact('specialOrder','products', 'groupedAttributes'));
+        return view('backend.layouts.order.special_order_show', compact('specialOrder','products', 'groupedAttributes','cart'));
     }
 
     public function changeStatus($id, Request $request)

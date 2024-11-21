@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Backend\AdminCartController;
 use App\Http\Controllers\Backend\AttributesController;
 
 use App\Http\Controllers\Backend\AttributeValueController;
@@ -88,6 +89,18 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::get('/special-order', [SpecialOrderController::class, 'index'])->name('special_orders.index');
     Route::get('/special-order/show/{id}', [SpecialOrderController::class, 'show'])->name('special_orders.show');
     Route::post('/special-order/status/{id}', [SpecialOrderController::class, 'changeStatus'])->name('special_orders.status');
+ });
+
+ //admin cart routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::post('/cart', [AdminCartController::class, 'addCart'])->name('cart.store');
+    Route::post('/cart/remove', [AdminCartController::class, 'remove'])->name('cart.remove');
+ });
+
+ //admin profile routes
+ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
  });
 
  //Why Choose Bulksail routes
