@@ -143,6 +143,8 @@ class SubCategorySeeder extends Seeder
                 'status' => 'active'
             ],
             [
+
+
                 'category_id' => 8,
                 'name' => 'All other goods',
                 'rate_of_duty' => 5,
