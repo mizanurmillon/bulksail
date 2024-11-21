@@ -46,6 +46,7 @@
                 </svg>
             </span> --}}
             <h2>DH CHALAK</h2>
+            {{--  <img src="{{ asset( $system_settings->logo ? $system_settings->logo : '/backend/assets/img/avatars/1.png' ) }}" alt="">  --}}
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">

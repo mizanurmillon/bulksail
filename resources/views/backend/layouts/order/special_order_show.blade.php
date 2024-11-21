@@ -39,34 +39,78 @@
             <div class="card1">
                 <h2 class="card-title mb-5 text-center" style="color: #0c0d0f">Special Order Details</h2>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-7">
                         <div class="card-body">
-                            <h2>Customer Details</h2>
-                            <hr>
-                          <h5 class="card-title" style="color: rgb(11 123 247) !important"><span class="fw-bold text-black">Customer Name:</span> {{ $specialOrder->first_name ? $specialOrder->first_name : '' }} {{ $specialOrder->last_name ? $specialOrder->last_name : '' ?? '' }}</h5>
-                          <p class="card-text p-0 m-0"><span style="color: #0c0d0f">Email:</span> {{ $specialOrder->email ? $specialOrder->email : '' }}</p>
-                          <p class="card-text p-0 m-0"><span style="color: #0c0d0f">Phone:</span> {{ $specialOrder->phone ? $specialOrder->phone : '' }}</p>
-                          <p class="card-text p-0 m-0"><span style="color: #0c0d0f">Island:</span> {{ $specialOrder->location?->location_name ? $specialOrder->location?->location_name : '' }}</p>
-                          <p class="card-text p-0 m-0"><span style="color: #0c0d0f">Address:</span> {{ $specialOrder->location?->location_address ? $specialOrder->location?->location_address : '' }}</p>
-                          <hr>
-
-                          <h2>Order Details:</h2>
-                            <p class="card-text p-0 m-0"><span style="color: #0c0d0f">Category:</span> {{ $specialOrder->category?->name ?? '' }}</p>
-                            <p class="card-text p-0 m-0"><span style="color: #0c0d0f">Quantity:</span> {{ $specialOrder->quantity ?? '' }}</p>
-                            <hr>
-                            <h4>Product Description:</h4>
-                            <p class="card-text p-0 m-0">{{ $specialOrder->description ?? '' }}</p>
-                            <hr>
-                            <h4>Product Additional Instructions:</h4>
-                            <p class="card-text p-0 m-0">{{ $specialOrder->additional_instructions ?? '' }}</p>
-                        </div>
-                        <div class="card-footer">
-                            <a href="{{ route('special_orders.index') }}" class="btn">Back</a>
+                            <h2>All Product</h2>
+                            <div class="data-table mt-2 mt-lg-5 table-responsive">
+                                <table class="table">
+                                    <thead>
+                                      <tr>
+                                        <th scope="col">Image</th>
+                                        <th>Product Name</th>
+                                        <th>Price</th>
+                                        <th scope="col">Quantity</th>
+                                        <th scope="col">Size</th>
+                                        <th scope="col">Color</th>
+                                        <th scope="col">Action</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                    @if($products->count() > 0)
+                                    @foreach($products as $item)
+                                      <tr>
+                                        <td>
+                                            <div class="table-product-container">
+                                                <div class="cart-table-img">
+                                                    <img src="{{ asset($item->thumbnail ?? '') }}" alt="{{ $item->title ?? '' }}" style="width: 70px; height:70px">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><a href="{{ route('productDetails', $item->slug) }}">{{ $item->title ?? '' }}</a></td>
+                                        <td>${{ $item->customer_price ?? '' }}</td>
+                                        <td>
+                                            <div class="product-details-quantity-container d-flex align-items-center gap-3 ">
+                                                <div class="product-details-quantity">
+                                                  <input class="form-control" style="width:60%" value="1" min="1" type="number">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select class="form-control">
+                                                @foreach($item->productAttributeValues as $attributeValue)
+                                                    @if($attributeValue->attribute->name == 'Size')
+                                                        <option value="{{ $attributeValue->attributeValue->id }}">
+                                                            {{ $attributeValue->attributeValue->value ?? 'N/A' }}
+                                                        </option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="form-control">
+                                                @foreach($item->productAttributeValues as $attributeValue)
+                                                    @if($attributeValue->attribute->name == 'Color')
+                                                        <option value="{{ $attributeValue->attributeValue->id }}">
+                                                            {{ $attributeValue->attributeValue->value ?? 'N/A' }}
+                                                        </option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <a href="#" class="btn btn-info">Add to Cart</a>
+                                        </td>
+                                      </tr>
+                                    @endforeach
+                                    @endif
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <h4>Product Image:</h4>
-                        <img src="{{ $specialOrder->image_url ? asset($specialOrder->image_url) : '' }}" style="hight: 100%; width: 100%" class="card-img-top" alt="">
+                    <div class="col-md-5">
+                        <h4>Cart</h4>
+
                     </div>
                 </div>
             </div>

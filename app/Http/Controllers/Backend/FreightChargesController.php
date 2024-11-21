@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\FreightCharge;
+use App\Models\Locations;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -29,7 +30,8 @@ class FreightChargesController extends Controller
             ->rawColumns(['action'])
             ->make(true);
         }
-        return view('backend.layouts.freight_charge.index');
+        $locations = Locations::all();
+        return view('backend.layouts.freight_charge.index', compact('locations'));
     }
 
     /**
@@ -78,11 +80,12 @@ class FreightChargesController extends Controller
     public function edit(string $id)
     {
         $freightCharge = FreightCharge::find($id);
+        $locations = Locations::all();
         if (!$freightCharge) {
             flash()->error('freight charge not found');
             return redirect()->back();
         }
-        return view('backend.layouts.freight_charge.edit', compact('freightCharge'));
+        return view('backend.layouts.freight_charge.edit', compact('freightCharge', 'locations'));
     }
 
     /**

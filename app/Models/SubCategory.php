@@ -8,9 +8,11 @@ class SubCategory extends Model
 {
 
     protected $fillable = [
+        'category_id',
         'name',
         'rate_of_duty',
-        'category_id',
+        'type',
+        'status'
     ];
 
     public function category()
