@@ -75,7 +75,7 @@
                     <div>
                         <div class="form-group">
                             <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description">
+                            <textarea class="form-control @error('description') is-invalid @enderror" name="description">
                             {{ old('description', $data->description ?? '') }}</textarea>
                             @error('description')
                                 <span class="text-danger">{{ $message }}</span>
