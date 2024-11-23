@@ -204,12 +204,24 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        $product = Product::with(['images'])->find($id);
-
+        $product = Product::with(['images','productAttributeValues.attribute', 'productAttributeValues.attributeValue'])->find($id);
+        // dd($product);
         if (!$product) {
             flash()->error(__('Product not found.'));
             return redirect()->back();
         }
+        // Group the attributes by their name and format the output to return only the value and value_id
+        $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
+            return $productAttributeValue->attribute->name; // Group by attribute name (e.g., 'color', 'size')
+        })->map(function ($attributeValues) {
+            // For each group, return only the value and value_id of the attribute_value
+            return $attributeValues->map(function ($productAttributeValue) {
+                return [
+                    'value' => $productAttributeValue->attributeValue->value,
+                    'value_id' => $productAttributeValue->attributeValue->id
+                ];
+            });
+        });
         $categories = Category::all();
         $subcategories = SubCategory::all();
         $attributes = Attribute::all();
@@ -217,7 +229,7 @@ class ProductController extends Controller
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
 
-        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges','suppliers'));
+        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges','suppliers','groupedAttributes'));
     }
 
     /**
@@ -225,6 +237,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        // dd($request->all());
         $request->validate([
             'title' => 'required|max:255|string',
             'slug' => 'required|max:255|string',
@@ -241,8 +254,8 @@ class ProductController extends Controller
             'additional_information' => 'nullable|string',
             'gallery_images' => 'nullable|array',
             'gallery_images.*' => 'nullable|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
-
-
+            'product_attribute.*.attribute_id' => 'nullable|exists:attributes,id',
+            'product_attribute.*.value_id' => 'nullable|exists:attribute_values,id',
         ]);
         $product = Product::with('images')->findOrFail($id);
         if (!$product) {
@@ -287,11 +300,30 @@ class ProductController extends Controller
                     }
                 }
             }
+            // foreach ($request->product_attribute as $attributeData) {
+            //     ProductAttributeValue::create([
+            //         'product_id' => $product->id,
+            //         'attribute_id' => $attributeData['attribute_id'],
+            //         'attribute_value_id' => $attributeData['value_id'],
+            //     ]);
+            // }
+            foreach ($request->product_attribute as $attributeData) {
+                if (!empty($attributeData['value_id'])) {
+                    foreach ($attributeData['value_id'] as $valueId) {
+                        ProductAttributeValue::create([
+                            'product_id' => $product->id,
+                            'attribute_id' => $attributeData['attribute_id'],
+                            'attribute_value_id' => $valueId,
+                        ]);
+                    }
+                }
+            }
             flash()->success(__('Product updated successfully.'));
             return redirect()->route('products.index');
         } catch (\Exception $e) {
             // Handle any exceptions (e.g., log error, show error message)
-            return redirect()->back()->with('error', 'Failed to update product.');
+            flash()->error($e->getMessage());
+            return redirect()->back();
         }
     }
 

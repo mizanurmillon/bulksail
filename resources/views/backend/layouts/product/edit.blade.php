@@ -263,56 +263,32 @@
                                         <button type="button" id="add-attribute" class="btn btn-primary btn-sm"
                                             style="float: right">Add</button>
                                     </h5>
-                                    @if ($product->attribute_value)
-                                        @php
-                                            $data = $product->attribute_value->groupBy('attribute_id')->toArray();
-                                        @endphp
-                                        @foreach ($data as $attribute_id => $attribute_values)
-                                            <div class="row attribute-section" data-id="0">
-                                                <div class="form-group mb-3 col-lg-6">
-                                                    <label for="attribute" class="form-lable">Attribute</label>
-                                                    <select name="product_attribute[0][attribute_id]" id="attribute"
-                                                        class="form-control attribute @error('attribute_id') is-invalid @enderror">
-                                                        <option value="">Select Attribute</option>
-                                                        @foreach ($attributes as $attribute)
-                                                            <option value="{{ $attribute->id }}"
-                                                                {{ $attribute_id == $attribute->id ? 'selected' : '' }}>
-                                                                {{ $attribute->name }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                    @error('attribute_id')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
-                                                <!-- Loop through each attribute value for this attribute_id -->
-                                                <div class="attribute_value form-group mb-3 col-lg-6"
-                                                    id="product_attribute_0">
-                                                    <label for="attribute_value" class="form-lable">Attribute
-                                                        Value</label>
-                                                    <select name="product_attribute[0][attribute_value_id][]"
-                                                        id="attribute_values" class="form-control selectpicker"
-                                                        data-live-search="true" multiple>
-                                                        <option value="">Select </option>
-                                                        @foreach ($attribute_values as $attribute_value)
-                                                            @php
-                                                                $value = App\Models\AttributeValue::where(
-                                                                    'id',
-                                                                    $attribute_value['value_id'],
-                                                                )->first();
-                                                            @endphp
-                                                            <option value="{{ $value->id ?? '' }}"
-                                                                {{ $attribute_value['value_id'] ?? '' == $value->id ?? '' ? 'selected' : '' }}>
-                                                                {{ $value->value ?? '' }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                    @error('attribute_value')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
+                                    @foreach ($groupedAttributes as $attributeName => $attributeValues)
+                                        <div class="row attribute-section" data-id="{{ $loop->index }}">
+                                            <div class="form-group mb-3 col-lg-6">
+                                                <label for="attribute" class="form-label">Attribute</label>
+                                                <select name="product_attribute[{{ $loop->index }}][attribute_id]" class="form-control attribute">
+                                                    <option value="">Select Attribute</option>
+                                                    @foreach ($attributes as $attribute)
+                                                        <option value="{{ $attribute->id }}"
+                                                            {{ $attribute->name == $attributeName ? 'selected' : '' }}>
+                                                            {{ $attribute->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </div>
-                                        @endforeach
+                                            <div class="form-group mb-3 col-lg-6">
+                                                <label for="attribute_value" class="form-label">Value</label>
+                                                <select name="product_attribute[{{ $loop->index }}][value_id][]" class="form-control selectpicker" data-live-search="true" multiple>>
+                                                    <option value="">Select Value</option>
+                                                    @foreach ($attributeValues as $value)
+                                                        <option value="{{ $value['value_id'] }}" selected>{{ $value['value'] }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    @endforeach
 
-                                    @endif
                                     <div class="row attribute-section" data-id="0">
                                         <div class="form-group mb-3 col-lg-6">
                                             <label for="attribute" class="form-lable">Attribute</label>

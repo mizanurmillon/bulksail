@@ -62,7 +62,7 @@
                     @csrf
 
                     <div>
-                        <div class="form-group">
+                        <div class="form-group mb-3">
                             <label for="title" class="form-label">Title</label>
                             <input type="text" class="form-control @error('title') is-invalid @enderror" name="title"
                                 id="title" value="{{ old('title', $data->title ?? '') }}">
