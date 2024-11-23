@@ -15,7 +15,7 @@
     />
 
     <title>{{ $system_settings->system_name ?? 'DH CHALAK' }}</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ $system_settings->favicon ? asset($system_settings->favicon) : asset("backend/assets/img/avatars/1.png") }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ !empty($system_settings) && $system_settings->favicon ? asset($system_settings->favicon) : asset("backend/assets/img/avatars/1.png") }}" />
 
     <meta name="description" content="" />
 
