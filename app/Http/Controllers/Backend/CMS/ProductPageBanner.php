@@ -18,7 +18,7 @@ class ProductPageBanner extends Controller
 
         $data = CMS::where('page', page::ProductPage)->where('section_name', section::ProductPageBanner)->first();
 
-        return view('backend.layouts.CMS.product_page_banner.index', compact('data'));
+        return view('backend.layouts.cms.product_page_banner.index', compact('data'));
     }
 
     public function productPageBannerUpdate(Request $request)

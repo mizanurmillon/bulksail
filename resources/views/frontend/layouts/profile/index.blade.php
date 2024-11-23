@@ -23,7 +23,8 @@
               <a href="{{ route('user.logout') }}" class="menu-wrapper-item">Logout</a>
             </div>
             <div class="details-component">
-              <form class="login-form">
+              <form class="login-form" action="{{ route('profile.update') }}" method="POST">
+                @csrf
                 <div
                   class="account-details-edit-wrapper d-flex justify-content-between align-items-center">
                   <p class="common-para fw-700">Personal
@@ -77,7 +78,7 @@
                       <label for="island">Select your
                         Island<span>*</span></label>
                       <select id="island"
-                        class="tm-select-island">
+                        class="tm-select-island" name="island">
                         <option value="">Your
                           Island</option>
                         <option value="St Thomas" {{ Auth::user()->island == 'St Thomas' ? 'selected' : '' }}>St Thomas</option>
@@ -94,7 +95,7 @@
                     <label for="businessName">Business
                       Name<span>*</span></label>
                     <input type="text" id="businessName"
-                      placeholder="Business Name" value="{{ Auth::user()->business_name ?? '' }}">
+                      placeholder="Business Name" name="business_name" value="{{ Auth::user()->business_user->business_name ?? '' }}">
                   </div>
 
                   <!-- First and Last Name -->
@@ -102,13 +103,13 @@
                     <label for="firstName">First
                       Name<span>*</span></label>
                     <input type="text" id="firstName"
-                      placeholder="First Name" value="{{ Auth::user()->first_name ?? '' }}">
+                      placeholder="First Name" name="first_name" value="{{ Auth::user()->first_name ?? '' }}">
                   </div>
                   <div class="tm-input-group">
                     <label for="lastName">Last
                       Name<span>*</span></label>
                     <input type="text" id="lastName"
-                      placeholder="Last Name" value="{{ Auth::user()->last_name ?? '' }}">
+                      placeholder="Last Name" name="last_name" value="{{ Auth::user()->last_name ?? '' }}">
                   </div>
 
                   <!-- User Name -->
@@ -116,7 +117,7 @@
                     <label for="username">User
                       Name<span>*</span></label>
                     <input type="text" id="username"
-                      placeholder="Adam_Smith" value="{{ Auth::user()->username ?? '' }}">
+                      placeholder="Adam_Smith" name="username" value="{{ Auth::user()->username ?? '' }}">
                   </div>
 
                   <!-- Email -->
@@ -124,7 +125,7 @@
                     <label
                       for="email">Email<span>*</span></label>
                     <input type="email" id="email"
-                      placeholder="adam_smith@email.com" value="{{ Auth::user()->email ?? '' }}">
+                      placeholder="adam_smith@email.com" name="email" value="{{ Auth::user()->email ?? '' }}">
                   </div>
 
                   <!-- Phone Number -->
@@ -132,7 +133,7 @@
                     <label for="phone">Phone
                       Number<span>*</span></label>
                     <input type="text" id="phone"
-                      placeholder="+669-789213" value="{{ Auth::user()->phone ?? '' }}">
+                      placeholder="+669-789213" name="phone" value="{{ Auth::user()->phone ?? '' }}">
                   </div>
 
                   <!-- Address -->
@@ -140,11 +141,11 @@
                     <label
                       for="address">Address<span>*</span></label>
                     <input type="text" id="address"
-                      placeholder="21st Street, 5 No House" value="{{ Auth::user()->address ?? '' }}">
+                      placeholder="21st Street, 5 No House" name="address" value="{{ Auth::user()->address ?? '' }}">
                   </div>
                 </div>
 
-                <div
+                {{--  <div
                   class="account-details-edit-wrapper d-flex justify-content-between align-items-center mt-5">
                   <p class="common-para fw-700">Change Password</p>
                   <!-- <button
@@ -160,9 +161,9 @@
                         stroke-linejoin="round" />
                     </svg> Edit
                   </button> -->
-                </div>
+                </div>  --}}
 
-                <div class="tm-form-main-input-wrapper">
+                {{--  <div class="tm-form-main-input-wrapper">
 
                   <!-- Current Password -->
                   <div class="tm-input-group">
@@ -189,7 +190,7 @@
                       id="confirmPassword"
                       placeholder="**********">
                   </div>
-                </div>
+                </div>  --}}
                 <!-- Terms & Submit Button -->
                 <div class="options">
 

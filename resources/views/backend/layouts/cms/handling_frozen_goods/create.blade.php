@@ -40,7 +40,7 @@
                             @enderror
                         </div>
                     </div>
-                    <div class="button-group " style="display: flex; gap: 10px;">
+                    <div class="button-group mt-4" style="display: flex; gap: 10px;">
                         <button type="submit" class="btn btn-primary">Submit</button>
                         <a href="{{ route('handlingFrozenGoods.index') }}" class="btn btn-danger">Cancel</a>
                     </div>

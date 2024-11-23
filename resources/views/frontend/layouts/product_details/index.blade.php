@@ -72,7 +72,7 @@
                         <div class="title">{{ $attributeName }}:</div>
                         <input type="hidden" name="attributes[{{ $attributeName }}]" id="selected-{{ $attributeName }}">
                         @foreach ($attributeValues as $attributeValue)
-                            <div id="{{ $attributeValue['value_id'] }}" class="size mb-2" style="width: 60px">
+                            <div id="{{ $attributeValue['value_id'] }}" class="size mb-2" style="width: 70px">
                                 <input type="radio" name="attribute_{{ $attributeName }}"
                                        value="{{ $attributeValue['value_id'] }}"
                                        class="attribute-option"
