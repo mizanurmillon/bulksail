@@ -60,7 +60,7 @@
                 @error('remember')
                    <div class="invalid-feedback d-block">{{$message}}</div>
                 @enderror
-                <a href="#" class="forgot-password">Forgot password?</a>
+                <a href="{{ route('password.request') }}" class="forgot-password">Forgot password?</a>
               </div>
               <button type="submit" class="common-btn-2 w-100">Log in</button>
             </form>
