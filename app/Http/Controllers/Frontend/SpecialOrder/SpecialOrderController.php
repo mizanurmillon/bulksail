@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Frontend\SpecialOrder;
 
+use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
+use App\Models\Locations;
 use App\Models\SpecialOrder;
 use Illuminate\Http\Request;
-use App\Helpers\Helper;
 
 class SpecialOrderController extends Controller
 {
@@ -44,5 +45,20 @@ class SpecialOrderController extends Controller
         } catch (\Exception $e) {
             flash()->error($e->getMessage());
         }
+    }
+
+    public function getLocation($id)
+    {
+        $location = Locations::find($id);
+        if ($location) {
+            return response()->json([
+                'location_name' => $location->location_name,
+                'order_deadline' => $location->order_deadline,
+                'pickup_day' => $location->pickup_day,
+                'location_address' => $location->location_address,
+                'contact_info' => $location->location_phone,
+            ]);
+        }
+        return response()->json(null, 404);
     }
 }

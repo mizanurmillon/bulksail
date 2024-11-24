@@ -31,6 +31,8 @@
                 @csrf
               <div class="login-form-common-text">
                 <h2 class="common-heading-2">Login</h2>
+                <input type="hidden" name="special_order" value="{{ request('special_order') }}">
+
               <p class="common-para">Don't have an account? <a class="common-para" href="{{ route('register') }}">Create here</a></p>
               </div>
 

@@ -279,7 +279,7 @@
                                             </div>
                                             <div class="form-group mb-3 col-lg-6">
                                                 <label for="attribute_value" class="form-label">Value</label>
-                                                <select name="product_attribute[{{ $loop->index }}][value_id][]" class="form-control selectpicker" data-live-search="true" multiple>>
+                                                <select name="product_attribute[{{ $loop->index }}][value_id][]" class="form-control selectpicker" data-live-search="true" multiple>
                                                     <option value="">Select Value</option>
                                                     @foreach ($attributeValues as $value)
                                                         <option value="{{ $value['value_id'] }}" selected>{{ $value['value'] }}</option>

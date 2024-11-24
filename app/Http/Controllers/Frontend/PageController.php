@@ -205,13 +205,15 @@ class PageController extends Controller
         $image3 = CMS::where('page', page::Delivery)
             ->where('section_name', section::HowDeliveryWorksImage3)
             ->first();
+        $locations = Locations::all();
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $viewData = [
             'data1' => $data1,
             'image1' => $image1,
             'image2' => $image2,
             'image3' => $image3,
-            'data' => $data
+            'data' => $data,
+            'locations' => $locations
         ];
 
         return view('frontend.layouts.delivery_details.index', $viewData);
@@ -236,13 +238,14 @@ class PageController extends Controller
             ->where('section_name', section::PickupInstructionsImage3)
             ->first();
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
-
+        $locations = Locations::all();
         $viewData = [
             'data1' => $data1,
             'image1' => $image1,
             'image2' => $image2,
             'image3' => $image3,
-            'data' => $data
+            'data' => $data,
+            'locations' => $locations
         ];
 
         return view('frontend.layouts.pickup_locations.index', $viewData);
@@ -259,7 +262,7 @@ class PageController extends Controller
             session()->flash('error', 'Please login first');
             return redirect()->route('login');
         }
-        $orders = Order::where('user_id', Auth::user()->id)->with(['orderItems'])->get();
+        $orders = Order::where('user_id', Auth::user()->id)->withSum('orderItems', 'quantity')->get();
         return view('frontend.layouts.orders.index',compact('orders'));
     }
 
@@ -270,13 +273,13 @@ class PageController extends Controller
     {
         // dd($request->all());
         $locationId = $request->input('location_id');
-
         $location = Locations::find($locationId);
-
         if (!$locationId) {
-            return response()->json(['success' => false, 'message' => 'Invalid location ID']);
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid location ID'
+            ]);
         }
-
         if (Auth::check()) {
 
             $user = Auth::user();
@@ -287,7 +290,11 @@ class PageController extends Controller
             session(['location_id' => $locationId]);
         }
 
-        return response()->json(['success' => true, 'message' => 'Location updated successfully']);
+        return response()->json([
+            "success" => true,
+            "message" => "Location updated successfully."
+        ]);
+
     }
 
 

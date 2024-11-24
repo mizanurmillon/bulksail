@@ -130,7 +130,7 @@
 <div class="container">
     <div class="">
         <div class="top-right-text">
-            <img src="{{ public_path($systemSetting->logo) }}" alt="Company Logo">
+            <img src="{{ !empty($systemSetting->logo) ? public_path($systemSetting->logo) : public_path('frontend/assets/images/bulksail-01.png')  }}" alt="Company Logo">
         </div>
         <div class="top-left-text">
             Invoice ID: #{{$order->order_number}} from {{$order->created_at}}
@@ -138,7 +138,7 @@
 
     </div>
     <div class="header">
-        <h2>{{ $systemSetting->system_name }}</h2>
+        <h2>{{  !empty($systemSetting->system_name) ? $systemSetting->system_name : 'Bulksail' }}</h2>
     </div>
     <div class="date-info">
         <p>Invoice ID: {{$order->order_number}}</p>
@@ -155,10 +155,10 @@
             <tbody>
             <tr>
                 <td>
-                    <p>{{ $systemSetting->system_name }}</p>
-                    <p>{{ $systemSetting->contact_number }}</p>
-                    <p>{{ $systemSetting->email }}</p>
-                    <p>{{ $systemSetting->address }}</p>
+                    <p>{{ !empty($systemSetting->system_name) ? $systemSetting->system_name : 'Bulksail' }}</p>
+                    <p>{{ !empty($systemSetting->contact_number) ? $systemSetting->contact_number : 'N/A' }}</p>
+                    <p>{{ !empty($systemSetting->email) ? $systemSetting->email : 'N/A' }}</p>
+                    <p>{{ !empty($systemSetting->address) ? $systemSetting->address : 'N/A' }}</p>
                 </td>
                 <td>
                     <p>{{ $order->user->first_name }} {{ $order->user->last_name }}</p>
@@ -217,13 +217,13 @@
     </table>
     <div class="footer">
         <div class="left">
-            <p>Owner: {{ $systemSetting->system_name }}</p>
+            <p>Owner: {{ !empty($systemSetting->system_name) ? $systemSetting->system_name : 'Bulksail' }}</p>
         </div>
         <div class="right">
-            <p>Name: {{ $systemSetting->system_name }}</p>
-            <p>Postal Adresse: {{ $systemSetting->address }} </p>
-            <p>E-Mail: {{ $systemSetting->email }}</p>
-            <p>Tel: {{ $systemSetting->contact_number }}</p>
+            <p>Name: {{ !empty($systemSetting->system_name) ? $systemSetting->system_name : 'Bulksail' }}</p>
+            <p>Postal Adresse: {{ !empty($systemSetting->address) ? $systemSetting->address : 'N/A' }} </p>
+            <p>E-Mail: {{ !empty($systemSetting->email) ? $systemSetting->email : 'N/A' }}</p>
+            <p>Tel: {{ !empty($systemSetting->contact_number) ? $systemSetting->contact_number : 'N/A' }}</p>
         </div>
     </div>
 </div>

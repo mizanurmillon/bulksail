@@ -147,18 +147,7 @@
                             </div>
 
                             <div class="tm-special-form-group tm-special-delivery-info">
-                                <h4>St. Thomas</h4>
-                                <p class="common-para">Order Deadline: <span> Orders placed by
-                                        Thursday
-                                        9 AM</span></p>
-                                <p class="common-para">Pickup Day: <span>Available for pickup
-                                        the
-                                        following Tuesday</span></p>
-                                <p class="common-para">Pickup Location: <span>Sea World, 3816
-                                        Crown
-                                        Bay, 00802</span></p>
-                                <p class="common-para">Contact Info: <span>(+123)
-                                        456-7890</span></p>
+                                <p class="common-para">Select an island to view delivery details.</p>
                             </div>
                         </div>
 
@@ -181,6 +170,38 @@
         window.intlTelInput(input, {
             initialCountry: "us",
             loadUtilsOnInit: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
+        });
+        //ajax request send for collect location
+        $('#island').change(function() {
+            var id = $(this).val();
+            if (id) {
+                $.ajax({
+                    url: "{{ url('/get-location/') }}/" + id,
+                    type: 'GET',
+                    success: function(data) {
+                        // Clear and update the details dynamically
+                        if (data) {
+                            $('.tm-special-delivery-info').html(`
+                                <h4>${data.location_name}</h4>
+                                <p class="common-para">Order Deadline: <span>${data.order_deadline}</span></p>
+                                <p class="common-para">Pickup Day: <span>${data.pickup_day}</span></p>
+                                <p class="common-para">Pickup Location: <span>${data.location_address}</span></p>
+                                <p class="common-para">Contact Info: <span>${data.contact_info}</span></p>
+                            `);
+                        } else {
+                            // Fallback for no data
+                            $('.tm-special-delivery-info').html('<p class="common-para">No details available for this location.</p>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching location details:', error);
+                        $('.tm-special-delivery-info').html('<p class="common-para">Error fetching details. Please try again later.</p>');
+                    }
+                });
+            } else {
+                // Reset the delivery info if no island is selected
+                $('.tm-special-delivery-info').html('<p class="common-para">Select an island to view delivery details.</p>');
+            }
         });
     </script>
 @endpush

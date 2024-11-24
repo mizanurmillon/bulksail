@@ -21,6 +21,12 @@ class SpecialOrder extends Model
         'status',
     ];
 
+
+    public function special_carts()
+    {
+        return $this->hasMany(SpecialCart::class);
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

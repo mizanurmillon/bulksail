@@ -38,6 +38,8 @@ Route::controller(CartController::class)->group(function () {
     Route::delete('/cart/empty', 'empty_cart')->name('cart.empty');
 });
 
+Route::get('/special_order/cart/{id}', [CartController::class, 'cart'])->name('special_order.cart');
+
 Route::controller(PaymentController::class)->group(function () {
     Route::get('/checkout', 'checkout')->name('checkout');
     // Route::post('/checkout/store', 'store')->name('checkout.store');
@@ -50,4 +52,5 @@ Route::controller(ProfileController::class)->group(function () {
 
 //special_orders.store
 Route::post('/special-orders/store', [SpecialOrderController::class,'store'])->name('special_orders.store');
+Route::get('/get-location/{id}', [SpecialOrderController::class, 'getLocation']);
 

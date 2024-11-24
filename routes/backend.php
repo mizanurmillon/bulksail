@@ -89,6 +89,7 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::get('/special-order', [SpecialOrderController::class, 'index'])->name('special_orders.index');
     Route::get('/special-order/show/{id}', [SpecialOrderController::class, 'show'])->name('special_orders.show');
     Route::post('/special-order/status/{id}', [SpecialOrderController::class, 'changeStatus'])->name('special_orders.status');
+    Route::get('/send.mail/{id}', [SpecialOrderController::class, 'sendMail'])->name('special_orders.send.mail');
  });
 
  //admin cart routes

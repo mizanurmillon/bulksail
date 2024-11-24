@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Backend;
 
 use App\Enums\SpecialOrderStatus;
 use App\Http\Controllers\Controller;
+use App\Mail\SpecialOrderMail;
 use App\Models\Product;
+use App\Models\SpecialCart;
 use App\Models\SpecialOrder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\DataTables;
 
 class SpecialOrderController extends Controller
@@ -67,7 +70,6 @@ class SpecialOrderController extends Controller
     public function show($id){
         $products = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
 
-
         foreach ($products as $product) {
             $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
                 return $productAttributeValue->attribute->name; // Group by attribute name (e.g., 'color', 'size')
@@ -82,11 +84,15 @@ class SpecialOrderController extends Controller
             });
         }
 
-        // dd($groupedAttributes);
-        $cart = session()->get('cart', []);
 
         $specialOrder = SpecialOrder::with('category','location')->find($id);
-        return view('backend.layouts.order.special_order_show', compact('specialOrder','products', 'groupedAttributes','cart'));
+
+
+        // dd($groupedAttributes);
+        $carts = SpecialCart::where('special_order_id', $specialOrder->id)->with(['special_orders', 'special_cart_items.product'])->get();
+
+
+        return view('backend.layouts.order.special_order_show', compact('specialOrder','products', 'groupedAttributes','carts'));
     }
 
     public function changeStatus($id, Request $request)
@@ -106,5 +112,13 @@ class SpecialOrderController extends Controller
                 'message'=>$exception->getMessage()
             ],500);
         }
+    }
+
+    public function sendMail($id){
+        $specialOrder = SpecialOrder::with('category','location')->find($id);
+        Mail::to($specialOrder->email)->send(new SpecialOrderMail($specialOrder));
+        SpecialOrder::where('id', $id)->update(['status' => 'approved']);
+        flash()->success('Mail sent successfully.');
+        return redirect()->route('special_orders.index');
     }
 }

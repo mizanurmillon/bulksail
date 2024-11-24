@@ -24,10 +24,18 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+
+
+
+
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password, 'status' => 'active'])) {
             $request->authenticate();
             $request->session()->regenerate();
             flash()->success('Login Successfully');
+
+            if(request('special_order')){
+                return redirect()->intended(route('checkout', absolute: false));
+            }
             if (Auth::user()->role == 'admin') {
                 return redirect()->intended(route('dashboard', absolute: false));
             }else{
@@ -39,6 +47,8 @@ class AuthenticatedSessionController extends Controller
                 'email' => 'The provided credentials do not match our records.',
             ]);
         }
+
+
     }
 
     /**

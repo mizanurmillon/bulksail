@@ -31,9 +31,9 @@
                                     <tr class="tm-tr">
                                         <th>Order</th>
                                         <th>Date</th>
-                                        <th>Status</th>
+                                        <th>Quantity</th>
                                         <th>Total</th>
-                                        <th>Actions</th>
+                                        <th>Order Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -42,6 +42,8 @@
                                     <tr class="tm-tr">
                                         <td>#{{ $order->order_number }}</td>
                                         <td>{{ $order->created_at->format('F d, Y') }}</td>
+                                        <td>{{ $order->order_items_sum_quantity }}</td>
+                                        <td>${{ $order->total_amount }}</td>
                                         <td>
                                             @if($order->status == 'pending')
                                             <span class="badge badge-warning bg-warning">Pending</span>
@@ -57,8 +59,7 @@
                                             <span class="badge badge-danger bg-danger">Unknown</span>
                                             @endif
                                         </td>
-                                        <td>${{ $order->total_amount }}</td>
-                                        <td><a href="#" class="view-link">View</a></td>
+                                        {{--  <td><a href="#" class="view-link">View</a></td>  --}}
                                     </tr>
                                     @endforeach
                                     @else

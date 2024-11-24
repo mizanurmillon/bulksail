@@ -90,7 +90,7 @@
                 @if($locations->count() > 0)
                     @foreach($locations as $location)
                         <option value="{{ $location->id }}"
-                            @if(session('location_id') == $location->id || (auth()->check() && auth()->user()->location_id == $location->id)) selected @endif>
+                            @if(session('location_id') == $location->id || (auth()->check() && auth()->user()->island == $location->location_name)) selected @endif>
                             {{ $location->location_name }}
                         </option>
                     @endforeach

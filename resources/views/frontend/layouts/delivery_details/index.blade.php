@@ -69,69 +69,22 @@
             <h3 class="common-heading-2">Delivery Details</h3>
             <div class="delivery-schedule-content-wrapper">
                 <!-- item--1 -->
+                @if($locations->count() > 0)
+                @foreach($locations as $location)
                 <div class=" delivery-schedule-content-item">
-                    <h4>St. Thomas</h4>
-                    <p class="common-para">Order Deadline: <span> Orders
-                            placed by
-                            Thursday
-                            9 AM</span></p>
-                    <p class="common-para">Pickup Day: <span>Available for
-                            pickup
-                            the
-                            following Tuesday</span></p>
-                    <p class="common-para">Pickup Location: <span>Sea World,
-                            3816
-                            Crown
-                            Bay, 00802</span></p>
-                    <p class="common-para">Contact Info: <span>(+123)
-                            456-7890</span></p>
+                    <h4>{{ $location->location_name }}</h4>
+                    <p class="common-para">Order Deadline: <span>{{ $location->order_deadline }}</span></p>
+                    <p class="common-para">Pickup Day: <span>{{ $location->pickup_day }}</span></p>
+                    <p class="common-para">Pickup Location: <span>{{ $location->location_address }}</span></p>
+                    <p class="common-para">Contact Info: <span>{{ $location->location_phone }}</span></p>
                 </div>
-                <!-- item--2 -->
-                <div class=" delivery-schedule-content-item">
-                    <h4>St. Croix</h4>
-                    <p class="common-para">Order Deadline: <span> Orders
-                            placed by
-                            Friday 9 AM</span></p>
-                    <p class="common-para">Pickup Day: <span>Available for
-                            pickup
-                            the following Tuesday</span></p>
-                    <p class="common-para">Pickup Location: <span>Golden
-                            Rock Market, Estate Golden Rock, Christiansted,
-                            St. Croix, 00820 </span></p>
-                    <p class="common-para">Contact Info: <span> (+123)
-                            456-7891</span></p>
+                @endforeach
+                @else
+                <div class="delivery-schedule-content-item">
+                    <p class="common-para">No details available for this location.</p>
                 </div>
-                <!-- item--3 -->
-                <div class=" delivery-schedule-content-item">
-                    <h4>Tortola</h4>
-                    <p class="common-para">Order Deadline: <span> Orders
-                            placed by
-                            Thursday 9 AM</span></p>
-                    <p class="common-para">Pickup Day: <span>Available for
-                            pickup
-                            the following Friday</span></p>
-                    <p class="common-para">Pickup Location: <span> Resort
-                            Bay Foods, Cedar Building #1, Port Purcell,
-                            Tortola, VI</span></p>
-                    <p class="common-para">Contact Info: <span> (+123)
-                            456-7892</span></p>
-                </div>
-                <!-- item--4 -->
-                <div class=" delivery-schedule-content-item">
-                    <h4>St. Maarten</h4>
-                    <p class="common-para">Order Deadline: <span> Orders
-                            placed by
-                            Thursday 9 AM</span></p>
-                    <p class="common-para">Pickup Day: <span>Available for
-                            pickup
-                            the following Friday</span></p>
-                    <p class="common-para">Pickup Location: <span> Amsterdam
-                            Cheese and Liquor Store, 1 Emma Plein,
-                            Philipsburg, Sint Maarten</span></p>
-                    <p class="common-para">Contact Info: <span>(+123)
-                            456-7893<span>
-                                <p>
-                </div>
+                @endif
+
             </div>
         </section>
         <!-- second section / map section end -->

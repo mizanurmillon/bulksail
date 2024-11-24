@@ -43,7 +43,7 @@
                 <div class="card1">
                     <h2 class="card-title mb-5 text-center" style="color: #0c0d0f">Special Order Details</h2>
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-7">
                             <div class="card-body">
                                 <h2>All Product</h2>
                                 <div class="data-table mt-2 mt-lg-5 table-responsive">
@@ -70,7 +70,7 @@
                                                                 <div class="cart-table-img">
                                                                     <img src="{{ asset($item->thumbnail ?? '') }}"
                                                                         alt="{{ $item->title ?? '' }}"
-                                                                        style="width: 70px; height:70px">
+                                                                        style="width: 60px; height:60px">
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -88,9 +88,9 @@
 
                                                         @foreach ($groupedAttributes as $attributeName => $attributeValues)
                                                             <td>
-                                                                <select class="form-control" name="value">
+                                                                <select class="form-control" name="value[]">
                                                                     @foreach ($attributeValues as $attributeValue)
-                                                                        <option value="{{ $attributeValue['value_id'] }}">
+                                                                        <option value="{{ $attributeValue['value'] }}">
                                                                             {{ $attributeValue['value'] }}</option>
                                                                     @endforeach
                                                                 </select>
@@ -102,12 +102,9 @@
 
                                                             <input type="hidden" name="product_id"
                                                                 value="{{ $item->id }}">
-                                                            <input type="hidden" name="title"
-                                                                value="{{ $item->title }}">
-                                                            <input type="hidden" name="thumbnail"
-                                                                value="{{ $item->thumbnail }}">
                                                             <input type="hidden" name="customer_price"
                                                                 value="{{ $item->customer_price }}">
+                                                            <input type="hidden" name="special_order_id" value="{{ $specialOrder->id }}">
 
                                                             <!-- Default quantity -->
                                                             <button type="submit" class="btn btn-primary">Add to Cart</button>
@@ -122,9 +119,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <h4 class="text-center" style="color: #0c0d0f; margin-bottom: 50px">Cart List</h4>
-                            @if (session('cart') && count(session('cart')) > 0)
+                        <div class="col-md-5">
+                            <h4 class="text-center" style="color: #0c0d0f; margin-bottom: 70px">Cart List
+                                <a href="{{ route('special_orders.send.mail', ['id' => $specialOrder->id]) }}" class="btn btn-primary" style="float: right">Send Order</a>
+                            </h4>
+                            @if ($carts && $carts->count() > 0)
                                 <div class="cart-table mt-2 table-responsive">
                                     <table class="table">
                                         <thead>
@@ -133,46 +132,48 @@
                                                 <th>Product Name</th>
                                                 <th>Price</th>
                                                 <th>Quantity</th>
-                                                <th>Total</th>
+                                                <th>Sub Total</th>
                                                 <th>Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @foreach (session('cart') as $productId => $item)
-                                                <tr>
-                                                    <th><img src="{{ asset($item['thumbnail']) }}"
-                                                            alt="{{ $item['title'] }}" style="width: 2rem; height: 2rem;">
-                                                    </th>
-                                                    <td>{{ $item['title'] }}</td>
-                                                    <td>${{ $item['customer_price'] }}</td>
-                                                    <td>{{ $item['quantity'] }}</td>
-                                                    <td>${{ $item['customer_price'] * $item['quantity'] }}</td>
-                                                    <td>
-                                                        <form method="POST" action="{{ route('cart.remove') }}">
-                                                            @csrf
-                                                            <input type="hidden" name="product_id"
-                                                                value="{{ $productId }}">
-                                                            <button type="submit" class="btn btn-danger"
-                                                                style="border: none">Remove</button>
-                                                        </form>
-                                                    </td>
-                                                </tr>
+                                            @php $grandTotal = 0; @endphp
+                                            @foreach ($carts as $cart)
+                                                @foreach ($cart->special_cart_items as $item)
+                                                @php
+                                                    $itemTotal = $cart->price * $cart->quantity;
+                                                    $grandTotal += $itemTotal;
+                                                @endphp
+                                                    <tr>
+                                                        <th><img src="{{ asset($item->product->thumbnail) }}"
+                                                                alt="{{ $item->product->title }}" style="width: 2rem; height: 2rem;">
+                                                        </th>
+                                                        <td>{{ $item->product->title }}</td>
+                                                        <td>${{ $cart->price }}</td>
+                                                        <td>{{ $cart->quantity }}</td>
+                                                        <td>${{ $cart->price * $cart->quantity }}</td>
+                                                        <td>
+                                                            <form method="POST" action="{{ route('cart.remove') }}">
+                                                                @csrf
+                                                                <input type="hidden" name="cart_id" value="{{ $cart->id }}">
+                                                                <button type="submit" class="btn btn-danger btn-sm" style="border: none"><i class="bx bx-trash"></i></button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
                                             @endforeach
                                         </tbody>
                                     </table>
                                 </div>
-                                <p style="float: right; font-weight: bold; padding-right: 50px"><strong>Total:
-                                    </strong>${{ array_reduce(
-                                        session('cart'),
-                                        function ($carry, $item) {
-                                            return $carry + $item['customer_price'] * $item['quantity'];
-                                        },
-                                        0,
-                                    ) }}
+                                <br>
+                                <hr>
+                                <p style="float: right; font-weight: bold; color: #0c0d0f; font-size: 20px;"><strong>Total:
+                                    </strong>${{ number_format($grandTotal, 2) }}
                                 </p>
                             @else
                                 <p>Your cart is empty!</p>
                             @endif
+
                         </div>
                     </div>
                 </div>
@@ -186,17 +187,18 @@
         $('.add-to-cart-form').on('submit', function(e) {
             e.preventDefault();
             let formData = $(this).serialize();
-
             $.ajax({
                 url: '{{ route('cart.store') }}',
                 method: 'POST',
                 data: formData,
                 success: function(response) {
                     flasher.success(response.message);
-                    console.log(response.cart);
+                    setTimeout(()=>{
+                        location.reload();
+                    }, 1000)
                 },
                 error: function(error) {
-                    alert('Failed to add product to cart.');
+                    flasher.error(error.responseJSON.message);
                 }
             });
         });

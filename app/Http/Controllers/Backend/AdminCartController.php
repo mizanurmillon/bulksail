@@ -3,63 +3,55 @@
 namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
+use App\Models\SpecialCart;
+use App\Models\SpecialCartItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class AdminCartController extends Controller
 {
     public function addCart(Request $request)
     {
-        // Validate request
+        // dd(json_encode($request->value));
         $request->validate([
-            'product_id' => 'required',
-            'title' => 'required',
             'customer_price' => 'required|numeric',
             'quantity' => 'required|integer|min:1',
-            'value' => 'nullable|string',
+            'value' => 'nullable|array',
+            'special_order_id' => 'required|exists:special_orders,id',
+            'product_id' => 'required|exists:products,id',
         ]);
-
-        // Get cart from session (or create an empty one)
-        $cart = session()->get('cart', []);
-
-        // Check if product already exists in cart
-        $productId = $request->product_id;
-        if (isset($cart[$productId])) {
-            $cart[$productId]['quantity'] += $request->quantity; // Update quantity
-        } else {
-            // Add new product to cart
-            $cart[$productId] = [
-                'title' => $request->title,
-                'customer_price' => $request->customer_price,
+        try {
+            $cart = SpecialCart::create([
+                'special_order_id' => $request->special_order_id,
                 'quantity' => $request->quantity,
-                'thumbnail' => $request->thumbnail,
-                'value' => $request->value, // Optional attribute value
-            ];
-        }
-
-        // Save cart to session
-        session()->put('cart', $cart);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Product added to cart!',
-             'cart' => $cart
+                'price' => $request->customer_price,
             ]);
+            // dd($cart);
+
+            $item= SpecialCartItem::create([
+                'special_cart_id' => $cart->id,
+                'product_id' => $request->product_id,
+                'value' => json_encode($request->value),
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Product added to cart successfully'
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return response()->json(['error' => 'Failed to add product to cart'], 500);
+        }
     }
 
     public function remove(Request $request)
     {
-        $productId = $request->input('product_id');
+        $cart_id = $request->input('cart_id');
 
-        // Retrieve the cart from session
-        $cart = session()->get('cart', []);
-
-        // Remove the product from the cart if it exists
-        if (isset($cart[$productId])) {
-            unset($cart[$productId]);
-        }
-
-        // Save the updated cart back to session
-        session()->put('cart', $cart);
+        SpecialCart::where('id', $cart_id)->delete();
+        // SpecialCartItem::where('id', $cart_id)->delete();
 
         flash()->success('Product removed successfully');
         return redirect()->back();
