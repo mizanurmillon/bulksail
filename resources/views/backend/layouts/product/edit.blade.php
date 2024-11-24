@@ -3,34 +3,31 @@
 @section('title', 'Edit Product')
 
 @push('style')
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.8.1/css/bootstrap-select.css">
-    {{-- Select2 and custom styling --}}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/css/dropify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
     <style>
-        .form-field-wrapper {
-            margin-bottom: 1.5rem;
+        .attribute-section {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
         }
 
-        .tm-form .form-lable.required::after {
-            content: '*';
-            color: #dc3545;
-            margin-left: 0.25rem;
+        .remove-attribute {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            line-height: 25px;
+            cursor: pointer;
         }
 
-        .tm-booking-btn-wrapper {
-            display: flex;
-            gap: 10px;
-        }
-
-        .ck-editor__editable[role="textbox"] {
-            min-height: 150px;
-        }
-
-        .dropify-wrapper .dropify-message .file-icon p {
-            font-size: 25px;
+        .select2-container {
+            width: 100% !important;
         }
     </style>
 @endpush
@@ -43,7 +40,7 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">Edit Product</h4>
-                            <form action="{{ route('products.update', $product->id) }}" method="POST" class="mt-4"
+                            <form action="{{ route('products.update', $product->id) }}" method="POST"
                                 enctype="multipart/form-data">
                                 @csrf
                                 @method('PATCH')
@@ -95,7 +92,10 @@
                                             class="form-control @error('supplier_id') is-invalid @enderror">
                                             <option value="">Select Supplier</option>
                                             @foreach ($suppliers as $supplier)
-                                                <option value="{{ $supplier->id }}" {{ $supplier->id == $product->supplier_id ? 'selected' : '' }}>{{ $supplier->name }}</option>
+                                                <option value="{{ $supplier->id }}"
+                                                    {{ $supplier->id == $product->supplier_id ? 'selected' : '' }}>
+                                                    {{ $supplier->name }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('category_id')
@@ -111,7 +111,8 @@
                                             @foreach ($categories as $category)
                                                 <option value="{{ $category->id }}"
                                                     {{ $category->id == $product->category_id ? 'selected' : '' }}>
-                                                    {{ $category->name }}</option>
+                                                    {{ $category->name }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('category_id')
@@ -126,7 +127,8 @@
                                             @foreach ($subcategories as $subcategory)
                                                 <option value="{{ $subcategory->id }}"
                                                     {{ $subcategory->id == $product->subcategory_id ? 'selected' : '' }}>
-                                                    {{ $subcategory->name }}</option>
+                                                    {{ $subcategory->name }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('subcategory_id')
@@ -142,7 +144,10 @@
                                             class="form-control @error('freight_charges') is-invalid @enderror">
                                             <option value="">Select Size</option>
                                             @foreach ($freight_charges as $size)
-                                                <option value="{{ $size->id }}" {{ $size->id == $product->freight_charge_id ? 'selected' : '' }}>{{ $size->size_category }}</option>
+                                                <option value="{{ $size->id }}"
+                                                    {{ $size->id == $product->freight_charge_id ? 'selected' : '' }}>
+                                                    {{ $size->size_category }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('freight_charges')
@@ -242,7 +247,8 @@
                                                             <i class='bx bx-x'></i>
                                                         </button>
                                                     </div>
-                                                    <img class="object-cover" style="width: 100%; height: 100%;" src="{{ asset($image->image_url) }}" alt="gallery image">
+                                                    <img class="object-cover" style="width: 100%; height: 100%;"
+                                                        src="{{ asset($image->image_url) }}" alt="gallery image">
                                                 </div>
                                             @endforeach
                                         @endif
@@ -257,17 +263,17 @@
                                     </div>
                                 </div>
 
-                                <div>
-                                    <h5 class="mb-3">
-                                        Product Attributes
-                                        <button type="button" id="add-attribute" class="btn btn-primary btn-sm"
-                                            style="float: right">Add</button>
-                                    </h5>
+
+                                <!-- Product Attributes -->
+                                <div id="attributes-wrapper">
+                                    <h5>Product Attributes</h5>
                                     @foreach ($groupedAttributes as $attributeName => $attributeValues)
-                                        <div class="row attribute-section" data-id="{{ $loop->index }}">
-                                            <div class="form-group mb-3 col-lg-6">
-                                                <label for="attribute" class="form-label">Attribute</label>
-                                                <select name="product_attribute[{{ $loop->index }}][attribute_id]" class="form-control attribute">
+                                        <div class="attribute-section">
+                                            <span class="remove-attribute">×</span>
+                                            <div class="form-group mb-3">
+                                                <label for="attribute">Attribute</label>
+                                                <select name="product_attribute[{{ $loop->index }}][attribute_id]"
+                                                    class="form-control select2 attribute-selector">
                                                     <option value="">Select Attribute</option>
                                                     @foreach ($attributes as $attribute)
                                                         <option value="{{ $attribute->id }}"
@@ -277,43 +283,25 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="form-group mb-3 col-lg-6">
-                                                <label for="attribute_value" class="form-label">Value</label>
-                                                <select name="product_attribute[{{ $loop->index }}][value_id][]" class="form-control selectpicker" data-live-search="true" multiple>
-                                                    <option value="">Select Value</option>
+                                            <div class="form-group">
+                                                <label for="attribute_values">Values</label>
+                                                <select name="product_attribute[{{ $loop->index }}][value_id][]"
+                                                    class="form-control select2 attribute-values" multiple>
                                                     @foreach ($attributeValues as $value)
-                                                        <option value="{{ $value['value_id'] }}" selected>{{ $value['value'] }}</option>
+                                                        <option value="{{ $value['value_id'] }}" selected>
+                                                            {{ $value['value'] }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                     @endforeach
-
-                                    <div class="row attribute-section" data-id="0">
-                                        <div class="form-group mb-3 col-lg-6">
-                                            <label for="attribute" class="form-lable">Attribute</label>
-                                            <select name="product_attribute[0][attribute_id]" id="attribute" class="form-control attribute @error('attribute_id') is-invalid @enderror">
-                                                <option value="">Select Attribute</option>
-                                                @foreach ($attributes as $attribute)
-                                                    <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('attribute_id')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        <div class="attribute_value form-group mb-3 col-lg-6" id="product_attribute_0">
-                                            <!-- Attribute values will be loaded here -->
-                                        </div>
-                                    </div>
-                                    <div class="row" id="allgroupOfInput">
-
-                                    </div>
                                 </div>
+                                <button type="button" class="btn btn-primary btn-sm" id="add-attribute">Add
+                                    Attribute</button>
 
-                                <div class="mb-3">
-                                    <button type="submit" class="btn btn-primary">Submit</button>
-                                    <a href="{{ route('products.index') }}" class="btn btn-danger">Cancel</a>
+                                <!-- Submit Button -->
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-success">Update Product</button>
                                 </div>
                             </form>
                         </div>
@@ -322,9 +310,10 @@
             </div>
         </div>
     </div>
-@endSection
+@endsection
 
 @push('script')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.8.1/js/bootstrap-select.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 
@@ -375,7 +364,6 @@
             $("#slug").val(generateSlug($(this).val()))
         });
     </script>
-
     <script>
         //ajax request send for collect childcategory
         $('#category_id').change(function() {
@@ -400,157 +388,94 @@
         $('#add-gallery-image').click(function() {
             imageSectionCount++
             $('#gallery-images-section').append(`<div class="col-lg-4 position-relative single-gallery-image mb-2">
-             <button type="button" class="remove-gallery-section p-1 bg-danger text-white position-absolute" style="top: 0; right: -2px; z-index: 999; border-radius: 50%; border: 0">
-                 <i class='bx bx-x'></i>
-             </button>
-             <input type="file" name="gallery_images[${imageSectionCount}]" id="gallery_${imageSectionCount}"
-                    class="dropify form-control @error('gallery_images') is-invalid @enderror" data-default-file="{{ asset('backend/images/placeholder/image_placeholder.png') }}" />
-                @error('gallery_images')
-                    <div class="text-red-600 text-sm font-semibold">{{ $message }}</div>
-                @enderror
-         </div>`)
+                 <button type="button" class="remove-gallery-section p-1 bg-danger text-white position-absolute" style="top: 0; right: -2px; z-index: 999; border-radius: 50%; border: 0">
+                     <i class='bx bx-x'></i>
+                 </button>
+                 <input type="file" name="gallery_images[${imageSectionCount}]" id="gallery_${imageSectionCount}"
+                        class="dropify form-control @error('gallery_images') is-invalid @enderror" data-default-file="{{ asset('backend/images/placeholder/image_placeholder.png') }}" />
+                    @error('gallery_images')
+                        <div class="text-red-600 text-sm font-semibold">{{ $message }}</div>
+                    @enderror
+             </div>`)
             $('.dropify').dropify();
         })
 
-        //remove gallery image
-        $(document).on('click', '.remove-gallery-section', function() {
-            $(this).parent().remove()
-        })
+       //remove gallery image
+    $(document).on('click', '.remove-gallery-section', function() {
+        $(this).parent().remove()
+    })
     </script>
     <script>
         $(document).ready(function() {
-            let productVariationNumber = 0;
+            // Initialize Select2
+            $('.select2').select2();
+
+            let attributeCount = {{ count($groupedAttributes) }};
             let maxAttributes = {{ $attributes->count() }};
-            $(document).on('click', '#add-attribute', function() {
-                productVariationNumber++;
-                let newInputGroup = `<div class="row position-relative attribute-section" data-id="${productVariationNumber}">
-                            <div class="form-group mb-3 col-lg-5">
-                                <label for="attribute" class="form-lable">Attribute</label>
-                                <select name="product_attribute[${productVariationNumber}][attribute_id]" id="attribute" class="form-control attribute @error('attribute_id') is-invalid @enderror">
-                                    <option value="">Select Attribute</option>
-                                    @foreach ($attributes as $attribute)
-                                        <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('attribute_id')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="form-group mb-3 col-lg-1">
-                                <label for="attribute_value" class="form-lable"></label>
-                                 <button class="btn btn-danger btn-sm remove-attribute mt-7"><i class='bx bx-x'></i></button>
-                            </div>
-                            <div class="attribute_value form-group mb-3 col-lg-6" id="product_attribute_${ productVariationNumber }">
 
-                            </div>
-
-                        </div>
-                    `;
-                $('#allgroupOfInput').append(newInputGroup);
-                // Check if limit is reached, and hide the add button if so
-                if (productVariationNumber >= maxAttributes - 1) {
-                    $('#add-attribute').hide();
+            // Add New Attribute Section
+            $('#add-attribute').click(function() {
+                if (attributeCount >= maxAttributes) {
+                    alert('Maximum number of attributes reached.');
+                    return;
                 }
+
+                let attributeHtml = `
+                <div class="attribute-section">
+                    <span class="remove-attribute">×</span>
+                    <div class="form-group mb-3">
+                        <label for="attribute">Attribute</label>
+                        <select name="product_attribute[${attributeCount}][attribute_id]" class="form-control select2 attribute-selector">
+                            <option value="">Select Attribute</option>
+                            @foreach ($attributes as $attribute)
+                                <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attribute_values">Values</label>
+                        <select name="product_attribute[${attributeCount}][value_id][]" class="form-control select2 attribute-values" multiple></select>
+                    </div>
+                </div>
+            `;
+                $('#attributes-wrapper').append(attributeHtml);
+                $('.select2').select2();
+                attributeCount++;
             });
-            // Remove an attribute section if needed and update counts and options
+
+            // Remove Attribute Section
             $(document).on('click', '.remove-attribute', function() {
                 $(this).closest('.attribute-section').remove();
-                productVariationNumber--;
+                attributeCount--;
+            });
 
-                // Show the add button again if the limit is not reached
-                if (productVariationNumber < maxAttributes) {
-                    $('#add-attribute').show();
+            // Fetch Attribute Values on Change
+            $(document).on('change', '.attribute-selector', function() {
+                let attributeId = $(this).val();
+                let valuesDropdown = $(this).closest('.attribute-section').find('.attribute-values');
+
+                if (!attributeId) {
+                    valuesDropdown.html('');
+                    return;
                 }
+
+                // AJAX to fetch attribute values
+                $.ajax({
+                    url: "{{ route('get-attribute-value', ':id') }}".replace(':id', attributeId),
+                    method: 'GET',
+                    success: function(data) {
+                        let options = '<option value="">Select Value</option>';
+                        data.forEach(function(value) {
+                            options +=
+                                `<option value="${value.id}">${value.value}</option>`;
+                        });
+                        valuesDropdown.html(options).select2();
+                    },
+                    error: function() {
+                        alert('Failed to fetch attribute values.');
+                    }
+                });
             });
         });
-    </script>
-
-    <script>
-        $(document).ready(function() {
-            // When attribute is selected, load the corresponding attribute values
-            $(document).on('change', '#attribute', function() {
-                var attributeId = $(this).val();
-                var attributeContainer = $(this).closest('.attribute-section');
-                var productId = attributeContainer.data('id');
-
-                if (attributeId) {
-                    // Send AJAX request to fetch attribute values
-                    $.ajax({
-                        url: "{{ route('get-attribute-value', ':attributeId') }}".replace(
-                            ':attributeId', attributeId),
-                        type: "GET",
-                        success: function(data) {
-                            var valuesHTML =
-                                '<label for="attribute_values">Attribute Values</label>';
-                            valuesHTML += '<select name="product_attribute[' + productId +
-                                '][attribute_value_id][]" id="attribute_values" class="form-control selectpicker" data-live-search="true" multiple>';
-                            valuesHTML += '<option value="">Select </option>';
-                            data.forEach(function(value) {
-                                valuesHTML += '<option value="' + value.id + '")>' +
-                                    value.value + '</option>';
-                            });
-                            valuesHTML += '</select>';
-                            // Append the generated HTML into the form
-                            attributeContainer.find('.attribute_value').html(valuesHTML);
-                            $('.selectpicker').selectpicker();
-                        },
-                        error: function() {
-                            alert("Error loading attribute values.");
-                        }
-                    });
-                } else {
-                    $(attributeContainer).html('');
-                }
-            });
-        });
-        // Delete Confirm
-        function showDeleteConfirm(id, element, type = 'variant', path = null) {
-            event.preventDefault();
-            Swal.fire({
-                title: 'Are you sure you want to delete this record?',
-                text: 'If you delete this, it will be gone forever.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed && type === 'variant') {
-                    deleteVariant(id, element);
-                } else if (result.isConfirmed) {
-                    deleteImage(id, element, path)
-                }
-            });
-        }
-
-        function deleteImage(id, element, path) {
-            $.ajax({
-                url: "{{ route('product.delete-image', ':id') }}".replace(':id', id),
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': "{{ csrf_token() }}",
-                },
-                data: {
-                    path
-                },
-                success: function(data) {
-                    if (data.success) {
-                        flasher.success(data.message);
-                        setTimeout(() => {
-                            location.reload();
-                        }, 1500)
-                    } else {
-                        flasher.error(data.message)
-                    }
-                }.bind(this),
-                error: function(xhr) {
-                    if (xhr.responseJSON?.message) {
-                        flasher.error(xhr.responseJSON?.message)
-                    } else {
-                        flasher.error('Something was wrong.')
-                    }
-                }
-            });
-        }
     </script>
 @endpush

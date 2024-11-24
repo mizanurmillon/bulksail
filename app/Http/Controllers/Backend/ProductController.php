@@ -14,6 +14,7 @@ use App\Models\ProductImage;
 use App\Models\SubCategory;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
 class ProductController extends Controller
@@ -30,11 +31,11 @@ class ProductController extends Controller
                 ->addIndexColumn()
                 ->addColumn('thumbnail', function ($data) {
                     $url = asset($data->thumbnail);
-                    if(empty($data->thumbnail)) {
+                    if (empty($data->thumbnail)) {
                         $url = asset('backend/images/placeholder/image_placeholder.png');
                     }
-                    return '<img class="rounded" style="width: 50px; height: 50px;" src="'.$url.'">';
-                    })
+                    return '<img class="rounded" style="width: 50px; height: 50px;" src="' . $url . '">';
+                })
                 ->addColumn('category', function ($data) {
                     return $data->category->name;
                 })
@@ -42,15 +43,15 @@ class ProductController extends Controller
                     return $data->subcategory->name;
                 })
                 ->editColumn('price', function ($data) {
-                    return '$'.$data->customer_price;
+                    return '$' . $data->customer_price;
                 })
                 ->addColumn('supplier', function ($data) {
                     return $data->supplier->name;
                 })
                 ->editColumn('stock', function ($data) {
-                    if($data->quantity > 0){
+                    if ($data->quantity > 0) {
                         return '<span class="badge bg-success">Stock</span>';
-                    }else{
+                    } else {
                         return '<span class="badge bg-danger">Stock Out</span>';
                     }
                 })
@@ -75,7 +76,7 @@ class ProductController extends Controller
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['status','category','thumbnail','subcategory','stock','action','supplier','price'])
+                ->rawColumns(['status', 'category', 'thumbnail', 'subcategory', 'stock', 'action', 'supplier', 'price'])
                 ->make(true);
         }
         return view('backend.layouts.product.index');
@@ -87,10 +88,10 @@ class ProductController extends Controller
     public function create()
     {
         $categories = Category::all();
-        $attributes =Attribute::all();
+        $attributes = Attribute::all();
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
-        return view('backend.layouts.product.create', compact('categories', 'attributes','freight_charges','suppliers'));
+        return view('backend.layouts.product.create', compact('categories', 'attributes', 'freight_charges', 'suppliers'));
     }
 
     /**
@@ -149,7 +150,6 @@ class ProductController extends Controller
                         ]);
                     }
                 }
-
             }
 
             if ($request->hasFile('gallery_images')) {
@@ -166,7 +166,7 @@ class ProductController extends Controller
                     }
                 }
             }
-            if($request->product_attribute && is_array($request->product_attribute)){
+            if ($request->product_attribute && is_array($request->product_attribute)) {
                 foreach ($request->product_attribute as $attribute) {
                     if (isset($attribute['attribute_id']) && isset($attribute['attribute_value_id'])) {
                         $attributeValues = is_array($attribute['attribute_value_id'])
@@ -206,7 +206,7 @@ class ProductController extends Controller
     {
 
 
-        $product = Product::with(['images','productAttributeValues.attribute', 'productAttributeValues.attributeValue'])->find($id);
+        $product = Product::with(['images', 'productAttributeValues.attribute', 'productAttributeValues.attributeValue'])->find($id);
         // dd($product);
         if (!$product) {
             flash()->error(__('Product not found.'));
@@ -231,7 +231,7 @@ class ProductController extends Controller
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
 
-       return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes','subcategories','attributeValues','freight_charges','suppliers','groupedAttributes'));
+        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes', 'subcategories', 'attributeValues', 'freight_charges', 'suppliers', 'groupedAttributes'));
     }
 
     /**
@@ -322,75 +322,75 @@ class ProductController extends Controller
     //         return redirect()->back();
     //     }
     // }
-    public function update(Request $request, string $id)
+    public function update(Request $request,  $id)
     {
-        // dd($request->all());
-        $request->validate([
-            'title' => 'required|max:255|string',
-            'slug' => 'required|max:255|string',
-            'category_id' => 'required',
-            'subcategory_id' => 'required',
-            'freight_charges' => 'required',
-            'supplier_id' => 'required',
-            'customer_price' => 'required|numeric',
-            'business_price' => 'required|numeric',
-            'quantity' => 'required|numeric',
-            'thumbnail' => 'nullable|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
-            'description' => 'required|string',
-            'short_description' => 'nullable|max:500|string',
-            'additional_information' => 'nullable|string',
-            'gallery_images' => 'nullable|array',
-            'gallery_images.*' => 'nullable|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
-            'product_attribute.*.attribute_id' => 'nullable|exists:attributes,id',
-            'product_attribute.*.value_id' => 'nullable|exists:attribute_values,id',
-        ]);
-
+        // Find the product
         $product = Product::findOrFail($id);
 
         if (!$product) {
             return redirect()->back()->with('error', __('Product not found.'));
         }
-        $thumbnail_path = $product->thumbnail;
+
+        // Handle thumbnail upload
+        $thumbnailPath = $product->thumbnail;
         if ($request->hasFile('thumbnail')) {
-            Helper::fileDelete(public_path($product->thumbnail));
-            $thumbnail_path = Helper::fileUpload($request->file('thumbnail'), 'products/thumbnail', getFileName($request->file('thumbnail')));
-        }
-        $product->update([
-            'title' => $request->title,
-            'slug' => $request->slug,
-            'category_id' => $request->category_id,
-            'subcategory_id' => $request->subcategory_id,
-            'freight_charge_id' => $request->freight_charges,
-            'supplier_id' => $request->supplier_id,
-            'customer_price' => $request->customer_price,
-            'business_price' => $request->business_price,
-            'quantity' => $request->quantity,
-            'thumbnail' => $thumbnail_path,
-            'description' => $request->description,
-            'short_description' => $request->short_description,
-            'additional_information' => $request->additional_information,
-        ]);
-        if ($request->hasFile('gallery_images')) {
-            foreach ($request->file('gallery_images') as $image) {
-                $imagePath = Helper::fileUpload($image, 'products/images', getFileName($image));
-                ProductImage::create(['product_id' => $product->id, 'image_url' => $imagePath]);
+            if ($thumbnailPath && file_exists(public_path($thumbnailPath))) {
+                unlink(public_path($thumbnailPath));
             }
+            $thumbnailPath = $request->file('thumbnail')->store('products/thumbnail', 'public');
         }
 
-        // Update product attributes
-        foreach ($request->product_attribute as $attributeData) {
-            if (!empty($attributeData['attribute_id']) && !empty($attributeData['value_id'])) {
-                foreach ($attributeData['value_id'] as $valueId) {
-                    ProductAttributeValue::create([
-                        'product_id' => $product->id,
-                        'attribute_id' => $attributeData['attribute_id'],
-                        'attribute_value_id' => $valueId,
-                    ]);
+        DB::transaction(function () use ($request, $product, $thumbnailPath) {
+            // Update basic product details
+            $product->update([
+                'title' => $request->title,
+                'slug' => $request->slug,
+                'category_id' => $request->category_id,
+                'subcategory_id' => $request->subcategory_id,
+                'freight_charge_id' => $request->freight_charges,
+                'supplier_id' => $request->supplier_id,
+                'customer_price' => $request->customer_price,
+                'business_price' => $request->business_price,
+                'quantity' => $request->quantity,
+                'thumbnail' => $thumbnailPath,
+                'description' => $request->description,
+                'short_description' => $request->short_description,
+                'additional_information' => $request->additional_information,
+            ]);
+
+            // Handle product attributes
+            if ($request->has('product_attribute')) {
+                // Delete old attributes
+                $product->productAttributeValues()->delete();
+
+                foreach ($request->product_attribute as $attribute) {
+                    if (!empty($attribute['attribute_id']) && !empty($attribute['value_id'])) {
+                        $attributeValues = is_array($attribute['value_id'])
+                            ? $attribute['value_id']
+                            : [$attribute['value_id']];
+
+                        foreach ($attributeValues as $valueId) {
+                            $product->productAttributeValues()->create([
+                                'attribute_id' => $attribute['attribute_id'],
+                                'attribute_value_id' => $valueId,
+                            ]);
+                        }
+                    }
                 }
             }
-        }
+
+            // Handle gallery images
+            if ($request->hasFile('gallery_images')) {
+                foreach ($request->file('gallery_images') as $image) {
+                    $imagePath = $image->store('products/images', 'public');
+                    $product->images()->create(['image_url' => $imagePath]);
+                }
+            }
+        });
+
         return redirect()->route('products.index')->with('success', __('Product updated successfully.'));
     }
+
 
 
     /**
@@ -435,7 +435,6 @@ class ProductController extends Controller
     {
         $data = SubCategory::where('category_id', $id)->get();
         return response()->json($data);
-
     }
 
     public function Status($id)
@@ -485,5 +484,4 @@ class ProductController extends Controller
             'message' => 'Image deleted successfully.'
         ]);
     }
-
 }
