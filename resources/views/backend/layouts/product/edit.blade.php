@@ -416,7 +416,7 @@
             // Add New Attribute Section
             $('#add-attribute').click(function() {
                 if (attributeCount >= maxAttributes) {
-                    alert('Maximum number of attributes reached.');
+                    flasher.error('Maximum number of attributes reached.');
                     return;
                 }
 
