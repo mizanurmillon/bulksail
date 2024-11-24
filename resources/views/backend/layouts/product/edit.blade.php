@@ -478,4 +478,57 @@
             });
         });
     </script>
+
+
+    <script>
+        // Delete Confirm
+        function showDeleteConfirm(id, element, type = 'variant', path = null) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Are you sure you want to delete this record?',
+                text: 'If you delete this, it will be gone forever.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!',
+            }).then((result) => {
+                if (result.isConfirmed && type === 'variant') {
+                    deleteVariant(id, element);
+                } else if (result.isConfirmed) {
+                    deleteImage(id, element, path)
+                }
+            });
+        }
+
+        function deleteImage(id, element, path) {
+            $.ajax({
+                url: "{{ route('product.delete-image', ':id') }}".replace(':id', id),
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}",
+                },
+                data: {
+                    path
+                },
+                success: function(data) {
+                    if (data.success) {
+                        flasher.success(data.message);
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1500)
+                    } else {
+                        flasher.error(data.message)
+                    }
+                }.bind(this),
+                error: function(xhr) {
+                    if (xhr.responseJSON?.message) {
+                        flasher.error(xhr.responseJSON?.message)
+                    } else {
+                        flasher.error('Something was wrong.')
+                    }
+                }
+            });
+        }
+    </script>
 @endpush
