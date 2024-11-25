@@ -3,8 +3,36 @@
 @section('title', 'Edit Product')
 
 @push('style')
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.8.1/css/bootstrap-select.css">
+    {{-- Select2 and custom styling --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.css">
+    {{--  <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />  --}}
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/css/dropify.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
     <style>
+        .form-field-wrapper {
+            margin-bottom: 1.5rem;
+        }
+
+        .tm-form .form-lable.required::after {
+            content: '*';
+            color: #dc3545;
+            margin-left: 0.25rem;
+        }
+
+        .tm-booking-btn-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ck-editor__editable[role="textbox"] {
+            min-height: 150px;
+        }
+
+        .dropify-wrapper .dropify-message .file-icon p {
+            font-size: 25px;
+        }
         .attribute-section {
             border: 1px solid #ddd;
             padding: 15px;
@@ -273,7 +301,7 @@
                                             <div class="form-group mb-3">
                                                 <label for="attribute">Attribute</label>
                                                 <select name="product_attribute[{{ $loop->index }}][attribute_id]"
-                                                    class="form-control select2 attribute-selector">
+                                                    class="form-control select attribute-selector">
                                                     <option value="">Select Attribute</option>
                                                     @foreach ($attributes as $attribute)
                                                         <option value="{{ $attribute->id }}"
@@ -286,7 +314,7 @@
                                             <div class="form-group">
                                                 <label for="attribute_values">Values</label>
                                                 <select name="product_attribute[{{ $loop->index }}][value_id][]"
-                                                    class="form-control select2 attribute-values" multiple>
+                                                    class="form-control select attribute-values" multiple>
                                                     @foreach ($attributeValues as $value)
                                                         <option value="{{ $value['value_id'] }}" selected>
                                                             {{ $value['value'] }}</option>
@@ -318,7 +346,7 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    {{--  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>  --}}
     <script type="text/javascript" src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js"></script>
     <script>
         $('.selectpicker').selectpicker();
@@ -408,7 +436,7 @@
     <script>
         $(document).ready(function() {
             // Initialize Select2
-            $('.select2').select2();
+            $('.select').select2();
 
             let attributeCount = {{ count($groupedAttributes) }};
             let maxAttributes = {{ $attributes->count() }};
