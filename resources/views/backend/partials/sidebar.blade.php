@@ -110,12 +110,12 @@
                         <div data-i18n="Notifications">Calculation Sub Category</div>
                     </a>
                 </li>
-                <li class="menu-item {{ Request::routeIs('freightCharges.index')? 'active open' : '' }} ">
+                <li class="menu-item {{ Request::routeIs('freightCharges.index') ? 'active open' : '' }} ">
                     <a href="{{ route('freightCharges.index') }}" class="menu-link">
                         <div data-i18n="Without sidebar">Freight Charges</div>
                     </a>
                 </li>
-                <li class="menu-item {{ Request::routeIs('suppliers.index')? 'active open' : '' }} ">
+                <li class="menu-item {{ Request::routeIs('suppliers.index') ? 'active open' : '' }} ">
                     <a href="{{ route('suppliers.index') }}" class="menu-link">
                         <div data-i18n="Without sidebar">Supplier</div>
                     </a>
@@ -123,6 +123,89 @@
             </ul>
         </li>
 
+        <!-- Order components -->
+        <li
+            class="menu-item {{ Request::routeIs('orders.index') || Request::routeIs('orders.show') ? 'active open' : '' }}">
+            <a href="javascript:void(0)" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-cart"></i>
+                <div data-i18n="Extended UI">Orders</div>
+            </a>
+            <ul class="menu-sub">
+                <li
+                    class="menu-item {{ Request::routeIs('orders.index') && empty(request('status')) ? 'active open' : '' }}">
+                    <a href="{{ route('orders.index') }}" class="menu-link">
+                        <div data-i18n="Perfect Scrollbar">All Orders</div>
+                    </a>
+                </li>
+                @foreach (\App\Enums\OrderStatus::keys() as $status)
+                    <li
+                        class="menu-item {{ Request::routeIs('orders.index') && request('status') == $status ? 'active open' : '' }}">
+                        <a href="{{ route('orders.index', ['status' => $status]) }}" class="menu-link">
+                            <div data-i18n="Text Divider">{{ ucfirst($status) }}</div>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </li>
+        {{-- <li
+            class="menu-item {{ Request::routeIs('special_orders.index') || Request::routeIs('special_orders.show') ? 'active open' : '' }}">
+            <a href="{{ route('special_orders.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-cart-alt"></i>
+                <div data-i18n="Extended UI">Special Orders</div>
+            </a>
+        </li> --}}
+
+
+
+
+        <li
+            class="menu-item {{ Request::routeIs('special-products.*') ||  Request::routeIs('special_orders.index') ? 'active open' : '' }}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bxs-cart-alt"></i>
+                <div data-i18n="Layouts">Special Orders</div>
+            </a>
+            <ul class="menu-sub">
+
+                <li class="menu-item {{ Request::routeIs('special-products.index') ? 'active open' : '' }} ">
+                    <a href="{{ route('special-products.index') }}" class="menu-link">
+                        <div data-i18n="Without navbar">All Products</div>
+                    </a>
+                </li>
+
+                <li class="menu-item {{ Request::routeIs('special_orders.index') ? 'active open' : '' }} ">
+                    <a href="{{ route('special_orders.index') }}" class="menu-link">
+                        <div data-i18n="Without navbar">Request Orders</div>
+                    </a>
+                </li>
+
+
+
+
+            </ul>
+        </li>
+
+
+
+
+
+
+
+
+
+        <li
+            class="menu-item {{ Request::routeIs('customer.index') || Request::routeIs('customer.show') ? 'active open' : '' }}">
+            <a href="{{ route('customer.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-group"></i>
+                <div data-i18n="Extended UI">Customer</div>
+            </a>
+        </li>
+        <li
+            class="menu-item {{ Request::routeIs('business.index') || Request::routeIs('business.show') ? 'active open' : '' }}">
+            <a href="{{ route('business.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-group"></i>
+                <div data-i18n="Extended UI">Business Account</div>
+            </a>
+        </li>
     <!-- Order components -->
     <li class="menu-item {{ Request::routeIs('orders.index') || Request::routeIs('orders.show') ? 'active open' : '' }}">
         <a href="javascript:void(0)" class="menu-link menu-toggle">
@@ -204,7 +287,8 @@
         <li class="menu-header small text-uppercase">
             <span class="menu-header-text">CMS</span>
         </li>
-    <li class="menu-item {{ Request::routeIs('homePageBanner.index') || Request::routeIs('productPageBanner') || Request::routeIs('stayConnectedWithBulksail') || Request::routeIs('specialOrders.index') || Request::routeIs('deliveryDetails.index') || Request::routeIs('pickupInstructions') || Request::routeIs('howDeliveryWorks') || Request::routeIs('howWorksTitle') || Request::routeIs('howItWorks*') || Request::routeIs('whyChooseBulksail.*') || Request::routeIs('handlingFrozenGoods.*') ? 'active open' : '' }}">
+        <li
+            class="menu-item {{ Request::routeIs('homePageBanner.index') || Request::routeIs('productPageBanner') || Request::routeIs('stayConnectedWithBulksail') || Request::routeIs('specialOrders.index') || Request::routeIs('deliveryDetails.index') || Request::routeIs('pickupInstructions') || Request::routeIs('howDeliveryWorks') || Request::routeIs('howWorksTitle') || Request::routeIs('howItWorks*') || Request::routeIs('whyChooseBulksail.*') || Request::routeIs('handlingFrozenGoods.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bxs-book-content'></i>
                 <div data-i18n="Layouts">CMS</div>

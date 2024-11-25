@@ -62,8 +62,15 @@ class SpecialOrderController extends Controller
                return $status;
             })
              ->addColumn('action', function ($data) {
-                return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+
+                $details = '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                    <a href="'.route('special_orders.details', $data->id).'" type="button" class="btn mx-3 btn-success text-white" title="view">Details</a></div>';
+                $show_btn = '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                     <a href="'.route('special_orders.show', $data->id).'" type="button" class="btn btn-primary text-white" title="view"><i class="bx bx-show"></i></a></div>';
+
+
+
+                    return  $details . $show_btn;
              })
             ->rawColumns(['action','status','photo','customer_name','approve_status','category_name','location'])
             ->make(true);
@@ -72,7 +79,7 @@ class SpecialOrderController extends Controller
     }
 
     public function show($id){
-        $products = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
+        $products = Product::where('type', 'special')->with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
 
         foreach ($products as $product) {
             $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
@@ -127,6 +134,7 @@ class SpecialOrderController extends Controller
         return redirect()->route('special_orders.index');
     }
 
+<<<<<<< HEAD
     //special product
     public function create(){
         $categories = Category::all();
@@ -134,5 +142,27 @@ class SpecialOrderController extends Controller
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
         return view('backend.layouts.order.special_product', compact('categories', 'attributes', 'freight_charges', 'suppliers'));
+=======
+
+
+
+
+
+
+
+
+
+
+
+    public function details($id){
+
+        $specialOrder = SpecialOrder::with('category','location')->find($id);
+        $fileType = null;
+        if ($specialOrder->image_url) {
+            $filePath = storage_path('app/public/' . $specialOrder->image_url);
+            $fileType = mime_content_type($filePath); // Get the MIME type
+        }
+        return view('backend.layouts.order.special_order_details', compact('specialOrder','fileType'));
+>>>>>>> 32d8d6c (special order updated)
     }
 }

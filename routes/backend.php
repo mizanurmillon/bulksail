@@ -32,6 +32,7 @@ use App\Http\Controllers\Backend\Settings\ProfileController;
 use App\Http\Controllers\Backend\Settings\SocialLinkController;
 use App\Http\Controllers\Backend\Settings\SystemController;
 use App\Http\Controllers\Backend\SpecialOrderController;
+use App\Http\Controllers\Backend\SpecialProductController;
 use App\Http\Controllers\Backend\SubCategoryController;
 use App\Http\Controllers\Backend\SupplierController;
 use Illuminate\Support\Facades\Route;
@@ -106,6 +107,10 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::get('/special-order/show/{id}', [SpecialOrderController::class, 'show'])->name('special_orders.show');
     Route::post('/special-order/status/{id}', [SpecialOrderController::class, 'changeStatus'])->name('special_orders.status');
     Route::get('/send.mail/{id}', [SpecialOrderController::class, 'sendMail'])->name('special_orders.send.mail');
+
+
+    Route::get('/special-order/details/{id}', [SpecialOrderController::class, 'details'])->name('special_orders.details');
+
  });
 
  //admin cart routes
@@ -161,6 +166,28 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::resource('suppliers', SupplierController::class);
      Route::post('/suppliers/status/{id}', [SupplierController::class, 'changeStatus'])->name('suppliers.status');
  });
+
+
+
+
+
+//special product Routes
+Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+
+    Route::resource('special-products', SpecialProductController::class);
+
+
+});
+
+
+
+
+
+
+
+
+
+
 
 //Settings Routes
 Route::controller(ProfileController::class)->group(function () {

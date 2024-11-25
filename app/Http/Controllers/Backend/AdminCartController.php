@@ -13,7 +13,7 @@ class AdminCartController extends Controller
 {
     public function addCart(Request $request)
     {
-        // dd(json_encode($request->value));
+        // dd($request->all());
         $request->validate([
             'customer_price' => 'required|numeric',
             'quantity' => 'required|integer|min:1',

@@ -12,6 +12,7 @@
 
     <!-- ==== All Css Links ==== -->
     @include('frontend.pertials.style')
+
   </head>
   <body>
 

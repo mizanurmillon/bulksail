@@ -11,6 +11,7 @@ class Product extends Model
 {
 
     protected $fillable = [
+        'type',
         'category_id',
         'subcategory_id',
         'freight_charge_id',

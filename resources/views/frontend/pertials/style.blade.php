@@ -1,11 +1,118 @@
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}"/>
+    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}" />
 
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}"/>
+    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/fontawesome.min.css') }}">
     <link href="{{ asset('vendor/flasher/flasher.min.css') }}" rel="stylesheet">
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
+    <style>
+        .menu-container {
+            position: relative;
+        }
 
-@stack('styles')
+        .menu-trigger {
+            padding: 10px 20px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            display: inline-block;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            color: #222;
+            font-family: Inter;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 28px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .home-categories-list-container {
+            display: none;
+            flex-direction: column;
+            width: 400px;
+            background-color: #fff;
+            /* border: 1px solid #ddd; */
+            padding: 10px;
+            position: absolute;
+            /* Position relative to the button */
+            top: 50px;
+            /* Adjust based on button location */
+            left: 10px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-trigger:hover+.home-categories-list-container,
+        .home-categories-list-container:hover {
+            display: flex;
+        }
+
+        .menu-container .category {
+            position: relative;
+        }
+
+        .menu-container .title {
+            padding: 10px;
+            background-color: #f8f8f8;
+            cursor: pointer;
+            /* border: 1px solid #ddd; */
+            transition: background-color 0.3s;
+        }
+
+        .menu-container .title:hover {
+            background-color: #e0e0e0;
+        }
+
+        .menu-container .items {
+            display: none;
+            /* Initially hide the items */
+            position: absolute;
+            top: 0;
+            left: 100%;
+            /* Position items to the right of the title */
+            background-color: #fff;
+            /* border: 1px solid #ddd; */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            z-index: 1000;
+        }
+
+        .menu-container .items a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+
+        .menu-container .items a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .menu-container .category:hover .items {
+            display: block;
+            /* Show items when hovering over the category */
+        }
+
+        .menu-container:hover .home-categories-list {
+            display: flex;
+        }
+
+        @media screen and (min-width: 1300px) {
+            .menu-trigger {
+                display: flex;
+            }
+        }
+    </style>
+
+
+    @stack('styles')

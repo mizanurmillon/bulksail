@@ -37,16 +37,15 @@
 @section('title', 'Customer Page')
 
 @section('content')
-    <div class="container-xxl flex-grow-1 container-p-y">
-        <div class="row">
-            <div class="col-lg-12 mb-4 order-0">
-                <div class="card1">
+    <div class="px-5 flex-grow-1 container-p-y">
+
+                <div class="card p-1">
                     <h2 class="card-title mb-5 text-center" style="color: #0c0d0f">Special Order Details</h2>
                     <div class="row">
                         <div class="col-md-7">
                             <div class="card-body">
-                                <h2>All Product
-                                    <a href="{{ route('special_products.create') }}" class="btn float-end btn-success">Create Product</a>
+                                <h2>Special Product
+                                    <a class="btn btn-primary" href="{{ route('special-products.create') }}">Create</a>
                                 </h2>
                                 <div class="data-table mt-2 mt-lg-5 table-responsive">
                                     <table class="table">
@@ -179,8 +178,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+
     </div>
 @endsection
 

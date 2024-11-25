@@ -20,9 +20,7 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Product Image</th>
                                         <th>Product Category</th>
-                                        <th>Quantity</th>
                                         <th>Customer Name</th>
                                         <th>Phone</th>
                                         <th>Location</th>
@@ -95,24 +93,14 @@
                             orderable: false,
                             searchable: false
                         },
-                        {
-                            data: 'photo',
-                            name: 'photo',
-                            orderable: true,
-                            searchable: true
-                        },
+
                         {
                             data: 'category_name',
                             name: 'category_name',
                             orderable: true,
                             searchable: true
                         },
-                        {
-                            data: 'quantity',
-                            name: 'quantity',
-                            orderable: false,
-                            searchable: false,
-                        },
+
 
                         {
                             data: 'customer_name',

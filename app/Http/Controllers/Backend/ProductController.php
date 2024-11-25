@@ -28,7 +28,7 @@ class ProductController extends Controller
     {
 
         if ($request->ajax()) {
-            $data = Product::latest();
+            $data = Product::where('type', null)->latest();
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('thumbnail', function ($data) {

@@ -24,9 +24,16 @@ class SpecialOrderController extends Controller
         ]);
         try {
         // Validate and upload the image file
-        if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
-            $image_url = Helper::fileUpload($request->file('image_url'), 'special-order/image', getFileName($request->file('image_url')));
+        // if ($request->hasFile('image_url') && $request->file('image_url')->isValid()) {
+        //     $image_url = Helper::fileUpload($request->file('image_url'), 'special-order/image', getFileName($request->file('image_url')));
+        // }
+
+
+        if ($request->hasFile('image_url')) {
+            $image_url = $request->file('image_url')->store('special_orders', 'public'); // Store in the "public/special_orders" directory
         }
+
+
         // Store the special order data in the database
             SpecialOrder::create([
                 'first_name' => $request->first_name,
