@@ -42,10 +42,11 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">Create New/ Special Product</h4>
-                            <form action="{{ route('special-products.store') }}" method="POST" class="mt-4"
+                            <form action="{{ route('products.store') }}" method="POST" class="mt-4"
                                 enctype="multipart/form-data">
                                 @csrf
-                                <input type="hidden" name="special_order" value="{{ 'special' }}">
+
+                                <input type="hidden" name="special_order" id="" value="special">
                                 <div class="row">
                                     <div class="form-group mb-3 col-lg-4">
                                         <label for="name" class="form-lable">Title <span
@@ -76,6 +77,33 @@
                                     </div>
                                 </div>
                                 <div class="row">
+                                    <div class="form-group mb-3 col-lg-6">
+                                        <label for="product_category_id" class="form-lable">Product Category <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="product_category_id" id="product_category_id"
+                                            class="form-control @error('product_category_id') is-invalid @enderror">
+                                            <option value="">Select Product Category</option>
+                                            @foreach ($product_categories as $category)
+                                                <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('product_category_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mb-3 col-lg-6">
+                                        <label for="product_subcategory_id" class="form-lable">Product SubCategory <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="product_subcategory_id" id="product_subcategory_id"
+                                            class="form-control @error('product_subcategory_id') is-invalid @enderror">
+
+                                        </select>
+                                        @error('subcategory_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="form-group mb-3 col-lg-3">
                                         <label for="barcode" class="form-lable">Barcode</label>
                                         <input type="text" id="barcode"
@@ -99,7 +127,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group mb-3 col-lg-3">
-                                        <label for="category_id" class="form-lable">Category <span
+                                        <label for="category_id" class="form-lable">Calculation Category <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="category_id" id="category_id"
                                             class="form-control @error('category_id') is-invalid @enderror">
@@ -113,7 +141,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group mb-3 col-lg-3">
-                                        <label for="subcategory_id" class="form-lable">Sub Category <span
+                                        <label for="subcategory_id" class="form-lable">Calculation SubCategory <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="subcategory_id" id="subcategory_id"
                                             class="form-control @error('subcategory_id') is-invalid @enderror">
@@ -132,7 +160,8 @@
                                             class="form-control @error('freight_charges') is-invalid @enderror">
                                             <option value="">Select Size</option>
                                             @foreach ($freight_charges as $size_cat)
-                                                <option value="{{ $size_cat->id }}">{{ $size_cat->size_category }}</option>
+                                                <option value="{{ $size_cat->id }}">{{ $size_cat->size_category }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('freight_charges')
@@ -233,12 +262,14 @@
                                 <div>
                                     <h5 class="mb-3">
                                         Product Attributes
-                                        <button type="button" id="add-attribute" class="btn btn-primary btn-sm" style="float: right">Add</button>
+                                        <button type="button" id="add-attribute" class="btn btn-primary btn-sm"
+                                            style="float: right">Add</button>
                                     </h5>
                                     <div class="row attribute-section" data-id="0">
                                         <div class="form-group mb-3 col-lg-6">
                                             <label for="attribute" class="form-lable">Attribute</label>
-                                            <select name="product_attribute[0][attribute_id]" id="attribute" class="form-control attribute @error('attribute_id') is-invalid @enderror">
+                                            <select name="product_attribute[0][attribute_id]" id="attribute"
+                                                class="form-control attribute @error('attribute_id') is-invalid @enderror">
                                                 <option value="">Select Attribute</option>
                                                 @foreach ($attributes as $attribute)
                                                     <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
@@ -342,6 +373,22 @@
 
             });
         });
+        $('#product_category_id').change(function() {
+            var id = $(this).val();
+            $.ajax({
+                url: "{{ url('/get-product-sub-category/') }}/" + id,
+                type: 'get',
+                success: function(data) {
+                    $('select[name="product_subcategory_id"]').empty();
+                    $.each(data, function(key, data) {
+                        $('select[name="product_subcategory_id"]').append('<option value="' +
+                            data.id +
+                            '">' + data.sub_category_name + '</option>');
+                    });
+                }
+
+            });
+        });
     </script>
     <script>
         //add gallery image
@@ -412,7 +459,6 @@
                 }
             });
         });
-
     </script>
 
     <script>
@@ -426,19 +472,23 @@
                 if (attributeId) {
                     // Send AJAX request to fetch attribute values
                     $.ajax({
-                        url: "{{ route('get-attribute-value', ':attributeId') }}".replace(':attributeId', attributeId),
+                        url: "{{ route('get-attribute-value', ':attributeId') }}".replace(
+                            ':attributeId', attributeId),
                         type: "GET",
                         success: function(data) {
-                            var valuesHTML = '<label for="attribute_values">Attribute Values</label>';
-                            valuesHTML += '<select name="product_attribute[' + productId + '][attribute_value_id][]" id="attribute_values" class="form-control selectpicker" data-live-search="true" multiple>';
+                            var valuesHTML =
+                                '<label for="attribute_values">Attribute Values</label>';
+                            valuesHTML += '<select name="product_attribute[' + productId +
+                                '][attribute_value_id][]" id="attribute_values" class="form-control selectpicker" data-live-search="true" multiple>';
                             valuesHTML += '<option value="">Select </option>';
                             data.forEach(function(value) {
-                                valuesHTML += '<option value="' + value.id + '">' + value.value + '</option>';
+                                valuesHTML += '<option value="' + value.id + '">' +
+                                    value.value + '</option>';
                             });
                             valuesHTML += '</select>';
                             // Append the generated HTML into the form
-                           attributeContainer.find('.attribute_value').html(valuesHTML);
-                           $('.selectpicker').selectpicker();
+                            attributeContainer.find('.attribute_value').html(valuesHTML);
+                            $('.selectpicker').selectpicker();
                         },
                         error: function() {
                             alert("Error loading attribute values.");
@@ -449,6 +499,5 @@
                 }
             });
         });
-
     </script>
 @endpush
