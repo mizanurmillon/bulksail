@@ -172,7 +172,7 @@
             loadUtilsOnInit: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
         });
         //ajax request send for collect location
-        $('#island').change(function() {
+       /*$('#island').change(function() {
             var id = $(this).val();
             if (id) {
                 $.ajax({
@@ -202,6 +202,66 @@
                 // Reset the delivery info if no island is selected
                 $('.tm-special-delivery-info').html('<p class="common-para">Select an island to view delivery details.</p>');
             }
+        });*/
+        $('#island').change(function () {
+            var id = $(this).val();
+            if (id) {
+                $.ajax({
+                    url: "{{ url('/get-location/') }}/" + id,
+                    type: 'GET',
+                    success: function (data) {
+                        if (data) {
+                            $('.tm-special-delivery-info').html(`
+                                <h4>${data.location_name}</h4>
+                                <p class="common-para">Order Deadline: <span>${data.order_deadline}</span></p>
+                                <p class="common-para">Pickup Day: <span>${data.pickup_day}</span></p>
+                                <p class="common-para">Pickup Location: <span>${data.location_address}</span></p>
+                                <p class="common-para">Contact Info: <span>${data.contact_info}</span></p>
+                            `);
+                            // Display the details in a SweetAlert modal
+                            Swal.fire({
+                                title: `<h4>${data.location_name}</h4>`,
+                                html: `
+                                    <p class="common-para">Order Deadline: <span>${data.order_deadline}</span></p>
+                                    <p class="common-para">Pickup Day: <span>${data.pickup_day}</span></p>
+                                    <p class="common-para">Pickup Location: <span>${data.location_address}</span></p>
+                                    <p class="common-para">Contact Info: <span>${data.contact_info}</span></p>
+                                `,
+                                icon: 'success',
+                                confirmButtonText: 'Close',
+                                customClass: {
+                                    popup: 'tm-swal-popup',
+                                },
+                            });
+                        } else {
+                            Swal.fire({
+                                title: 'No Details Available',
+                                text: 'No details are available for the selected location.',
+                                icon: 'warning',
+                                confirmButtonText: 'Close',
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching location details:', error);
+                        Swal.fire({
+                            title: 'Error',
+                            text: 'Error fetching details. Please try again later.',
+                            icon: 'error',
+                            confirmButtonText: 'Close',
+                        });
+                    },
+                });
+            } else {
+                Swal.fire({
+                    title: 'No Island Selected',
+                    text: 'Please select an island to view delivery details.',
+                    icon: 'info',
+                    confirmButtonText: 'OK',
+                });
+            }
         });
+
     </script>
+
 @endpush

@@ -81,6 +81,7 @@ class SpecialOrderController extends Controller
     public function show($id){
         $products = Product::where('type', 'special')->with('productAttributeValues.attribute', 'productAttributeValues.attributeValue')->get();
 
+        $groupedAttributes = array();
         foreach ($products as $product) {
             $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
                 return $productAttributeValue->attribute->name; // Group by attribute name (e.g., 'color', 'size')
