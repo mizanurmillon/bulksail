@@ -10,7 +10,9 @@ use App\Models\Category;
 use App\Models\FreightCharge;
 use App\Models\Product;
 use App\Models\ProductAttributeValue;
+use App\Models\ProductCategory;
 use App\Models\ProductImage;
+use App\Models\ProductSubCategory;
 use App\Models\SubCategory;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
@@ -87,11 +89,14 @@ class SpecialProductController extends Controller
      */
     public function create()
     {
+
+
         $categories = Category::all();
         $attributes = Attribute::all();
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
-        return view('backend.layouts.special-product.create', compact('categories', 'attributes', 'freight_charges', 'suppliers'));
+        $product_categories = ProductCategory::all();
+        return view('backend.layouts.special-product.create', compact('categories', 'attributes', 'freight_charges', 'suppliers', 'product_categories'));
     }
 
     /**
@@ -99,13 +104,12 @@ class SpecialProductController extends Controller
      */
     public function store(Request $request)
     {
-
-        // dd($request->all());
         $request->validate([
             'title' => 'required|max:255|string',
             'slug' => 'required|max:255|string',
             'category_id' => 'required',
             'subcategory_id' => 'required',
+            'product_category_id' => 'required',
             'freight_charges' => 'required',
             'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
@@ -130,6 +134,8 @@ class SpecialProductController extends Controller
                 'barcode' => $request->barcode,
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
+                'product_category_id' => $request->product_category_id,
+                'product_subcategory_id' => $request->product_subcategory_id,
                 'freight_charge_id' => $request->freight_charges,
                 'supplier_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
@@ -209,10 +215,8 @@ class SpecialProductController extends Controller
     {
 
 
-        $product = Product::with(['images', 'productAttributeValues.attribute', 'productAttributeValues.attributeValue'])->where('type', 'special')->find($id);
+        $product = Product::with(['images', 'productAttributeValues.attribute', 'productAttributeValues.attributeValue'])->find($id);
         // dd($product);
-
-
         if (!$product) {
             flash()->error(__('Product not found.'));
             return redirect()->back();
@@ -231,12 +235,13 @@ class SpecialProductController extends Controller
         });
         $categories = Category::all();
         $subcategories = SubCategory::all();
+        $product_categories = ProductCategory::all();
+        $product_subcategories = ProductSubCategory::all();
         $attributes = Attribute::all();
         $attributeValues = AttributeValue::all();
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
-
-        return view('backend.layouts.special-product.edit', compact('product', 'categories', 'attributes', 'subcategories', 'attributeValues', 'freight_charges', 'suppliers', 'groupedAttributes'));
+        return view('backend.layouts.special-product.edit', compact('product', 'categories', 'attributes', 'subcategories', 'attributeValues', 'freight_charges', 'suppliers', 'groupedAttributes', 'product_categories', 'product_subcategories'));
     }
 
 

@@ -33,6 +33,7 @@
         .dropify-wrapper .dropify-message .file-icon p {
             font-size: 25px;
         }
+
         .attribute-section {
             border: 1px solid #ddd;
             padding: 15px;
@@ -99,6 +100,39 @@
                                             class="form-control @error('sku') is-invalid @enderror" name="sku"
                                             value="{{ $product->sku }}">
                                         @error('sku')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group mb-3 col-lg-6">
+                                        <label for="product_category_id" class="form-lable">Product Category <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="product_category_id" id="product_category_id"
+                                            class="form-control @error('product_category_id') is-invalid @enderror">
+                                            <option value="">Select Product Category</option>
+                                            @foreach ($product_categories as $category)
+                                                <option value="{{ $category->id }}"
+                                                    {{ $category->id == $product->product_category_id ? 'selected' : '' }}>
+                                                    {{ $category->category_name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('product_category_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mb-3 col-lg-6">
+                                        <label for="product_subcategory_id" class="form-lable">Product SubCategory <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="product_subcategory_id" id="product_subcategory_id"
+                                            class="form-control @error('product_subcategory_id') is-invalid @enderror">
+                                            @foreach ($product_subcategories as $subcategory)
+                                                <option value="{{ $subcategory->id }}"
+                                                    {{ $subcategory->id == $product->product_subcategory_id ? 'selected' : '' }}>
+                                                    {{ $subcategory->sub_category_name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('subcategory_id')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -428,10 +462,10 @@
             $('.dropify').dropify();
         })
 
-       //remove gallery image
-    $(document).on('click', '.remove-gallery-section', function() {
-        $(this).parent().remove()
-    })
+        //remove gallery image
+        $(document).on('click', '.remove-gallery-section', function() {
+            $(this).parent().remove()
+        })
     </script>
     <script>
         $(document).ready(function() {
