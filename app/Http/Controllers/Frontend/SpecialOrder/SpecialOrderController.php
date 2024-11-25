@@ -66,6 +66,9 @@ class SpecialOrderController extends Controller
                 'contact_info' => $location->location_phone,
             ]);
         }
-        return response()->json(null, 404);
+        return response()->json([
+            'success' => false,
+            'message' => 'Delivery details not found.',
+        ]);
     }
 }

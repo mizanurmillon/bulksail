@@ -255,27 +255,28 @@ class SpecialProductController extends Controller
         }
 
         // Handle thumbnail upload
-        $thumbnailPath = $product->thumbnail;
-        if ($request->hasFile('thumbnail')) {
-            if ($thumbnailPath && file_exists(public_path($thumbnailPath))) {
-                unlink(public_path($thumbnailPath));
-            }
-            $thumbnailPath = $request->file('thumbnail')->store('products/thumbnail', 'public');
+        if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
+            Helper::fileDelete(public_path($product->thumbnail));
+            $thumbnail_path = Helper::fileUpload($request->file('thumbnail'), 'products/thumbnail', getFileName($request->file('thumbnail')));
+        }else{
+            $thumbnail_path = $product->thumbnail;
         }
 
-        DB::transaction(function () use ($request, $product, $thumbnailPath) {
+        DB::transaction(function () use ($request, $product, $thumbnail_path) {
             // Update basic product details
             $product->update([
                 'title' => $request->title,
                 'slug' => $request->slug,
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
+                'product_category_id' => $request->product_category_id,
+                'product_subcategory_id' => $request->product_subcategory_id,
                 'freight_charge_id' => $request->freight_charges,
                 'supplier_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
                 'business_price' => $request->business_price,
                 'quantity' => $request->quantity,
-                'thumbnail' => $thumbnailPath,
+                'thumbnail' => $thumbnail_path,
                 'description' => $request->description,
                 'short_description' => $request->short_description,
                 'additional_information' => $request->additional_information,

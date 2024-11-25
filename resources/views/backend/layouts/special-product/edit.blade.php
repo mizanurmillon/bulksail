@@ -443,6 +443,22 @@
 
             });
         });
+        $('#product_category_id').change(function() {
+            var id = $(this).val();
+            $.ajax({
+                url: "{{ url('/get-product-sub-category/') }}/" + id,
+                type: 'get',
+                success: function(data) {
+                    $('select[name="product_subcategory_id"]').empty();
+                    $.each(data, function(key, data) {
+                        $('select[name="product_subcategory_id"]').append('<option value="' +
+                            data.id +
+                            '">' + data.sub_category_name + '</option>');
+                    });
+                }
+
+            });
+        });
     </script>
     <script>
         //add gallery image
