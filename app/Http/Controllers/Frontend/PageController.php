@@ -12,6 +12,7 @@ use App\Models\DynamicPage;
 use App\Models\Locations;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -36,13 +37,13 @@ class PageController extends Controller
         // dd($request->all());
 
 
-        $categories = Category::all();
+        $categories = ProductCategory::all();
         $image = CMS::where('page', page::ProductPage)->where('section_name', section::ProductPageBanner)->first();
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         $get_subcategories = $request->query('subcategory_id', ''); // Default to empty string
         $products = Product::where(function ($query) use ($get_subcategories) {
             if (!empty($get_subcategories)) {
-                $query->whereIn('subcategory_id', explode(',', $get_subcategories));
+                $query->whereIn('product_subcategory_id', explode(',', $get_subcategories));
             }
         })
         ->where('status', 'active')
@@ -56,21 +57,6 @@ class PageController extends Controller
         ];
         return view('frontend.layouts.products.index', $viewdata);
     }
-
-    public function getProductPrice(Request $request)
-    {
-        // Assuming the product is authenticated or already loaded
-        $product = Auth::user()->product; // Get the authenticated user's product
-
-        // Call the function to calculate the final price
-        $finalPrice = $product ?  $product->customer_price : '';
-
-        if ($finalPrice) {
-            return response()->json(['success' => true, 'price' => $finalPrice]);
-        }
-        return response()->json(['success' => false]);
-    }
-
     public function productDetails($slug)
     {
         $product = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue','images')
@@ -99,7 +85,7 @@ class PageController extends Controller
     public function productsBySubcategory($id)
     {
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
-        $products = Product::where('status', 'active')->where('subcategory_id', $id)->get();
+        $products = Product::where('status', 'active')->where('product_subcategory_id', $id)->get();
         return view('frontend.layouts.products.subcategory_product', compact('products','data'));
     }
     public function specialOrders()
@@ -115,7 +101,7 @@ class PageController extends Controller
     public function specialOrdersForm()
     {
 
-        $categories = Category::where('status', 'active')->get();
+        $categories = ProductCategory::where('status', 'active')->get();
         $locations = Locations::all();
         return view('frontend.layouts.special_orders.form',compact('categories','locations'));
     }

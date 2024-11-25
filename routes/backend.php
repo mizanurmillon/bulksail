@@ -24,7 +24,9 @@ use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\FreightChargesController;
 use App\Http\Controllers\Backend\OrderController;
 use App\Http\Controllers\Backend\PDF\InvoiceController;
+use App\Http\Controllers\Backend\ProductCategoryController;
 use App\Http\Controllers\Backend\ProductController;
+use App\Http\Controllers\Backend\ProductSubCategoryController;
 use App\Http\Controllers\Backend\Settings\DynamicPageController;
 use App\Http\Controllers\Backend\Settings\ProfileController;
 use App\Http\Controllers\Backend\Settings\SocialLinkController;
@@ -33,6 +35,8 @@ use App\Http\Controllers\Backend\SpecialOrderController;
 use App\Http\Controllers\Backend\SubCategoryController;
 use App\Http\Controllers\Backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
+
 
 
 
@@ -55,10 +59,21 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
 Route::resource('categories', CategoryController::class);
 Route::post('/categories/status/{id}', [CategoryController::class, 'status'])->name('categories.status');
 
+//product category route
+Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::resource('product_categories', ProductCategoryController::class);
+    Route::post('/product_categories/status/{id}', [ProductCategoryController::class, 'status'])->name('product_categories.status');
+});
+
 //Sub Category Routes
 Route::resource('subcategories', SubCategoryController::class);
 Route::post('/subcategories/status/{id}', [SubCategoryController::class,'status'])->name('subcategories.status');
 
+//Product Sub Category Routes
+Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
+    Route::resource('product_subcategories', ProductSubCategoryController::class);
+    Route::post('/product_subcategories/status/{id}', [ProductSubCategoryController::class, 'status'])->name('product_subcategories.status');
+});
 //product Routes
 Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::resource('products', ProductController::class);
@@ -73,7 +88,7 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //Golbal Route Here---------
  Route::get('/get-sub-category/{id}', [ProductController::class, 'getSubcategory']);
  Route::get('/get-attribute-values/{id}', [AttributeValueController::class, 'getAttributeValues'])->name('get-attribute-value');
-
+ Route::get('/get-product-sub-category/{id}', [ProductController::class, 'getProductSubCategory']);
  //order routes
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::get('/order', [OrderController::class, 'index'])->name('orders.index');
@@ -87,6 +102,7 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
  //specialOrders.index
  Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
     Route::get('/special-order', [SpecialOrderController::class, 'index'])->name('special_orders.index');
+    Route::get('/special-product/create', [SpecialOrderController::class, 'create'])->name('special_products.create');
     Route::get('/special-order/show/{id}', [SpecialOrderController::class, 'show'])->name('special_orders.show');
     Route::post('/special-order/status/{id}', [SpecialOrderController::class, 'changeStatus'])->name('special_orders.status');
     Route::get('/send.mail/{id}', [SpecialOrderController::class, 'sendMail'])->name('special_orders.send.mail');

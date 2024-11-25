@@ -20,17 +20,17 @@
             <!-- Accordion Header -->
             <h2 class="accordion-header" id="heading{{ $key }}">
                 <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $key }}" aria-expanded="{{ $key == 0 ? 'true' : 'false' }}" aria-controls="collapse{{ $key }}">
-                {{ $item->name }}
+                {{ $item->category_name ?? '' }}
                 </button>
             </h2>
             <div id="collapse{{ $key }}" class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }}" aria-labelledby="heading{{ $key }}" data-bs-parent="#accordionExample">
                 <div class="accordion-body">
                 <div class="filter-items">
-                    @if($item->subcategories->count() > 0)
-                    @foreach ($item->subcategories as $subcategory)
+                    @if($item->product_subcategories->count() > 0)
+                    @foreach ($item->product_subcategories as $subcategory)
                     <div class="item">
                     <input class="form-check-input subcategory" type="checkbox" @if(in_array($subcategory->id, explode(',', $get_subcategories) )) checked @endif id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" name="subcategory_id" onChange="filterProductBySubcategory(this.value)">
-                    <label for="subcategory_{{ $subcategory->id }}">{{ $subcategory->name }}</label>
+                    <label for="subcategory_{{ $subcategory->id }}">{{ $subcategory->sub_category_name }}</label>
                     </div>
                     @endforeach
                     @endif

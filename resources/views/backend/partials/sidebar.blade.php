@@ -69,7 +69,7 @@
             <span class="menu-header-text">Products</span>
         </li>
         <li
-            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') || Request::routeIs('freightCharges.*') || Request::routeIs('suppliers.*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::routeIs('products.*') || Request::routeIs('attributes.*') || Request::routeIs('categories.*') || Request::routeIs('subcategories.*') || Request::routeIs('freightCharges.*') || Request::routeIs('suppliers.*') || Request::routeIs('product_categories.*') || Request::routeIs('product_subcategories.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bx-category-alt'></i>
                 <div data-i18n="Layouts">Products</div>
@@ -90,14 +90,24 @@
                         <div data-i18n="Container">Attributes</div>
                     </a>
                 </li>
+                <li class="menu-item {{ Request::routeIs('product_categories.index') ? 'active open' : '' }}">
+                    <a href="{{ route('product_categories.index') }}" class="menu-link">
+                        <div data-i18n="Account">Product Category</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('product_subcategories.index') ? 'active open' : '' }}">
+                    <a href="{{ route('product_subcategories.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">Product Sub Category</div>
+                    </a>
+                </li>
                 <li class="menu-item {{ Request::routeIs('categories.index') ? 'active open' : '' }}">
                     <a href="{{ route('categories.index') }}" class="menu-link">
-                        <div data-i18n="Account">Category</div>
+                        <div data-i18n="Account">Calculation Category</div>
                     </a>
                 </li>
                 <li class="menu-item {{ Request::routeIs('subcategories.index') ? 'active open' : '' }}">
                     <a href="{{ route('subcategories.index') }}" class="menu-link">
-                        <div data-i18n="Notifications">Sub Category</div>
+                        <div data-i18n="Notifications">Calculation Sub Category</div>
                     </a>
                 </li>
                 <li class="menu-item {{ Request::routeIs('freightCharges.index')? 'active open' : '' }} ">
@@ -134,7 +144,7 @@
             @endforeach
         </ul>
     </li>
-    <li class="menu-item {{ Request::routeIs('special_orders.index') || Request::routeIs('special_orders.show') ? 'active open' : '' }}">
+    <li class="menu-item {{ Request::routeIs('special_orders.index') || Request::routeIs('special_orders.show') || Request::routeIs('special_products.create') ? 'active open' : '' }}">
         <a href="{{ route('special_orders.index') }}" class="menu-link">
             <i class="menu-icon tf-icons bx bxs-cart-alt"></i>
             <div data-i18n="Extended UI">Special Orders</div>

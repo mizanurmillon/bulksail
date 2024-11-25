@@ -76,6 +76,33 @@
                                     </div>
                                 </div>
                                 <div class="row">
+                                    <div class="form-group mb-3 col-lg-6">
+                                        <label for="product_category_id" class="form-lable">Product Category <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="product_category_id" id="product_category_id"
+                                            class="form-control @error('product_category_id') is-invalid @enderror">
+                                            <option value="">Select Product Category</option>
+                                            @foreach ($product_categories as $category)
+                                                <option value="{{ $category->id }}">{{ $category->category_name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('product_category_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mb-3 col-lg-6">
+                                        <label for="product_subcategory_id" class="form-lable">Product SubCategory <span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="product_subcategory_id" id="product_subcategory_id"
+                                            class="form-control @error('product_subcategory_id') is-invalid @enderror">
+
+                                        </select>
+                                        @error('subcategory_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="row">
                                     <div class="form-group mb-3 col-lg-3">
                                         <label for="barcode" class="form-lable">Barcode</label>
                                         <input type="text" id="barcode"
@@ -99,7 +126,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group mb-3 col-lg-3">
-                                        <label for="category_id" class="form-lable">Category <span
+                                        <label for="category_id" class="form-lable">Calculation Category <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="category_id" id="category_id"
                                             class="form-control @error('category_id') is-invalid @enderror">
@@ -113,7 +140,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group mb-3 col-lg-3">
-                                        <label for="subcategory_id" class="form-lable">Sub Category <span
+                                        <label for="subcategory_id" class="form-lable">Calculation SubCategory <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="subcategory_id" id="subcategory_id"
                                             class="form-control @error('subcategory_id') is-invalid @enderror">
@@ -337,6 +364,21 @@
                     $.each(data, function(key, data) {
                         $('select[name="subcategory_id"]').append('<option value="' + data.id +
                             '">' + data.name + '</option>');
+                    });
+                }
+
+            });
+        });
+        $('#product_category_id').change(function() {
+            var id = $(this).val();
+            $.ajax({
+                url: "{{ url('/get-product-sub-category/') }}/" + id,
+                type: 'get',
+                success: function(data) {
+                    $('select[name="product_subcategory_id"]').empty();
+                    $.each(data, function(key, data) {
+                        $('select[name="product_subcategory_id"]').append('<option value="' + data.id +
+                            '">' + data.sub_category_name + '</option>');
                     });
                 }
 

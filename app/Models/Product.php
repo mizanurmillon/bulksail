@@ -27,7 +27,9 @@ class Product extends Model
         'additional_information',
         'images',
         'thumbnail',
-        'status'
+        'status',
+        'product_category_id',
+        'product_subcategory_id',
     ];
 
     public function category()

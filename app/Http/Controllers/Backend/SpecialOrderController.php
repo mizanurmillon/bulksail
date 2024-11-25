@@ -5,9 +5,13 @@ namespace App\Http\Controllers\Backend;
 use App\Enums\SpecialOrderStatus;
 use App\Http\Controllers\Controller;
 use App\Mail\SpecialOrderMail;
+use App\Models\Attribute;
+use App\Models\Category;
+use App\Models\FreightCharge;
 use App\Models\Product;
 use App\Models\SpecialCart;
 use App\Models\SpecialOrder;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\DataTables;
@@ -116,9 +120,19 @@ class SpecialOrderController extends Controller
 
     public function sendMail($id){
         $specialOrder = SpecialOrder::with('category','location')->find($id);
-        Mail::to($specialOrder->email)->send(new SpecialOrderMail($specialOrder));
+        $carts = SpecialCart::where('special_order_id', $specialOrder->id)->with(['special_orders', 'special_cart_items.product'])->get();
+        Mail::to($specialOrder->email)->send(new SpecialOrderMail($specialOrder,$carts));
         SpecialOrder::where('id', $id)->update(['status' => 'approved']);
         flash()->success('Mail sent successfully.');
         return redirect()->route('special_orders.index');
+    }
+
+    //special product
+    public function create(){
+        $categories = Category::all();
+        $attributes = Attribute::all();
+        $freight_charges = FreightCharge::all();
+        $suppliers = Supplier::all();
+        return view('backend.layouts.order.special_product', compact('categories', 'attributes', 'freight_charges', 'suppliers'));
     }
 }

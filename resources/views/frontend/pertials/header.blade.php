@@ -28,9 +28,15 @@
         </svg>
       </a>
       <div class="mobile-header-right d-flex align-items-center gap-4 ">
-        <a class="mobile-nav-item" href="./login.html">Sign In</a>
-        <a href="./my-cart.html" class="mobile-cart">
-          <div class="mobile-cart-count">0</div>
+        @auth
+        <div class="header-text d-none d-lg-block">Hi, <a href="{{auth()->check() ? (auth()->user()->role === 'admin' ? route('dashboard') : route('profile')) : route('profile')}}" class="text-white">{{ Auth::user()->first_name . ' ' . Auth::user()->last_name ?? '' }}</a></div>
+        @else
+         <div >
+             <a class="header-title" href="{{ route('login') }}">Sign in</a>
+          </div>
+        @endauth
+        <a href="{{ route('cart.index') }}" class="mobile-cart">
+          <div class="mobile-cart-count">{{ Cart::count() ?? 0 }}</div>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M3 3H4.40354C5.33734 3 6.14686 3.64618 6.35381 4.55676L6.90909 7M8.5 14H16.3858C17.6537 14 18.7846 13.203 19.2111 12.009L20.5227 8.33634C20.7553 7.68509 20.2725 7 19.581 7H6.90909M8.5 14L6.90909 7M8.5 14L9.08555 16.0494C9.33087 16.908 10.1156 17.5 11.0086 17.5H18M11 20H11.01M17 20H17.01" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -145,12 +151,12 @@
     @foreach($categories as $item)
     <div>
         <div class="title">
-            {{ $item->name ?? '' }}
+            {{ $item->category_name ?? '' }}
         </div>
         <div class="items">
-            @if($item->subCategories->count() > 0)
-                @foreach ($item->subCategories as $subCategory)
-                    <a href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->name ?? '' }}</a>
+            @if($item->product_subcategories->count() > 0)
+                @foreach ($item->product_subcategories as $subCategory)
+                    <a href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->sub_category_name ?? '' }}</a>
                 @endforeach
             @endif
         </div>

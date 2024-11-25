@@ -32,7 +32,7 @@
     <main class="container-xxl flex-grow-1 container-p-y">
         <div class="col-lg-12 mb-4 order-0">
 
-            <h2 class="section-title">Categories</h2>
+            <h2 class="section-title">Special Categories</h2>
 
             <div class="table-container mt-4">
                 <div class="table-container p-3 border rounded shadow-sm bg-white">

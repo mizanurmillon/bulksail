@@ -69,7 +69,7 @@
                                     <select id="productCategory" name="category_id" class="tm-select-island tm-select-island-2 @error('category_id') is-invalid @enderror">
                                         <option selected value="">Select Category</option>
                                         @foreach ($categories as $category)
-                                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                            <option value="{{ $category->id }}">{{ $category->category_name }}</option>
                                         @endforeach
                                     </select>
                                     @error('category_id')

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\DynamicPage;
 use App\Models\Locations;
+use App\Models\ProductCategory;
 use App\Models\SocialLink;
 use App\Models\SystemSetting;
 use Illuminate\Support\Facades\View;
@@ -30,7 +31,7 @@ class ViewServiceProvider extends ServiceProvider
             $view->with('system_settings', $system_settings);
         });
         view::composer('frontend.main', function ($view) {
-            $categories =Category::where('status','active')->with('subCategories')->get();
+            $categories =ProductCategory::where('status','active')->with('product_subcategories')->get();
             $view->with('categories', $categories);
         });
 

@@ -45,7 +45,9 @@
                     <div class="row">
                         <div class="col-md-7">
                             <div class="card-body">
-                                <h2>All Product</h2>
+                                <h2>All Product
+                                    <a href="{{ route('special_products.create') }}" class="btn float-end btn-success">Create Product</a>
+                                </h2>
                                 <div class="data-table mt-2 mt-lg-5 table-responsive">
                                     <table class="table">
                                         <thead>

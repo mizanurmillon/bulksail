@@ -10,7 +10,9 @@ use App\Models\Category;
 use App\Models\FreightCharge;
 use App\Models\Product;
 use App\Models\ProductAttributeValue;
+use App\Models\ProductCategory;
 use App\Models\ProductImage;
+use App\Models\ProductSubCategory;
 use App\Models\SubCategory;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
@@ -91,7 +93,8 @@ class ProductController extends Controller
         $attributes = Attribute::all();
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
-        return view('backend.layouts.product.create', compact('categories', 'attributes', 'freight_charges', 'suppliers'));
+        $product_categories = ProductCategory::all();
+        return view('backend.layouts.product.create', compact('categories', 'attributes', 'freight_charges', 'suppliers', 'product_categories'));
     }
 
     /**
@@ -104,6 +107,7 @@ class ProductController extends Controller
             'slug' => 'required|max:255|string',
             'category_id' => 'required',
             'subcategory_id' => 'required',
+            'product_category_id' => 'required',
             'freight_charges' => 'required',
             'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
@@ -127,6 +131,8 @@ class ProductController extends Controller
                 'barcode' => $request->barcode,
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
+                'product_category_id' => $request->product_category_id,
+                'product_subcategory_id' => $request->product_subcategory_id,
                 'freight_charge_id' => $request->freight_charges,
                 'supplier_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
@@ -226,102 +232,14 @@ class ProductController extends Controller
         });
         $categories = Category::all();
         $subcategories = SubCategory::all();
+        $product_categories = ProductCategory::all();
+        $product_subcategories = ProductSubcategory::all();
         $attributes = Attribute::all();
         $attributeValues = AttributeValue::all();
         $freight_charges = FreightCharge::all();
         $suppliers = Supplier::all();
-
-        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes', 'subcategories', 'attributeValues', 'freight_charges', 'suppliers', 'groupedAttributes'));
+        return view('backend.layouts.product.edit', compact('product', 'categories', 'attributes', 'subcategories', 'attributeValues', 'freight_charges', 'suppliers', 'groupedAttributes', 'product_categories', 'product_subcategories'));
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    // public function update(Request $request, string $id)
-    // {
-    //     // dd($request->all());
-    //     $request->validate([
-    //         'title' => 'required|max:255|string',
-    //         'slug' => 'required|max:255|string',
-    //         'category_id' => 'required',
-    //         'subcategory_id' => 'required',
-    //         'freight_charges' => 'required',
-    //         'supplier_id' => 'required',
-    //         'customer_price' => 'required|numeric',
-    //         'business_price' => 'required|numeric',
-    //         'quantity' => 'required|numeric',
-    //         'thumbnail' => 'nullable|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
-    //         'description' => 'required|string',
-    //         'short_description' => 'nullable|max:500|string',
-    //         'additional_information' => 'nullable|string',
-    //         'gallery_images' => 'nullable|array',
-    //         'gallery_images.*' => 'nullable|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
-    //         'product_attribute.*.attribute_id' => 'nullable|exists:attributes,id',
-    //         'product_attribute.*.value_id' => 'nullable|exists:attribute_values,id',
-    //     ]);
-    //     $product = Product::with('images')->findOrFail($id);
-    //     if (!$product) {
-    //         flash()->error(__('Product not found.'));
-    //         return redirect()->back();
-    //     }
-    //     if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
-    //         Helper::fileDelete(public_path($product->thumbnail));
-    //         $thumbnail_path = Helper::fileUpload($request->file('thumbnail'), 'products/thumbnail', getFileName($request->file('thumbnail')));
-    //     }else{
-    //         $thumbnail_path = $product->thumbnail;
-    //     }
-    //     try {
-    //         $product->update([
-    //             'title' => $request->title,
-    //             'slug' => $request->slug,
-    //             'category_id' => $request->category_id,
-    //             'subcategory_id' => $request->subcategory_id,
-    //             'freight_charge_id' => $request->freight_charges,
-    //             'supplier_id' => $request->supplier_id,
-    //             'customer_price' => $request->customer_price,
-    //             'business_price' => $request->business_price,
-    //             'quantity' => $request->quantity,
-    //             'thumbnail' => $thumbnail_path,
-    //             'description' => $request->description,
-    //             'short_description' => $request->short_description,
-    //             'additional_information' => $request->additional_information
-    //         ]);
-    //         if ($request->hasFile('gallery_images')) {
-
-    //             foreach ($request->file('gallery_images') as $key=>$image) {
-    //                 try {
-    //                     $imagePath = Helper::fileUpload($image, 'products/images', getFileName($image));
-    //                     ProductImage::create([
-    //                         'id' => $key,
-    //                         'product_id' => $product->id,
-    //                         'image_url' => $imagePath
-    //                     ]);
-    //                 } catch (\Exception $e) {
-    //                     // Handle any exceptions (e.g., log error, show error message)
-    //                     return redirect()->back()->with('error', 'Failed to upload image.');
-    //                 }
-    //             }
-    //         }
-
-    //         foreach ($request->product_attribute as $attributeData) {
-    //             if (!empty($attributeData['value_id'])) {
-    //                 foreach ($attributeData['value_id'] as $valueId) {
-    //                     ProductAttributeValue::create([
-    //                         'product_id' => $product->id,
-    //                         'attribute_id' => $attributeData['attribute_id'],
-    //                         'attribute_value_id' => $valueId,
-    //                     ]);
-    //                 }
-    //             }
-    //         }
-    //         flash()->success(__('Product updated successfully.'));
-    //         return redirect()->route('products.index');
-    //     } catch (\Exception $e) {
-    //         // Handle any exceptions (e.g., log error, show error message)
-    //         flash()->error($e->getMessage());
-    //         return redirect()->back();
-    //     }
-    // }
     public function update(Request $request,  $id)
     {
         // Find the product
@@ -332,27 +250,27 @@ class ProductController extends Controller
         }
 
         // Handle thumbnail upload
-        $thumbnailPath = $product->thumbnail;
-        if ($request->hasFile('thumbnail')) {
-            if ($thumbnailPath && file_exists(public_path($thumbnailPath))) {
-                unlink(public_path($thumbnailPath));
-            }
-            $thumbnailPath = $request->file('thumbnail')->store('products/thumbnail', 'public');
+        if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
+            Helper::fileDelete(public_path($product->thumbnail));
+            $thumbnail_path = Helper::fileUpload($request->file('thumbnail'), 'products/thumbnail', getFileName($request->file('thumbnail')));
+        }else{
+            $thumbnail_path = $product->thumbnail;
         }
-
-        DB::transaction(function () use ($request, $product, $thumbnailPath) {
+        DB::transaction(function () use ($request, $product, $thumbnail_path) {
             // Update basic product details
             $product->update([
                 'title' => $request->title,
                 'slug' => $request->slug,
                 'category_id' => $request->category_id,
                 'subcategory_id' => $request->subcategory_id,
+                'product_category_id' => $request->product_category_id,
+                'product_subcategory_id' => $request->product_subcategory_id,
                 'freight_charge_id' => $request->freight_charges,
                 'supplier_id' => $request->supplier_id,
                 'customer_price' => $request->customer_price,
                 'business_price' => $request->business_price,
                 'quantity' => $request->quantity,
-                'thumbnail' => $thumbnailPath,
+                'thumbnail' => $thumbnail_path,
                 'description' => $request->description,
                 'short_description' => $request->short_description,
                 'additional_information' => $request->additional_information,
@@ -434,6 +352,11 @@ class ProductController extends Controller
     public function getSubcategory($id)
     {
         $data = SubCategory::where('category_id', $id)->get();
+        return response()->json($data);
+    }
+    public function getProductSubCategory($id)
+    {
+        $data = ProductSubCategory::where('product_category_id', $id)->get();
         return response()->json($data);
     }
 
