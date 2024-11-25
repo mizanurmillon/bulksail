@@ -344,14 +344,14 @@
             @foreach ($categories as $category)
                 <div class="category">
                     <!-- Category Title -->
-                    <div class="title">{{ $category->name }}</div>
+                    <div class="title">{{ $category->category_name }}</div>
 
                     <!-- Subcategories -->
                     <div class="items">
-                        @if ($category->subCategories->count() > 0)
-                            @foreach ($category->subCategories as $subCategory)
+                        @if ($category->product_subcategories->count() > 0)
+                            @foreach ($category->product_subcategories as $subCategory)
                                 <a href="{{ route('subcategorywise.product', $subCategory->id) }}">
-                                    {{ $subCategory->name ?? '' }}
+                                    {{ $subCategory->sub_category_name ?? '' }}
                                 </a>
                             @endforeach
                         @endif
@@ -360,7 +360,6 @@
             @endforeach
         </div>
     </div>
-
     <a href="{{ route('specialOrders') }}">Special Orders</a>
     <span>
         <svg xmlns="http://www.w3.org/2000/svg" width="3" height="4" viewBox="0 0 3 4" fill="none">
