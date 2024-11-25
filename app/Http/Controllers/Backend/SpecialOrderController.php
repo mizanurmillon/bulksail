@@ -134,15 +134,6 @@ class SpecialOrderController extends Controller
         return redirect()->route('special_orders.index');
     }
 
-<<<<<<< HEAD
-    //special product
-    public function create(){
-        $categories = Category::all();
-        $attributes = Attribute::all();
-        $freight_charges = FreightCharge::all();
-        $suppliers = Supplier::all();
-        return view('backend.layouts.order.special_product', compact('categories', 'attributes', 'freight_charges', 'suppliers'));
-=======
 
 
 
@@ -163,6 +154,5 @@ class SpecialOrderController extends Controller
             $fileType = mime_content_type($filePath); // Get the MIME type
         }
         return view('backend.layouts.order.special_order_details', compact('specialOrder','fileType'));
->>>>>>> 32d8d6c (special order updated)
     }
 }
