@@ -104,6 +104,8 @@ class SpecialProductController extends Controller
      */
     public function store(Request $request)
     {
+
+        dd($request->all());
         $request->validate([
             'title' => 'required|max:255|string',
             'slug' => 'required|max:255|string',
