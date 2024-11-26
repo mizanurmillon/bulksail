@@ -503,7 +503,7 @@
                     <span class="remove-attribute">×</span>
                     <div class="form-group mb-3">
                         <label for="attribute">Attribute</label>
-                        <select name="product_attribute[${attributeCount}][attribute_id]" class="form-control select2 attribute-selector">
+                        <select name="product_attribute[${attributeCount}][attribute_id]" class="form-control select attribute-selector">
                             <option value="">Select Attribute</option>
                             @foreach ($attributes as $attribute)
                                 <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
@@ -512,12 +512,12 @@
                     </div>
                     <div class="form-group">
                         <label for="attribute_values">Values</label>
-                        <select name="product_attribute[${attributeCount}][value_id][]" class="form-control select2 attribute-values" multiple></select>
+                        <select name="product_attribute[${attributeCount}][value_id][]" class="form-control select attribute-values" multiple></select>
                     </div>
                 </div>
             `;
                 $('#attributes-wrapper').append(attributeHtml);
-                $('.select2').select2();
+                $('.select').select2();
                 attributeCount++;
             });
 

@@ -1,10 +1,11 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/bootstrap.min.css') }}" />
-
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/nice-select.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/plugins/fontawesome.min.css') }}">
     <link href="{{ asset('vendor/flasher/flasher.min.css') }}" rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
     <style>
@@ -112,7 +113,52 @@
                 display: flex;
             }
         }
+
+
+        .list-group {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            position: absolute;
+            z-index: 1000;
+        }
+
+        .list-group-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .list-group-item:hover {
+            background: #f7f7f7;
+        }
+
+        .header-search-bar {
+            position: relative;
+        }
+
+        .list-group {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .list-group {
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .list-group {
+                width: 100%;
+            }
+        }
     </style>
-
-
     @stack('styles')

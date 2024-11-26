@@ -23,7 +23,7 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h2 class="mb-0">Special Order Details</h2>
-                    <a href="{{ route('specialOrders.index') }}" class="btn btn-primary">Back to Orders</a>
+                    <a href="{{ route('special_orders.index') }}" class="btn btn-primary">Back to Orders</a>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -50,8 +50,6 @@
                                         No File Available
                                     @endif
                                 </td>
-
-
                             </div>
                         </div>
 
@@ -64,7 +62,11 @@
                                 </tr>
                                 <tr>
                                     <th>Location</th>
-                                    <td>{{ $specialOrder->location->name }}</td>
+                                    <td>{{ $specialOrder->location->location_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Address</th>
+                                    <td>{{ $specialOrder->location->location_address }}</td>
                                 </tr>
                                 <tr>
                                     <th>Customer Name</th>
@@ -77,10 +79,6 @@
                                 <tr>
                                     <th>Phone</th>
                                     <td>{{ $specialOrder->phone }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Address</th>
-                                    <td>{{ $specialOrder->address }}</td>
                                 </tr>
                                 <tr>
                                     <th>Category</th>

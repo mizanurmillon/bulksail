@@ -82,6 +82,12 @@ class PageController extends Controller
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
         return view('frontend.layouts.product_details.index', compact('product', 'related_products','groupedAttributes','data'));
     }
+    public function productsByCategory($id)
+    {
+        $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
+        $products = Product::where('status', 'active')->where('product_category_id', $id)->get();
+        return view('frontend.layouts.products.category_product', compact('products','data'));
+    }
     public function productsBySubcategory($id)
     {
         $data = CMS::where('page', page::Homepage)->where('section_name', section::TitleStaticContent)->first();
@@ -282,6 +288,11 @@ class PageController extends Controller
         ]);
 
     }
+
+
+
+
+
 
 
 

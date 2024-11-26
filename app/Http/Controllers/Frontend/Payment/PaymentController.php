@@ -57,6 +57,9 @@ class PaymentController extends Controller
             'phone.regex' => 'invalid phone number',
         ]); */
 
+        $request->validate([
+            'phone' => ['required', 'regex:/^\+?[1-9]\d{1,14}$/'],
+        ]);
 
         $items = Cart::content();
 

@@ -1,17 +1,4 @@
 <!-- mobile header start -->
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="mobile-header">
     <a class="" href="{{ route('home') }}">
         <svg style="width: 110px;" xmlns="http://www.w3.org/2000/svg" width="228" height="30" viewBox="0 0 228 30"
@@ -72,20 +59,38 @@
                 </clipPath>
             </defs>
         </svg>
-      </a>
-      <div class="mobile-header-right d-flex align-items-center gap-4 ">
+    </a>
+    <div class="mobile-header-right d-flex align-items-center gap-4 ">
         @auth
-        <div class="header-text d-none d-lg-block">Hi, <a href="{{auth()->check() ? (auth()->user()->role === 'admin' ? route('dashboard') : route('profile')) : route('profile')}}" class="text-white">{{ Auth::user()->first_name . ' ' . Auth::user()->last_name ?? '' }}</a></div>
+            <div class="dropdown">
+                <a class="dropdown-toggle text-white" href="#" role="button" id="dropdownMenuLink"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    {{ Auth::user()->first_name . ' ' . Auth::user()->last_name ?? '' }}
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                    <li>
+                        <a class="dropdown-item"
+                            href="{{ auth()->check() ? (auth()->user()->role === 'admin' ? route('dashboard') : route('profile')) : route('profile') }}">
+                            {{ auth()->user()->role === 'admin' ? 'Dashboard' : 'Profile' }}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('user.logout') }}">Logout</a>
+                    </li>
+                </ul>
+            </div>
         @else
-         <div >
-             <a class="header-title" href="{{ route('login') }}">Sign in</a>
-          </div>
+            <div>
+                <a class="header-title" href="{{ route('login') }}">Sign in</a>
+            </div>
         @endauth
         <a href="{{ route('cart.index') }}" class="mobile-cart">
-          <div class="mobile-cart-count">{{ Cart::count() ?? 0 }}</div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M3 3H4.40354C5.33734 3 6.14686 3.64618 6.35381 4.55676L6.90909 7M8.5 14H16.3858C17.6537 14 18.7846 13.203 19.2111 12.009L20.5227 8.33634C20.7553 7.68509 20.2725 7 19.581 7H6.90909M8.5 14L6.90909 7M8.5 14L9.08555 16.0494C9.33087 16.908 10.1156 17.5 11.0086 17.5H18M11 20H11.01M17 20H17.01" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+            <div class="mobile-cart-count">{{ Cart::count() ?? 0 }}</div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M3 3H4.40354C5.33734 3 6.14686 3.64618 6.35381 4.55676L6.90909 7M8.5 14H16.3858C17.6537 14 18.7846 13.203 19.2111 12.009L20.5227 8.33634C20.7553 7.68509 20.2725 7 19.581 7H6.90909M8.5 14L6.90909 7M8.5 14L9.08555 16.0494C9.33087 16.908 10.1156 17.5 11.0086 17.5H18M11 20H11.01M17 20H17.01"
+                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
         </a>
         <svg style="cursor: pointer;" class="mobile-menu" width="24px" height="24px" fill="#fff"
             xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
@@ -99,14 +104,18 @@
 <!-- header area starts -->
 <div class="px-3 pt-2 pb-0 mobile-search-bar-container">
     <div class="header-search-bar d-flex">
-        <input placeholder="Search" type="text">
-        <a href="./products.html" class="search-icon">
+        <input placeholder="Search...." type="text" class="GettingSearchValue" name="search_value">
+        <a href="javascript:void(0)" class="search-icon" id="search-button">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
                 <path
                     d="M14.5 15L19 19.5M16 10.5C16 13.8137 13.3137 16.5 10 16.5C6.68629 16.5 4 13.8137 4 10.5C4 7.18629 6.68629 4.5 10 4.5C13.3137 4.5 16 7.18629 16 10.5Z"
                     stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </a>
+
+    </div>
+    <div class="product-search">
+
     </div>
 </div>
 
@@ -189,17 +198,11 @@
 
             <!-- Confirmation Modal -->
 
-
         </div>
-
-
-
-
-
     </div>
     <div class="header-search-bar">
-        <input placeholder="Search" type="text">
-        <a href="./products.html" class="search-icon">
+        <input placeholder="Search...." type="text" class="GettingSearchValue" name="search_value">
+        <a href="javascript:void(0)" class="search-icon" id="search-button">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
                 fill="none">
                 <path
@@ -208,15 +211,30 @@
             </svg>
         </a>
     </div>
+
     {{--  <select class="nice-select ">
         <option value="1">English</option>
         <option value="4">Spanish</option>
       </select>  --}}
     <div>
         @auth
-            <div class="header-text d-none d-lg-block">Hi, <a
-                    href="{{ auth()->check() ? (auth()->user()->role === 'admin' ? route('dashboard') : route('profile')) : route('profile') }}"
-                    class="text-white">{{ Auth::user()->first_name . ' ' . Auth::user()->last_name ?? '' }}</a></div>
+            <div class="dropdown">
+                <a class="dropdown-toggle text-white" href="#" role="button" id="dropdownMenuLink"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    {{ Auth::user()->first_name . ' ' . Auth::user()->last_name ?? '' }}
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                    <li>
+                        <a class="dropdown-item"
+                            href="{{ auth()->check() ? (auth()->user()->role === 'admin' ? route('dashboard') : route('profile')) : route('profile') }}">
+                            {{ auth()->user()->role === 'admin' ? 'Dashboard' : 'Profile' }}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('user.logout') }}">Logout</a>
+                    </li>
+                </ul>
+            </div>
         @else
             <div class="header-text d-none d-lg-block ">Hi, Sign in</div>
             <div>
@@ -242,80 +260,13 @@
     </div>
 </header>
 
-<!-- header area ends -->
+<div class="container ">
+    <div class="col-lg-6 m-auto">
+        <div class="product-search">
 
-
-<!-- home categories list start -->
-{{-- <div class="home-categories-list">
-    <div>
-        <div class="title">
-            {{ $item->category_name ?? '' }}
-        </div>
-        <div class="items">
-            @if($item->product_subcategories->count() > 0)
-                @foreach ($item->product_subcategories as $subCategory)
-                    <a href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->sub_category_name ?? '' }}</a>
-                @endforeach
-            @endif
         </div>
     </div>
-    <div>
-        <div class="title">
-            Home
-        </div>
-        <div class="items">
-            <a href="./products.html">Furniture</a>
-            <a href="./products.html">Mattress</a>
-            <a href="./products.html">Bedding</a>
-            <a href="./products.html">Item 4</a>
-        </div>
-    </div>
-    <div>
-        <div class="title">
-            Health
-        </div>
-        <div class="items">
-            <a href="./products.html">Item 1</a>
-            <a href="./products.html">Item 2</a>
-            <a href="./products.html">Item 3</a>
-            <a href="./products.html">Item 4</a>
-        </div>
-    </div>
-    <div>
-        <div class="title">
-            Electronics
-        </div>
-        <div class="items">
-            <a href="./products.html">Item 1</a>
-            <a href="./products.html">Item 2</a>
-            <a href="./products.html">Item 3</a>
-            <a href="./products.html">Item 4</a>
-        </div>
-    </div>
-    <div>
-        <div class="title">
-            Seasonal
-        </div>
-        <div class="items">
-            <a href="./products.html">Item 1</a>
-            <a href="./products.html">Item 2</a>
-            <a href="./products.html">Item 3</a>
-            <a href="./products.html">Item 4</a>
-        </div>
-    </div>
-    <div>
-        <div class="title">
-            Household
-        </div>
-        <div class="items">
-            <a href="./products.html">Item 1</a>
-            <a href="./products.html">Item 2</a>
-            <a href="./products.html">Item 3</a>
-            <a href="./products.html">Item 4</a>
-        </div>
-    </div>
-</div> --}}
-<!-- home categories list end -->
+</div>
 
 <!-- home categories container start -->
 <div class="home-categories-container">
@@ -344,8 +295,10 @@
             @foreach ($categories as $category)
                 <div class="category">
                     <!-- Category Title -->
-                    <div class="title">{{ $category->category_name }}</div>
-
+                    <div class="title">
+                        <a
+                            href="{{ route('categorywise.product', $category->id) }}">{{ $category->category_name }}</a>
+                    </div>
                     <!-- Subcategories -->
                     <div class="items">
                         @if ($category->product_subcategories->count() > 0)
@@ -387,25 +340,10 @@
     <a href="{{ route('pickupLocations') }}">Pickup Instruction & Locations</a>
 </div>
 <!-- home categories container end -->
-
-
-{{-- <div id="confirmModal" class="modal" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Confirm Location Change</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p>Are you sure you want to change the location to <span id="selectedLocationName"></span>?
-                </p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" id="confirmChange" class="btn btn-primary">Yes</button>
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
-            </div>
-        </div>
-    </div>
-</div> --}}
+<div class="spinner" style="display: none;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 100 100" fill="#007bff">
+        <circle cx="50" cy="50" r="35" stroke="#007bff" stroke-width="10" stroke-dasharray="220" stroke-linecap="round" fill="none">
+            <animateTransform attributeName="transform" type="rotate" repeatCount="indefinite" dur="1s" from="0 50 50" to="360 50 50" />
+        </circle>
+    </svg>
+</div>

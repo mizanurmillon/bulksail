@@ -4,6 +4,7 @@ use App\Http\Controllers\Frontend\Cart\CartController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\Payment\PaymentController;
 use App\Http\Controllers\Frontend\ProfileController;
+use App\Http\Controllers\Frontend\SearchController;
 use App\Http\Controllers\Frontend\SpecialOrder\SpecialOrderController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,10 +22,12 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/dynamic/page/{slug}', 'dynamicPages')->name('dynamicPages.show');
     Route::get('/products', 'products')->name('products');
     Route::get('/product-details/{slug}', 'productDetails')->name('productDetails');
+    Route::get('/categorywise/product/{id}', 'productsByCategory')->name('categorywise.product');
     Route::get('/subcategorywise/product/{id}', 'productsBySubcategory')->name('subcategorywise.product');
     Route::get('/orders', 'orders')->name('orders');
 
     Route::post('/update-location', 'updateLocation')->name('updateLocation');
+
 
 });
 Route::get('/get-product-price', [PageController::class, 'getProductPrice']);
@@ -54,3 +57,5 @@ Route::controller(ProfileController::class)->group(function () {
 Route::post('/special-orders/store', [SpecialOrderController::class,'store'])->name('special_orders.store');
 Route::get('/get-location/{id}', [SpecialOrderController::class, 'getLocation']);
 
+//searchProducts route
+Route::get('/searchProducts', [SearchController::class, 'searchProducts'])->name('searchProducts');

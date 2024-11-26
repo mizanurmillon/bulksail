@@ -58,27 +58,14 @@
                             @enderror
                         </div>
 
-                        <!-- Street Address -->
+                        <!-- Country (Dropdown) -->
                         <div class="tm-input-group">
-                            <label for="streetAddress">Street Address<span>*</span></label>
-                            <input type="text" name="address" id="streetAddress" placeholder="34 street House no.4"
-                                class="@error('address') is-invalid @enderror">
-                            @error('address')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <!-- City (Dropdown) -->
-                        <div class="tm-input-group">
-                            <label for="city">City<span>*</span></label>
-                            <select id="city" class="tm-select-island" name="city"
-                                class="@error('city') is-invalid @enderror)">
-                                <option value="New York">New York</option>
-                                <option value="Los Angeles">Los Angeles</option>
-                                <option value="Miami">Miami</option>
-                                <option value="Chicago">Chicago</option>
+                            <label for="country">Country<span>*</span></label>
+                            <select id="country" class="tm-select-island @error('country') is-invalid @enderror"
+                                name="country">
+                                <option value="">Select Country</option> <!-- Default option -->
                             </select>
-                            @error('city')
+                            @error('country')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
@@ -86,17 +73,21 @@
                         <!-- State/Province (Dropdown) -->
                         <div class="tm-input-group">
                             <label for="state">State/Province<span>*</span></label>
-                            <select id="state" class="tm-select-island" name="state"
-                                class="@error('state') is-invalid @enderror">
-                                <option value="New York">New York</option>
-                                <option value="California">California</option>
-                                <option value="Florida">Florida</option>
-                                <option value="Illinois">Illinois</option>
-                            </select>
+                            <input type="text" name="state" id="state" placeholder="State/Province" class="@error('state') is-invalid @enderror">
                             @error('state')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+
+                        <!-- City (Dropdown) -->
+                        <div class="tm-input-group">
+                            <label for="city">City<span>*</span></label>
+                            <input type="text" name="city" id="city" placeholder="City" class="@error('city') is-invalid @enderror">
+                            @error('city')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
 
                         <!-- Postal Code -->
                         <div class="tm-input-group">
@@ -108,21 +99,15 @@
                             @enderror
                         </div>
 
-                        <!-- Country (Dropdown) -->
+                        <!-- Street Address -->
                         <div class="tm-input-group">
-                            <label for="country">Country<span>*</span></label>
-                            <select id="country" class="tm-select-island" name="country"
-                                class="@error('country') is-invalid @enderror">
-                                <option value="United States">United States</option>
-                                <option value="Canada">Canada</option>
-                                <option value="United Kingdom">United Kingdom</option>
-                                <option value="Australia">Australia</option>
-                            </select>
-                            @error('country')
+                            <label for="streetAddress">Street Address<span>*</span></label>
+                            <input type="text" name="address" id="streetAddress" placeholder="34 street House no.4"
+                                class="@error('address') is-invalid @enderror">
+                            @error('address')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-
                         <!-- Phone Number -->
                         <div class="tm-input-group">
                             <label for="phone">Phone Number<span>*</span></label>
@@ -163,8 +148,8 @@
                                     class="col-form-label text-md-right">{{ __('Card Holder Name') }}</label>
 
                                 <input id="card_holder_name" type="text"
-                                    class="form-control @error('card_holder_name') is-invalid @enderror" name="card_holder_name"
-                                    required autocomplete="off"  placeholder="Enter Name">
+                                    class="form-control @error('card_holder_name') is-invalid @enderror"
+                                    name="card_holder_name" required autocomplete="off" placeholder="Enter Name">
 
                                 @error('card_holder_name')
                                     <span class="invalid-feedback" role="alert">
@@ -250,6 +235,15 @@
             initialCountry: "us",
             loadUtilsOnInit: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
         });
+        document.querySelector("form").addEventListener("submit", function (e) {
+            if (!iti.isValidNumber()) {
+                e.preventDefault();
+                alert("Please enter a valid phone number.");
+            } else {
+                const phoneNumber = iti.getNumber(); // International format (+1 555-555-5555)
+                console.log("Valid phone number:", phoneNumber);
+            }
+        });
         //For Card Number formatted input
         var cardNum = document.getElementById('cr_no');
         cardNum.onkeyup = function(e) {
@@ -296,5 +290,30 @@
             this.value = this.lastValue = parts.join('/');
             this.selectionStart = this.selectionEnd = caretPosition;
         }
+    </script>
+    <script>
+        $(document).ready(function () {
+            const preselectedCountry = "United States";
+            $.ajax({
+                url: 'https://restcountries.com/v3.1/all',
+                type: 'GET',
+                success: function (data) {
+                    $('#country').empty();
+                    $('#country').append('<option value="">Select Country</option>');
+                    $.each(data, function (key, country) {
+                        const isSelected = country.name.common === preselectedCountry ? 'selected' : '';
+                        $('#country').append(
+                            '<option value="' + country.name.common + '" ' + isSelected + '>' +
+                            country.name.common +
+                            '</option>'
+                        );
+                    });
+                },
+                error: function () {
+                    console.error("Failed to fetch countries.");
+                }
+            });
+        });
+
     </script>
 @endpush

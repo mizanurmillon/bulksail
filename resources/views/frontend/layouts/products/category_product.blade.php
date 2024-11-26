@@ -1,0 +1,79 @@
+@extends('frontend.main')
+
+@section('title', 'Category Product')
+
+@section('content')
+    <!-- products container start -->
+     <div id="all-products" class="section-padding-x m-top m-bottom ">
+      <div class="section-sub-title">
+       Category Wise Product
+      </div>
+        <div class="products-container">
+        @if($products->count() > 0)
+        @foreach($products as $product)
+        <form action="{{ route('add-to-cart') }}" method="POST">
+            @csrf
+            <input type="hidden" name="product_id" value="{{ $product->id }}">
+            <input type="hidden" name="title" value="{{ $product->title }}">
+            <input type="hidden" name="customer_price" value="{{ $product->calculateFinalPrice() }}">
+            <input type="hidden" name="thumbnail" value="{{ $product->thumbnail }}">
+          <div class="item">
+            <a href="{{ route('productDetails', $product->slug) }}" class="img-content">
+              <img src="{{ $product->thumbnail ? asset($product->thumbnail) : asset('frontend/assets/images/placeholder/image_placeholder.png') }}" alt="">
+            </a>
+            <div class="text-content">
+              <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap justify-content-between ">
+                  <div >
+                    <a class="title" href="{{ route('productDetails', $product->slug) }}">{{ substr($product->title ,0 ,25) }}...</a>
+                  </div>
+                  <div class="price">${{ $product->customer_price }}</div>
+                </div>
+                <div class="text mt-1">
+                 {{ substr($product->short_description ,0 ,120) }}...
+                </div>
+              </div>
+              <div class="action">
+                <div class="product-quantity-container">
+                  <input value="1" type="hidden" class="product-final-quantity" name="quantity">
+                  <div class="quantity-btn">
+                    <span class="product-quantity" >1</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6L8 10L12 6" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  </div>
+                  <div class="quantity-modal">
+                    <div class="quantity-number" >1</div>
+                    <div class="quantity-number" >2</div>
+                    <div class="quantity-number" >3</div>
+                    <div class="quantity-number" >4</div>
+                    <input type="number">
+                  </div>
+                </div>
+                <button class="action-btn" type="submit">
+                    Add to cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+          @endforeach
+          @else
+          <div class="text-center">
+            <h4>No Products Found</h4>
+          </div>
+          @endif
+      </div>
+
+      <div class="d-flex justify-content-center mt-3 mt-lg-5" >
+        <a href="{{ route('products') }}" class="section-btn mt-5">See More</a>
+       </div>
+     </div>
+
+    <!-- products container end -->
+
+    <!-- newsletter start -->
+    @include('frontend.pertials.newsletter')
+
+    <!-- newsletter end -->
+@endsection

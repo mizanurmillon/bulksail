@@ -49,6 +49,6 @@
 
     <!-- ==== All Js Links ==== -->
     @include('frontend.pertials.script')
-
+    
   </body>
 </html>

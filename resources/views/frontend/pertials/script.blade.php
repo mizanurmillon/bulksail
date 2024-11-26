@@ -1,74 +1,18 @@
     <script src="{{ asset('frontend/assets/js/jquery-3.7.1.min.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/plugins.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
-<!-- SweetAlert2 CSS -->
-<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<!-- SweetAlert2 JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    {{-- <script>
-        let selectedLocationId = null;
+    <!-- Bootstrap JS (include Popper.js as well) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.min.js"></script>
 
-        $(document).ready(function() {
-            // Handle location select change
-            $('#locationSelect').change(function() {
-                selectedLocationId = $(this).val(); // Get the selected location ID
-                const selectedOption = $(this).find('option:selected')
-            .text(); // Get the selected location name
-
-                // Update modal content with selected location name
-                $('#selectedLocationName').text(selectedOption);
-
-                // Show the confirmation modal
-                $('#confirmModal').modal('show');
-            });
-
-            // Handle modal "Yes" button click
-            $('#confirmChange').click(function() {
-                // Proceed with AJAX call after confirmation
-                $.ajax({
-                    url: '{{ route('updateLocation') }}',
-                    type: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        location_id: selectedLocationId
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            flasher.success(response.message);
-                            setTimeout(() => location.reload(), 1000);
-                        } else {
-                            flasher.error(response.message);
-                        }
-                    },
-                    error: function(error) {
-                        console.error('Error:', error);
-                        flasher.error('Failed to update location.');
-                    }
-                });
-
-                // Hide the modal after the action
-                $('#confirmModal').modal('hide');
-            });
-
-            // Handle modal "No" button click or modal close
-            $('#confirmModal').on('hidden.bs.modal', function() {
-                // Reset select box to the previous value
-                $('#locationSelect').val($('#locationSelect').data('previous'));
-            });
-
-            // Save the previous value of the select box
-            $('#locationSelect').focus(function() {
-                $(this).data('previous', $(this).val());
-            });
-        });
-    </script> --}}
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             let selectedLocationId = null;
 
-            $('#locationSelect').change(function () {
+            $('#locationSelect').change(function() {
                 selectedLocationId = $(this).val(); // Get selected location ID
                 const selectedOption = $(this).find('option:selected').text(); // Get selected location name
 
@@ -92,7 +36,7 @@
                                 _token: '{{ csrf_token() }}',
                                 location_id: selectedLocationId,
                             },
-                            success: function (response) {
+                            success: function(response) {
                                 if (response.success) {
                                     Swal.fire('Success!', response.message, 'success');
                                     setTimeout(() => location.reload(), 1000);
@@ -100,9 +44,10 @@
                                     Swal.fire('Error!', response.message, 'error');
                                 }
                             },
-                            error: function (error) {
+                            error: function(error) {
                                 console.error('Error:', error);
-                                Swal.fire('Error!', 'Failed to update location.', 'error');
+                                Swal.fire('Error!', 'Failed to update location.',
+                                    'error');
                             },
                         });
                     } else {
@@ -113,12 +58,33 @@
             });
 
             // Save the previous value of the select box
-            $('#locationSelect').focus(function () {
+            $('#locationSelect').focus(function() {
                 $(this).data('previous', $(this).val());
             });
+
+        });
+        // Search Products Function
+        $(document).ready(function() {
+            $('.GettingSearchValue').on('keyup', function() {
+                $('.spinner').show();
+                var value = $(this).val();
+                $.ajax({
+                    url: "{{ route('searchProducts') }}",
+                    type: 'GET',
+                    data: {
+                        'search_value': value
+                    },
+                    success: function(data) {
+                        $('.spinner').hide();
+                        $('.product-search').html(data);
+                    }
+                });
+            });
+        });
+        $(document).on('click', '.list-group-item', function() {
+            let selectedText = $(this).text();
+            $('.GettingSearchValue').val(selectedText);
+            $('.product-search').html('');
         });
     </script>
-
-
-
     @stack('scripts')

@@ -6,7 +6,7 @@
     <!-- products container start -->
      <div id="all-products" class="section-padding-x m-top m-bottom ">
       <div class="section-sub-title">
-       Category Wise Product
+       Sub Category Wise Product
       </div>
         <div class="products-container">
         @if($products->count() > 0)

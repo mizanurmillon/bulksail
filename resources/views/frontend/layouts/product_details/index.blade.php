@@ -155,7 +155,7 @@
                                 <div class="action">
                                     <div class="product-quantity-container">
                                         <input value="1" type="hidden" class="product-final-quantity"
-                                            name="">
+                                            name="quantity">
                                         <div class="quantity-btn">
                                             <span class="product-quantity">1</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
