@@ -152,7 +152,12 @@ class SpecialOrderController extends Controller
         $fileType = null;
         if ($specialOrder->image_url) {
             $filePath = storage_path('app/public/' . $specialOrder->image_url);
-            $fileType = mime_content_type($filePath); // Get the MIME type
+            if (file_exists($filePath)) {
+                $fileType = mime_content_type($filePath);
+            } else {
+                \Log::error('File not found: ' . $filePath);
+                $fileType = null;
+            }
         }
         return view('backend.layouts.order.special_order_details', compact('specialOrder','fileType'));
     }
