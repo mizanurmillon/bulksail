@@ -114,9 +114,6 @@
         </a>
 
     </div>
-    <div class="product-search">
-
-    </div>
 </div>
 
 <header class="header">
