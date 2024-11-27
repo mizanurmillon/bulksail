@@ -42,11 +42,13 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">Create New/ Special Product</h4>
-                            <form action="{{ route('products.store') }}" method="POST" class="mt-4"
+                            <form action="{{ route('special-products.store') }}" method="POST" class="mt-4"
                                 enctype="multipart/form-data">
                                 @csrf
 
                                 <input type="hidden" name="special_order" id="" value="special">
+
+
                                 <div class="row">
                                     <div class="form-group mb-3 col-lg-4">
                                         <label for="name" class="form-lable">Title <span
