@@ -16,7 +16,7 @@
 
                 // SweetAlert2 Confirmation Modal
                 Swal.fire({
-                    title: 'Confirm Location Change',
+                    title: 'After Location Change Product price will change',
                     text: `Are you sure you want to change the location to "${selectedOption}"?`,
                     icon: 'question',
                     showCancelButton: true,
