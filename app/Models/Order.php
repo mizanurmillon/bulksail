@@ -6,8 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['user_id', 'order_number','name', 'email', 'phone', 'address', 'city', 'island', 'state', 'postal_code', 'country','total_amount', 'status'];
+    protected $fillable = ['user_id', 'order_number','name', 'email', 'phone', 'address', 'city', 'island', 'state', 'postal_code', 'country','total_amount', 'status','location_id','country_id','state_id','city_id'];
 
+    public function location(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Locations::class);
+    }
+    public function country_name(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Country::class, 'country_id', 'id');
+    }
+    public function state_name(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(State::class, 'state_id', 'id');
+    }
+    public function city_name(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(City::class, 'city_id', 'id');
+    }
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(User::class);

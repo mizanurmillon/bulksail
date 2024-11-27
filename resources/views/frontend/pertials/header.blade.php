@@ -286,7 +286,6 @@
                     fill="#333333"></path>
             </svg>
         </div>
-
         <!-- Categories List -->
         <div class="home-categories-list-container">
             @foreach ($categories as $category)
@@ -336,11 +335,4 @@
     </span>
     <a href="{{ route('pickupLocations') }}">Pickup Instruction & Locations</a>
 </div>
-<!-- home categories container end -->
-<div class="spinner" style="display: none;">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 100 100" fill="#007bff">
-        <circle cx="50" cy="50" r="35" stroke="#007bff" stroke-width="10" stroke-dasharray="220" stroke-linecap="round" fill="none">
-            <animateTransform attributeName="transform" type="rotate" repeatCount="indefinite" dur="1s" from="0 50 50" to="360 50 50" />
-        </circle>
-    </svg>
-</div>
+

@@ -34,7 +34,6 @@
         }
     </style>
 @endpush
-
 @section('content')
     <div class="container-xxl flex-grow-1 container-p-y">
         <div class="row">
@@ -42,10 +41,12 @@
                 <div class="row">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Create New Product</h4>
+                            <h4 class="card-title">Create New/ Special Product</h4>
                             <form action="{{ route('products.store') }}" method="POST" class="mt-4"
                                 enctype="multipart/form-data">
                                 @csrf
+
+                                <input type="hidden" name="special_order" id="" value="special">
                                 <div class="row">
                                     <div class="form-group mb-3 col-lg-4">
                                         <label for="name" class="form-lable">Title <span
@@ -159,7 +160,8 @@
                                             class="form-control @error('freight_charges') is-invalid @enderror">
                                             <option value="">Select Size</option>
                                             @foreach ($freight_charges as $size_cat)
-                                                <option value="{{ $size_cat->id }}">{{ $size_cat->size_category }}</option>
+                                                <option value="{{ $size_cat->id }}">{{ $size_cat->size_category }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('freight_charges')
@@ -260,12 +262,14 @@
                                 <div>
                                     <h5 class="mb-3">
                                         Product Attributes
-                                        <button type="button" id="add-attribute" class="btn btn-primary btn-sm" style="float: right">Add</button>
+                                        <button type="button" id="add-attribute" class="btn btn-primary btn-sm"
+                                            style="float: right">Add</button>
                                     </h5>
                                     <div class="row attribute-section" data-id="0">
                                         <div class="form-group mb-3 col-lg-6">
                                             <label for="attribute" class="form-lable">Attribute</label>
-                                            <select name="product_attribute[0][attribute_id]" id="attribute" class="form-control attribute @error('attribute_id') is-invalid @enderror">
+                                            <select name="product_attribute[0][attribute_id]" id="attribute"
+                                                class="form-control attribute @error('attribute_id') is-invalid @enderror">
                                                 <option value="">Select Attribute</option>
                                                 @foreach ($attributes as $attribute)
                                                     <option value="{{ $attribute->id }}">{{ $attribute->name }}</option>
@@ -308,9 +312,13 @@
         $('.selectpicker').selectpicker();
         ClassicEditor
             .create(document.querySelector('.ck-editor1'), {
-                removePlugins: ['CKFinderUploadAdapter', 'CKFinder', 'EasyImage', 'Image', 'ImageCaption', 'ImageStyle',
-                    'ImageToolbar', 'ImageUpload', 'MediaEmbed'
-                ],
+                height: '500px'
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        ClassicEditor
+            .create(document.querySelector('.ck-editor'), {
                 height: '500px'
             })
             .catch(error => {
@@ -377,7 +385,8 @@
                 success: function(data) {
                     $('select[name="product_subcategory_id"]').empty();
                     $.each(data, function(key, data) {
-                        $('select[name="product_subcategory_id"]').append('<option value="' + data.id +
+                        $('select[name="product_subcategory_id"]').append('<option value="' +
+                            data.id +
                             '">' + data.sub_category_name + '</option>');
                     });
                 }
@@ -454,7 +463,6 @@
                 }
             });
         });
-
     </script>
 
     <script>
@@ -468,19 +476,23 @@
                 if (attributeId) {
                     // Send AJAX request to fetch attribute values
                     $.ajax({
-                        url: "{{ route('get-attribute-value', ':attributeId') }}".replace(':attributeId', attributeId),
+                        url: "{{ route('get-attribute-value', ':attributeId') }}".replace(
+                            ':attributeId', attributeId),
                         type: "GET",
                         success: function(data) {
-                            var valuesHTML = '<label for="attribute_values">Attribute Values</label>';
-                            valuesHTML += '<select name="product_attribute[' + productId + '][attribute_value_id][]" id="attribute_values" class="form-control selectpicker" data-live-search="true" multiple>';
+                            var valuesHTML =
+                                '<label for="attribute_values">Attribute Values</label>';
+                            valuesHTML += '<select name="product_attribute[' + productId +
+                                '][attribute_value_id][]" id="attribute_values" class="form-control selectpicker" data-live-search="true" multiple>';
                             valuesHTML += '<option value="">Select </option>';
                             data.forEach(function(value) {
-                                valuesHTML += '<option value="' + value.id + '">' + value.value + '</option>';
+                                valuesHTML += '<option value="' + value.id + '">' +
+                                    value.value + '</option>';
                             });
                             valuesHTML += '</select>';
                             // Append the generated HTML into the form
-                           attributeContainer.find('.attribute_value').html(valuesHTML);
-                           $('.selectpicker').selectpicker();
+                            attributeContainer.find('.attribute_value').html(valuesHTML);
+                            $('.selectpicker').selectpicker();
                         },
                         error: function() {
                             alert("Error loading attribute values.");
@@ -491,6 +503,5 @@
                 }
             });
         });
-
     </script>
 @endpush

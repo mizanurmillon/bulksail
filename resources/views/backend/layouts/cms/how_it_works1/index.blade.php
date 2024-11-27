@@ -313,69 +313,14 @@
             });
         }
 
-        /* // delete Confirm
-        function showDeleteConfirm(id) {
-            event.preventDefault();
-            Swal.fire({
-                title: 'Are you sure you want to delete this record?',
-                text: 'If you delete this, it will be gone forever.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    deleteItem(id);
-                }
-            });
-        }
-
-        // Delete Button
-        function deleteItem(id) {
-            let url = '{{ route('handlingFrozenGoods.destroy', ':id') }}';
-            let csrfToken = '{{ csrf_token() }}';
-            $.ajax({
-                type: "DELETE",
-                url: url.replace(':id', id),
-                headers: {
-                    'X-CSRF-TOKEN': csrfToken
-                },
-                success: function(resp) {
-                    $('#data-table').DataTable().ajax.reload();
-                    if (resp['t-success']) {
-                        toastr.success(resp.message);
-                    } else {
-                        toastr.error(resp.message);
-                    }
-                },
-                error: function(error) {
-                    toastr.error('An error occurred. Please try again.');
-                }
-            });
-        } */
     </script>
-
-    {{-- <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.0/dist/sweetalert2.all.min.js"></script>
-     --}}
 
     <script type="text/javascript" src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js"></script>
 
     <script>
-        //dropify
 
         $(document).ready(function() {
             $('.dropify').dropify();
         });
-
-        // Initialize CKEditor for the short_description field
-        ClassicEditor
-            .create(document.querySelector('#short_description'), {
-                height: '500px',
-            })
-            .catch(error => {
-                console.error(error);
-            });
     </script>
 @endpush

@@ -31,7 +31,11 @@ class CartController extends Controller
 
         $attributes = $data['attributes'] ?? [];
 
-
+        $product = Product::find($data['product_id']);
+        if($product->quantity < $data['quantity']) {
+            flash()->error('Insufficient quantity. Only '. $product->quantity .' units Product available.');
+            return redirect()->back();
+        }
         Cart::add([
             'id' => $data['product_id'],
             'name' => $data['title'],
@@ -74,6 +78,10 @@ class CartController extends Controller
 
     public function empty_cart()
     {
+        if(Cart::count() == 0) {
+            flash()->error('Cart is empty');
+            return redirect()->back();
+        }
         Cart::destroy();
         flash()->success('Cart cleared successfully');
         return redirect()->back();

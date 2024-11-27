@@ -167,14 +167,5 @@
         $(document).ready(function() {
             $('.dropify').dropify();
         });
-
-        // Initialize CKEditor for the description field
-        ClassicEditor
-            .create(document.querySelector('#description'), {
-                height: '500px',
-            })
-            .catch(error => {
-                console.error(error);
-            });
     </script>
 @endpush

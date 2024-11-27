@@ -2,8 +2,6 @@
     <script src="{{ asset('frontend/assets/js/plugins.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-
     <!-- Bootstrap JS (include Popper.js as well) -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.min.js"></script>
@@ -64,9 +62,8 @@
 
         });
         // Search Products Function
-        $(document).ready(function() {
+        /*$(document).ready(function() {
             $('.GettingSearchValue').on('keyup', function() {
-                $('.spinner').show();
                 var value = $(this).val();
                 $.ajax({
                     url: "{{ route('searchProducts') }}",
@@ -75,7 +72,6 @@
                         'search_value': value
                     },
                     success: function(data) {
-                        $('.spinner').hide();
                         $('.product-search').html(data);
                     }
                 });
@@ -85,6 +81,6 @@
             let selectedText = $(this).text();
             $('.GettingSearchValue').val(selectedText);
             $('.product-search').html('');
-        });
+        });*/
     </script>
     @stack('scripts')

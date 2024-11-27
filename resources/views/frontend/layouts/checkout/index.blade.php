@@ -14,7 +14,7 @@
 @section('content')
     <main>
         <section class=" checkout-section common-container log-in-section">
-            <div class="tm-heading-back-btn d-flex align-items-center justify-content-between">
+            <div class="tm-heading-back-btn d-flex align-items-center justify-content-between mb-5">
                 <h1 class="common-heading">Checkout</h1>
                 <a href="{{ route('cart.index') }}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="16"
                         viewBox="0 0 20 16" fill="none">
@@ -46,14 +46,14 @@
                         <!-- Island Selection -->
                         <div class="tm-input-group">
                             <label for="island">Select your Island<span>*</span></label>
-                            <select id="island" class="tm-select-island" name="island"
-                                class="@error('island') is-invalid @enderror)">
-                                <option value="ST Thomas">ST Thomas</option>
-                                <option value="Tortola">Tortola 1</option>
-                                <option value="St Maarten">St. Maarten 2</option>
-                                <option value="St Croix">St. Croix 2</option>
+                            <select id="island" class="tm-select-island" name="location_id"
+                                class="@error('location_id') is-invalid @enderror)">
+                                <option value="">Your Island</option>
+                                @foreach ($location as $location)
+                                    <option value="{{ $location->id }}">{{ $location->location_name }}</option>
+                                @endforeach
                             </select>
-                            @error('island')
+                            @error('location_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
@@ -61,29 +61,32 @@
                         <!-- Country (Dropdown) -->
                         <div class="tm-input-group">
                             <label for="country">Country<span>*</span></label>
-                            <select id="country" class="tm-select-island @error('country') is-invalid @enderror"
-                                name="country">
-                                <option value="">Select Country</option> <!-- Default option -->
+                            <select id="country" class="tm-select-island @error('country_id') is-invalid @enderror"
+                                name="country_id">
                             </select>
-                            @error('country')
+                            @error('country_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
                         <!-- State/Province (Dropdown) -->
                         <div class="tm-input-group">
-                            <label for="state">State/Province<span>*</span></label>
-                            <input type="text" name="state" id="state" placeholder="State/Province" class="@error('state') is-invalid @enderror">
-                            @error('state')
+                            <label for="state">State<span>*</span></label>
+                            <select id="state" class="tm-select-island @error('state_id') is-invalid @enderror"
+                                name="state_id">
+                            </select>
+                            @error('state_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
                         <!-- City (Dropdown) -->
                         <div class="tm-input-group">
-                            <label for="city">City<span>*</span></label>
-                            <input type="text" name="city" id="city" placeholder="City" class="@error('city') is-invalid @enderror">
-                            @error('city')
+                            <label for="city_id">City<span>*</span></label>
+                            <select id="city_id" class="tm-select-island @error('city_id') is-invalid @enderror"
+                                name="city_id">
+                            </select>
+                            @error('city_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
@@ -235,7 +238,7 @@
             initialCountry: "us",
             loadUtilsOnInit: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
         });
-        document.querySelector("form").addEventListener("submit", function (e) {
+        document.querySelector("form").addEventListener("submit", function(e) {
             if (!iti.isValidNumber()) {
                 e.preventDefault();
                 alert("Please enter a valid phone number.");
@@ -291,29 +294,86 @@
             this.selectionStart = this.selectionEnd = caretPosition;
         }
     </script>
+
     <script>
-        $(document).ready(function () {
-            const preselectedCountry = "United States";
-            $.ajax({
-                url: 'https://restcountries.com/v3.1/all',
-                type: 'GET',
-                success: function (data) {
-                    $('#country').empty();
-                    $('#country').append('<option value="">Select Country</option>');
-                    $.each(data, function (key, country) {
-                        const isSelected = country.name.common === preselectedCountry ? 'selected' : '';
-                        $('#country').append(
-                            '<option value="' + country.name.common + '" ' + isSelected + '>' +
-                            country.name.common +
-                            '</option>'
-                        );
+        $(document).ready(function() {
+            // Handle Island change
+            $('#island').change(function() {
+                let id = $(this).val();
+                if (id) {
+                    $.ajax({
+                        url: "{{ url('/get-country/') }}/" + encodeURIComponent(id),
+                        type: 'GET',
+                        success: function(data) {
+                            $('select[name="country_id"]').empty().append(
+                                '<option value="">Select Country</option>');
+                            $.each(data, function(key, country) {
+                                $('select[name="country_id"]').append('<option value="' +
+                                    country.id + '">' + country.name + '</option>');
+                            });
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching countries:", xhr.responseText);
+                        }
                     });
-                },
-                error: function () {
-                    console.error("Failed to fetch countries.");
+                } else {
+                    $('select[name="country_id"]').empty().append('<option value="">Select Country</option>');
                 }
             });
-        });
 
+            // Handle Country change
+            $('#country').change(function() {
+                let id = $(this).val();
+                if (id) {
+                    $.ajax({
+                        url: "{{ url('/get-state/') }}/" + encodeURIComponent(id),
+                        type: 'GET',
+                        success: function(data) {
+                            $('select[name="state_id"]').empty().append(
+                                '<option value="">Select State</option>');
+                            $.each(data, function(key, state) {
+                                $('select[name="state_id"]').append('<option value="' +
+                                    state.id + '">' + state.name + '</option>');
+                            });
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching states:", xhr.responseText);
+                        }
+                    });
+                } else {
+                    $('select[name="state_id"]').empty().append('<option value="">Select State</option>');
+                }
+            });
+            // Handle City change
+            $('#state').change(function() {
+                let id = $(this).val();
+                if (id) {
+                    $.ajax({
+                        url: "{{ url('/get-city/') }}/" + encodeURIComponent(id),
+                        type: 'GET',
+                        success: function(data) {
+                            $('select[name="city_id"]').empty().append('<option value="">Select City</option>');
+                            $.each(data, function(key, city) {
+                                $('select[name="city_id"]').append('<option value="' +
+                                    city.id + '">' + city.name + '</option>');
+                            });
+                            if (data.length > 0) {
+                                $('input[name="postal_code"]').val(data[0].code); // Set the first city's postal code
+                            } else {
+                                $('input[name="postal_code"]').val(''); // Clear the postal code if no cities
+                            }
+                        },
+                        error: function(xhr) {
+                            console.error("Error fetching city:", xhr.responseText);
+                        }
+                    });
+                } else {
+                    $('select[name="city_id"]').empty().append('<option value="">Select City</option>');
+                    $('input[name="postal_code"]').val(''); // Clear the postal code when state is unselected
+                }
+            });
+
+
+        });
     </script>
 @endpush

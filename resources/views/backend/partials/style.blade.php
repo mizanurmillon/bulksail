@@ -32,7 +32,7 @@
 {{-- Bootstrap CDN Icon --}}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
 
-<link rel="stylesheet" type="text/css" href="{{ asset('backend/js/select.dataTables.min.css') }}">
+{{--  <link rel="stylesheet" type="text/css" href="{{ asset('backend/js/select.dataTables.min.css') }}">  --}}
 <!-- End plugin css for this page -->
 
 

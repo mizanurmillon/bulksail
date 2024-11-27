@@ -1,13 +1,9 @@
 @extends('frontend.main')
   @push('styles')
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/aos.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.carousel.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/plugins/owl.theme.default.min.cs') }}s" />
-    <link rel="stylesheet" type="text/css" href="{{ ('frotend/assets/css/plugins/magnific-popup.min.css') }}" />
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/responsive.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
   @endpush
 @section('title', 'Register')
@@ -219,6 +215,5 @@
 </main>
 @endsection
 @push('scripts')
-      <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}"></script>
       <script src="{{ asset('frontend/assets/js/tarek.js') }}"></script>
 @endpush

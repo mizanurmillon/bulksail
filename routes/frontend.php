@@ -59,3 +59,12 @@ Route::get('/get-location/{id}', [SpecialOrderController::class, 'getLocation'])
 
 //searchProducts route
 Route::get('/searchProducts', [SearchController::class, 'searchProducts'])->name('searchProducts');
+
+//get-country routes
+Route::get('/get-country/{id}', [PageController::class, 'getCountry']);
+//get-state routes
+Route::get('/get-state/{id}', [PageController::class, 'getState']);
+//get-city routes
+Route::get('/get-city/{id}', [PageController::class, 'getCity']);
+///get-postal-code/
+Route::get('/get-postal-code/{id}', [PageController::class, 'getPostalCode']);

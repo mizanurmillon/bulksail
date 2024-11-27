@@ -11,7 +11,6 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/product.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/responsive.css') }}" />
     <style>
         .sizes-container .color {
             height: 34px;

@@ -76,12 +76,6 @@
     <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
     <script>
         ClassicEditor
-        .create(document.querySelector('.ck-editor'), {
-            removePlugins: ['CKFinderUploadAdapter', 'CKFinder', 'EasyImage', 'Image', 'ImageCaption', 'ImageStyle',
-                'ImageToolbar', 'ImageUpload', 'MediaEmbed'
-            ],
-            height: '500px'
-        })
         .catch(error => {
             console.error(error);
         });

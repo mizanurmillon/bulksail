@@ -208,7 +208,7 @@
             <span class="menu-header-text">Settings</span>
         </li>
         <li
-            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') || Request::routeIs('socialLinks.*') ? 'active open' : '' }}">
+            class="menu-item {{ Request::routeIs('profile.index') || Request::routeIs('system.index') || Request::routeIs('dynamicPages.*') || Request::routeIs('socialLinks.*') || Request::routeIs('countries.*') || Request::routeIs('states.*') || Request::routeIs('cities.*') ? 'active open' : '' }}">
             <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class='menu-icon tf-icons bx bx-cog'></i>
                 <div data-i18n="Layouts">Settings</div>
@@ -232,6 +232,21 @@
                 <li class="menu-item {{ Request::routeIs('socialLinks.index') ? 'active open' : '' }}">
                     <a href="{{ route('socialLinks.index') }}" class="menu-link">
                         <div data-i18n="Notifications">Social Media</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('countries.index') ? 'active open' : '' }}">
+                    <a href="{{ route('countries.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">Country</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('states.index') ? 'active open' : '' }}">
+                    <a href="{{ route('states.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">State/Province</div>
+                    </a>
+                </li>
+                <li class="menu-item {{ Request::routeIs('cities.index') ? 'active open' : '' }}">
+                    <a href="{{ route('cities.index') }}" class="menu-link">
+                        <div data-i18n="Notifications">City</div>
                     </a>
                 </li>
             </ul>

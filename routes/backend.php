@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\AttributesController;
 use App\Http\Controllers\Backend\AttributeValueController;
 use App\Http\Controllers\Backend\BusinessController;
 use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\Backend\CityController;
 use App\Http\Controllers\Backend\CMS\HandlingFrozenGoods;
 use App\Http\Controllers\Backend\CMS\HomePageBanner;
 use App\Http\Controllers\Backend\CMS\HowDeliveryWorks;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Backend\CMS\ProductPageBanner;
 use App\Http\Controllers\Backend\CMS\SpecialOrders;
 use App\Http\Controllers\Backend\CMS\StayConnectedWithBulksail;
 use App\Http\Controllers\Backend\CMS\WhyChooseBulksail;
+use App\Http\Controllers\Backend\CountryController;
 use App\Http\Controllers\Backend\CustomerController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\FreightChargesController;
@@ -33,9 +35,13 @@ use App\Http\Controllers\Backend\Settings\SocialLinkController;
 use App\Http\Controllers\Backend\Settings\SystemController;
 use App\Http\Controllers\Backend\SpecialOrderController;
 use App\Http\Controllers\Backend\SpecialProductController;
+use App\Http\Controllers\Backend\StateController;
 use App\Http\Controllers\Backend\SubCategoryController;
 use App\Http\Controllers\Backend\SupplierController;
 use Illuminate\Support\Facades\Route;
+
+
+
 
 
 
@@ -264,3 +270,11 @@ Route::post('/stayConnectedWithBulksail/update', [StayConnectedWithBulksail::cla
 
 Route::get('/howWorksTitle', [HowWorkTitle::class, 'index'])->name('howWorksTitle');
 Route::post('/howWorksTitle/update', [HowWorkTitle::class, 'howWorksTitleUpdate'])->name('howWorksTitleUpdate');
+
+
+//Country Routes
+Route::resource('countries', CountryController::class);
+//State Routes
+Route::resource('states', StateController::class);
+//City Routes
+Route::resource('cities', CityController::class);

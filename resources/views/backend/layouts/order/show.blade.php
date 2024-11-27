@@ -188,11 +188,11 @@
                         <h4 class="card-title" style="color: rgb(11 123 247) !important">Shipping Information</h4>
                         <div class="items-center mb-4">
                             <div>
-                                <p class="p-0 m-0">Country: {{$order->country ?? 'N/A'}}</p>
-                                <p class="p-0 m-0">City: {{$order->city ?? 'N/A'}}</p>
-                                <p class="p-0 m-0">Island: {{ $order->island ?? 'N/A' }}</p>
-                                <p class="p-0 m-0">State: {{$order->state ?? 'N/A'}}</p>
-                                <p class="p-0 m-0">Address: {{$order->address ?? 'N/A'}} , {{ $order->postal_code ?? 'N/A' }}</p>
+                                <p class="p-0 m-0">Country: {{$order->country_name?->name ?? 'N/A'}}</p>
+                                <p class="p-0 m-0">City: {{$order->city_name?->name ?? 'N/A'}}</p>
+                                <p class="p-0 m-0">Island: {{ $order->location?->location_name ?? 'N/A' }}</p>
+                                <p class="p-0 m-0">State: {{$order->state_name?->name ?? 'N/A'}}</p>
+                                <p class="p-0 m-0">Address: {{$order->address ?? 'N/A'}} , {{ $order->postal_code ?? '' }}</p>
                             </div>
                         </div>
                     </div>

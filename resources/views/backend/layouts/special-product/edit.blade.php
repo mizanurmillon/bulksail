@@ -386,9 +386,13 @@
         $('.selectpicker').selectpicker();
         ClassicEditor
             .create(document.querySelector('.ck-editor1'), {
-                removePlugins: ['CKFinderUploadAdapter', 'CKFinder', 'EasyImage', 'Image', 'ImageCaption', 'ImageStyle',
-                    'ImageToolbar', 'ImageUpload', 'MediaEmbed'
-                ],
+                height: '500px'
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        ClassicEditor
+            .create(document.querySelector('.ck-editor'), {
                 height: '500px'
             })
             .catch(error => {

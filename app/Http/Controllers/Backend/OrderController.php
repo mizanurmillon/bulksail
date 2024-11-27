@@ -9,10 +9,11 @@ use App\Models\Order;
 use App\Models\OrderItem;
 
 use App\Models\OrderStatusHistory;
+use App\Models\Product;
 use App\Models\Supplier;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Http\Request;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -102,9 +103,17 @@ class OrderController extends Controller
                 OrderStatus::CANCELED => 'Order has been canceled.',
                 default => 'Status updated.',
             };
-            $order = Order::with('user')->findOrFail($id);
+            $order = Order::with('user','orderItems')->findOrFail($id);
             if (empty($order)) return response()->json(['message'=>'Order not found'],404);
             $order->status = $request->status;
+            if($request->status == OrderStatus::DELIVERED){
+                foreach ($order->orderItems as $orderItem) {
+                    $orderItem->product->quantity = $orderItem->product->quantity - $orderItem->quantity;
+                    Product::find($orderItem->product_id)->update([
+                        'quantity' => $orderItem->product->quantity,
+                    ]);
+                }
+            }
             $order->save();
 
             OrderStatusHistory::create([
@@ -149,7 +158,8 @@ class OrderController extends Controller
 
     public function show($id)
     {
-        $order = Order::with('user')->with(['payments', 'orderItems', 'orderStatusHistories','notes'])->findOrFail($id);
+        $order = Order::with('user')->with(['payments', 'orderItems', 'orderStatusHistories','notes','location','country_name','state_name','city_name'])->findOrFail($id);
+        // dd($order->country_name);
         if (empty($order)){
             abort(404);
         }

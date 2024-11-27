@@ -152,8 +152,8 @@
                     {
                         data: 'price',
                         name: 'price',
-                        orderable: true,
-                        searchable: true
+                        orderable: false,
+                        searchable: false
                     },
                     {
                         data: 'quantity',
@@ -164,14 +164,14 @@
                     {
                         data: 'stock',
                         name: 'stock',
-                        orderable: true,
+                        orderable: false,
                         searchable: false
                     },
                     {
                         data: 'status',
                         name: 'status',
-                        orderable: true,
-                        searchable: true
+                        orderable: false,
+                        searchable: false
                     },
                     {
                         data: 'action',

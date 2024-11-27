@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\Payment;
 
 use App\Http\Controllers\Controller;
+use App\Models\Locations;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatusHistory;
@@ -30,7 +31,27 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
         $CartItems = Cart::content();
-        return view('frontend.layouts.checkout.index',compact('CartItems'));
+
+        if(count($CartItems) == 0){
+            session()->flash('error', 'Cart is empty');
+            return redirect()->back();
+        }
+        foreach ($CartItems as $item) {
+
+            $product = Product::find($item->id);
+
+            if (!$product) {
+                session()->flash('error', "Product with ID {$item->id} does not exist.");
+                return redirect()->back();
+            }
+
+            if ($product->quantity < $item->qty) {
+                session()->flash('error', "Only {$product->quantity} units of product with are available.");
+                return redirect()->back();
+            }
+        }
+        $location = Locations::all();
+        return view('frontend.layouts.checkout.index',compact('CartItems','location'));
     //    return view('test',compact('CartItems'));
     }
 
@@ -42,25 +63,17 @@ class PaymentController extends Controller
     public function processPayment(Request $request): RedirectResponse
     {
         // dd($request->all());
-        /* $request->validate([
+         $request->validate([
             'name' => 'required|string|max:255',
-            'phone' => ['required', 'regex:/^(\+?\d{1,3}[-.\s]?|\d{1,4})?((\d{10})|\d{3}[-.\s]?\d{3}[-.\s]?\d{4})$/'],
+            'phone' => ['required'],
             'address' => 'required|string|max:255',
-            'island' => 'required|string|max:255',
+            'location_id' => 'required|string|max:255',
             'postal_code' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
-            'state' => 'required|string|max:255',
-            'zip' => 'required|string|max:255',
-            'country' => 'required|string|max:255',
+            'city_id' => 'required|string|max:255',
+            'state_id' => 'required|string|max:255',
+            'country_id' => 'required|string|max:255',
             'email' => 'required|email',
-        ], [
-            'phone.regex' => 'invalid phone number',
-        ]); */
-
-        $request->validate([
-            'phone' => ['required', 'regex:/^\+?[1-9]\d{1,14}$/'],
         ]);
-
         $items = Cart::content();
 
 
@@ -74,11 +87,11 @@ class PaymentController extends Controller
         $order->email = $request->email;
         $order->phone = $request->phone;
         $order->address = $request->address;
-        $order->city = $request->city;
-        $order->island = $request->island;
-        $order->state = $request->state;
+        $order->city_id = $request->city_id;
+        $order->location_id = $request->location_id;
+        $order->state_id = $request->state_id;
         $order->postal_code = $request->postal_code;
-        $order->country = $request->country;
+        $order->country_id = $request->country_id;
         $order->total_amount = Cart::total();
         $order->status = 'pending';
         $order->save();

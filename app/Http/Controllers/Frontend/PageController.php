@@ -7,12 +7,15 @@ use App\Enums\section;
 use App\Http\Controllers\Controller;
 use App\Models\AttributeValue;
 use App\Models\Category;
+use App\Models\City;
 use App\Models\CMS;
+use App\Models\Country;
 use App\Models\DynamicPage;
 use App\Models\Locations;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\State;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -286,14 +289,26 @@ class PageController extends Controller
             "success" => true,
             "message" => "Location updated successfully."
         ]);
-
     }
 
 
 
+    public function getCountry($id)
+    {
+        $data = Country::where('location_id',$id)->get();
+        return response()->json($data);
+    }
 
+    public function getState($id)
+    {
+        $data = State::where('country_id',$id)->get();
+        return response()->json($data);
+    }
 
-
-
+    public function getCity($id)
+    {
+        $data = City::where('state_id',$id)->get();
+        return response()->json($data);
+    }
 
 }

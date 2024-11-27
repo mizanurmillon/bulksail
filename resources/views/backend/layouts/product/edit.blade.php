@@ -375,20 +375,23 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/nprogress.min.js"></script>
-    {{--  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>  --}}
     <script type="text/javascript" src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js"></script>
     <script>
         $('.selectpicker').selectpicker();
         ClassicEditor
-            .create(document.querySelector('.ck-editor1'), {
-                removePlugins: ['CKFinderUploadAdapter', 'CKFinder', 'EasyImage', 'Image', 'ImageCaption', 'ImageStyle',
-                    'ImageToolbar', 'ImageUpload', 'MediaEmbed'
-                ],
-                height: '500px'
-            })
-            .catch(error => {
-                console.error(error);
-            });
+        .create(document.querySelector('.ck-editor1'), {
+            height: '500px'
+        })
+        .catch(error => {
+            console.error(error);
+        });
+        ClassicEditor
+        .create(document.querySelector('.ck-editor'), {
+            height: '500px'
+        })
+        .catch(error => {
+            console.error(error);
+        });
         $(".single-select").select2({
             theme: "classic"
         });
