@@ -358,12 +358,13 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                <button type="button" class="btn btn-primary btn-sm" id="add-attribute">Add
+                                <button type="button" class="btn btn-primary btn-sm float-end" id="add-attribute">Add
                                     Attribute</button>
 
                                 <!-- Submit Button -->
                                 <div class="mt-3">
                                     <button type="submit" class="btn btn-success">Update Product</button>
+                                    <a href="{{ route('products.index') }}" class="btn btn-danger">Cancel</a>
                                 </div>
                             </form>
                         </div>

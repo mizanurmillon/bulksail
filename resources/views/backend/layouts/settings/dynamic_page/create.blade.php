@@ -76,9 +76,12 @@
     <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
     <script>
         ClassicEditor
-        .catch(error => {
-            console.error(error);
-        });
+            .create(document.querySelector('.ck-editor'), {
+                height: '400px'
+            })
+            .catch(error => {
+                console.error(error);
+            });
         $(".single-select").select2({
             theme: "classic"
         });

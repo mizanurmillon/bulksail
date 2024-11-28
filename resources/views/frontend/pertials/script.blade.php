@@ -62,25 +62,34 @@
 
         });
         // Search Products Function
-        /*$(document).ready(function() {
+       /* $(document).ready(function() {
             $('.GettingSearchValue').on('keyup', function() {
                 var value = $(this).val();
-                $.ajax({
-                    url: "{{ route('searchProducts') }}",
-                    type: 'GET',
-                    data: {
-                        'search_value': value
-                    },
-                    success: function(data) {
-                        $('.product-search').html(data);
-                    }
-                });
+                if (value.trim() !== '') {
+                    $.ajax({
+                        url: "{{ route('searchProducts') }}",
+                        type: 'GET',
+                        data: {
+                            search_value: value
+                        },
+                        success: function(data) {
+                            $('.product-search').html(data);
+                        },
+                        error: function() {
+                            $('.product-search').html(
+                                '<div class="text-center">An error occurred while searching.</div>'
+                                );
+                        }
+                    });
+                } else {
+                    $('.product-search').html('');
+                }
             });
-        });
-        $(document).on('click', '.list-group-item', function() {
-            let selectedText = $(this).text();
-            $('.GettingSearchValue').val(selectedText);
-            $('.product-search').html('');
+            $(document).on('click', '.list-group-item', function() {
+                let selectedText = $(this).text().trim();
+                $('.GettingSearchValue').val(selectedText);
+                $('.product-search').html('');
+            });
         });*/
     </script>
     @stack('scripts')

@@ -93,7 +93,7 @@
                         <label for="firstName">First
                             Name<span>*</span></label>
                         <input type="text" id="firstName"
-                            placeholder="First Name" name="first_name" class="{{$errors->has('first_name') ? 'form-control is-invalid' : ''}}">
+                            placeholder="First Name" name="first_name" class="{{$errors->has('first_name') ? 'form-control is-invalid' : ''}}" value="{{ old('first_name') }}">
                         @error('first_name')
                         <div class="invalid-feedback d-block">{{$message}}</div>
                         @enderror
@@ -102,7 +102,7 @@
                         <label for="lastName">Last
                             Name<span>*</span></label>
                         <input type="text" id="lastName"
-                            placeholder="Last Name" name="last_name">
+                            placeholder="Last Name" name="last_name" value="{{ old('last_name') }}">
                     </div>
 
                     <!-- User Name -->
@@ -110,7 +110,7 @@
                         <label for="username">User
                             Name<span>*</span></label>
                         <input type="text" id="username"
-                            placeholder="Username" name="username" class="{{$errors->has('username') ? 'form-control is-invalid' : ''}}">
+                            placeholder="Username" name="username" class="{{$errors->has('username') ? 'form-control is-invalid' : ''}}" value="{{ old('username') }}">
                             @error('username')
                             <div class="invalid-feedback d-block">{{$message}}</div>
                             @enderror
@@ -120,7 +120,7 @@
                     <div class="tm-input-group">
                         <label for="email">Email<span>*</span></label>
                         <input type="email" id="email"
-                            placeholder="Enter your email" name="email" class="{{$errors->has('email') ? 'form-control is-invalid' : ''}}">
+                            placeholder="Enter your email" name="email" class="{{$errors->has('email') ? 'form-control is-invalid' : ''}}" value="{{ old('email') }}">
                         @error('email')
                         <div class="invalid-feedback d-block">{{$message}}</div>
                         @enderror
@@ -151,7 +151,7 @@
                         <label for="phone">Phone
                             Number<span>*</span></label>
                         <input type="text" id="phone"
-                            placeholder="(XXX) XXX-XXXX" name="phone" class="{{$errors->has('phone') ? 'form-control is-invalid' : ''}}">
+                            placeholder="(XXX) XXX-XXXX" name="phone" class="{{$errors->has('phone') ? 'form-control is-invalid' : ''}}" value="{{ old('phone') }}">
                         @error('phone')
                         <div class="invalid-feedback d-block">{{$message}}</div>
                         @enderror
@@ -162,7 +162,7 @@
                         <label
                             for="address">Address<span>*</span></label>
                         <input type="text" id="address"
-                            placeholder="Enter your address" name="address" class="{{$errors->has('address') ? 'form-control is-invalid' : ''}}">
+                            placeholder="Enter your address" name="address" class="{{$errors->has('address') ? 'form-control is-invalid' : ''}}" value="{{ old('address') }}">
                         @error('address')
                         <div class="invalid-feedback d-block">{{$message}}</div>
                         @enderror
