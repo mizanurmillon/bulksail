@@ -108,6 +108,7 @@ class ProductController extends Controller
             'category_id' => 'required',
             'subcategory_id' => 'required',
             'product_category_id' => 'required',
+            'product_subcategory_id' => 'required',
             'freight_charges' => 'required',
             'supplier_id' => 'required',
             'customer_price' => 'required|numeric',
@@ -242,6 +243,23 @@ class ProductController extends Controller
     }
     public function update(Request $request,  $id)
     {
+        $request->validate([
+            'title' => 'required|max:255|string',
+            'slug' => 'required|max:255|string',
+            'category_id' => 'required',
+            'subcategory_id' => 'required',
+            'product_category_id' => 'required',
+            'product_subcategory_id' => 'required',
+            'freight_charges' => 'required',
+            'supplier_id' => 'required',
+            'customer_price' => 'required|numeric',
+            'business_price' => 'required|numeric',
+            'quantity' => 'required|numeric',
+            'thumbnail' => 'required|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
+            'description' => 'required|string',
+            'short_description' => 'nullable|max:500|string',
+            'additional_information' => 'nullable|string',
+        ]);
         // Find the product
         $product = Product::findOrFail($id);
 
