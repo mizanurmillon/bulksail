@@ -104,7 +104,7 @@
 <!-- header area starts -->
 <div class="px-3 pt-2 pb-0 mobile-search-bar-container">
     <div class="header-search-bar d-flex">
-        <input placeholder="Search...." type="text" class="GettingSearchValue1" name="search_value">
+        <input placeholder="Search...." type="text" class="GettingSearchValue1" name="search_value" style="max-width: 382px !important;">
         {{--  <a href="#" class="search-icon" id="search-button">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
                 <path
@@ -235,9 +235,9 @@
                 </ul>
             </div>
         @else
-            <div class="header-text d-none d-lg-block ">Hi, Sign in</div>
+            {{--  <div class="header-text d-none d-lg-block ">Hi, Sign in</div>  --}}
             <div>
-                <a class="header-title" href="{{ route('login') }}">Your Account</a>
+                <a class="header-title" href="{{ route('login') }}">Hi, Sign in</a>
             </div>
         @endauth
 

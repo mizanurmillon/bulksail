@@ -448,7 +448,7 @@ main {
 }
 
 .header input {
-  max-width: 180px !important;
+  max-width: 400px !important;
 }
 
 .header .logo svg {
@@ -1528,7 +1528,7 @@ footer {
   }
 
   .header input {
-    max-width: 260px !important;
+    max-width: 400px !important;
   }
 
   .header .logo svg {
