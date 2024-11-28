@@ -433,35 +433,48 @@
     <script>
         //ajax request send for collect childcategory
         $('#category_id').change(function() {
-            var id = $(this).val();
-            $.ajax({
-                url: "{{ url('/get-sub-category/') }}/" + id,
-                type: 'get',
-                success: function(data) {
-                    $('select[name="subcategory_id"]').empty();
-                    $.each(data, function(key, data) {
-                        $('select[name="subcategory_id"]').append('<option value="' + data.id +
-                            '">' + data.name + '</option>');
-                    });
-                }
-
-            });
+            let id = $(this).val();
+            if (id) {
+                $.ajax({
+                    url: "{{ url('/get-sub-category/') }}/" + encodeURIComponent(id),
+                    type: 'GET',
+                    success: function(data) {
+                        $('select[name="subcategory_id"]').empty().append(
+                            '<option value="">Select Subcategory</option>');
+                        $.each(data, function(key, subcategory) {
+                            $('select[name="subcategory_id"]').append('<option value="' +
+                                subcategory.id + '">' + subcategory.name + '</option>');
+                        });
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching countries:", xhr.responseText);
+                    }
+                });
+            } else {
+                $('select[name="subcategory_id"]').empty().append('<option value="">Select Subcategory</option>');
+            }
         });
         $('#product_category_id').change(function() {
             var id = $(this).val();
-            $.ajax({
-                url: "{{ url('/get-product-sub-category/') }}/" + id,
-                type: 'get',
-                success: function(data) {
-                    $('select[name="product_subcategory_id"]').empty();
-                    $.each(data, function(key, data) {
-                        $('select[name="product_subcategory_id"]').append('<option value="' +
-                            data.id +
-                            '">' + data.sub_category_name + '</option>');
-                    });
-                }
+            if (id) {
+                $.ajax({
+                    url: "{{ url('/get-product-sub-category/') }}/" + id,
+                    type: 'get',
+                    success: function(data) {
+                        $('select[name="product_subcategory_id"]').empty();
+                        $.each(data, function(key, data) {
+                            $('select[name="product_subcategory_id"]').append(
+                                '<option value="' +
+                                data.id +
+                                '">' + data.sub_category_name + '</option>');
+                        });
+                    }
 
-            });
+                });
+            } else {
+                $('select[name="product_subcategory_id"]').empty().append(
+                    '<option value="">Select Product Subcategory</option>');
+            }
         });
     </script>
     <script>
