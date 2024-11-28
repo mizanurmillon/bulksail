@@ -33,6 +33,7 @@
         .dropify-wrapper .dropify-message .file-icon p {
             font-size: 25px;
         }
+
         .attribute-section {
             border: 1px solid #ddd;
             padding: 15px;
@@ -111,7 +112,9 @@
                                             class="form-control @error('product_category_id') is-invalid @enderror">
                                             <option value="">Select Product Category</option>
                                             @foreach ($product_categories as $category)
-                                                <option value="{{ $category->id }}" {{ $category->id == $product->product_category_id ? 'selected' : '' }}>{{ $category->category_name }}</option>
+                                                <option value="{{ $category->id }}"
+                                                    {{ $category->id == $product->product_category_id ? 'selected' : '' }}>
+                                                    {{ $category->category_name }}</option>
                                             @endforeach
                                         </select>
                                         @error('product_category_id')
@@ -124,7 +127,9 @@
                                         <select name="product_subcategory_id" id="product_subcategory_id"
                                             class="form-control @error('product_subcategory_id') is-invalid @enderror">
                                             @foreach ($product_subcategories as $subcategory)
-                                                <option value="{{ $subcategory->id }}" {{ $subcategory->id == $product->product_subcategory_id ? 'selected' : '' }}>{{ $subcategory->sub_category_name }}</option>
+                                                <option value="{{ $subcategory->id }}"
+                                                    {{ $subcategory->id == $product->product_subcategory_id ? 'selected' : '' }}>
+                                                    {{ $subcategory->sub_category_name }}</option>
                                             @endforeach
                                         </select>
                                         @error('subcategory_id')
@@ -379,19 +384,19 @@
     <script>
         $('.selectpicker').selectpicker();
         ClassicEditor
-        .create(document.querySelector('.ck-editor1'), {
-            height: '500px'
-        })
-        .catch(error => {
-            console.error(error);
-        });
+            .create(document.querySelector('.ck-editor1'), {
+                height: '500px'
+            })
+            .catch(error => {
+                console.error(error);
+            });
         ClassicEditor
-        .create(document.querySelector('.ck-editor'), {
-            height: '500px'
-        })
-        .catch(error => {
-            console.error(error);
-        });
+            .create(document.querySelector('.ck-editor'), {
+                height: '500px'
+            })
+            .catch(error => {
+                console.error(error);
+            });
         $(".single-select").select2({
             theme: "classic"
         });
@@ -427,34 +432,48 @@
     <script>
         //ajax request send for collect childcategory
         $('#category_id').change(function() {
-            var id = $(this).val();
-            $.ajax({
-                url: "{{ url('/get-sub-category/') }}/" + id,
-                type: 'get',
-                success: function(data) {
-                    $('select[name="subcategory_id"]').empty();
-                    $.each(data, function(key, data) {
-                        $('select[name="subcategory_id"]').append('<option value="' + data.id +
-                            '">' + data.name + '</option>');
-                    });
-                }
-
-            });
+            let id = $(this).val();
+            if (id) {
+                $.ajax({
+                    url: "{{ url('/get-sub-category/') }}/" + encodeURIComponent(id),
+                    type: 'GET',
+                    success: function(data) {
+                        $('select[name="subcategory_id"]').empty().append(
+                            '<option value="">Select Subcategory</option>');
+                        $.each(data, function(key, subcategory) {
+                            $('select[name="subcategory_id"]').append('<option value="' +
+                                subcategory.id + '">' + subcategory.name + '</option>');
+                        });
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching countries:", xhr.responseText);
+                    }
+                });
+            } else {
+                $('select[name="subcategory_id"]').empty().append('<option value="">Select Subcategory</option>');
+            }
         });
         $('#product_category_id').change(function() {
             var id = $(this).val();
-            $.ajax({
-                url: "{{ url('/get-product-sub-category/') }}/" + id,
-                type: 'get',
-                success: function(data) {
-                    $('select[name="product_subcategory_id"]').empty();
-                    $.each(data, function(key, data) {
-                        $('select[name="product_subcategory_id"]').append('<option value="' + data.id +
-                            '">' + data.sub_category_name + '</option>');
-                    });
-                }
+            if (id) {
+                $.ajax({
+                    url: "{{ url('/get-product-sub-category/') }}/" + id,
+                    type: 'get',
+                    success: function(data) {
+                        $('select[name="product_subcategory_id"]').empty();
+                        $.each(data, function(key, data) {
+                            $('select[name="product_subcategory_id"]').append(
+                                '<option value="' +
+                                data.id +
+                                '">' + data.sub_category_name + '</option>');
+                        });
+                    }
 
-            });
+                });
+            } else {
+                $('select[name="product_subcategory_id"]').empty().append(
+                    '<option value="">Select Product Subcategory</option>');
+            }
         });
     </script>
     <script>
@@ -475,10 +494,10 @@
             $('.dropify').dropify();
         })
 
-       //remove gallery image
-    $(document).on('click', '.remove-gallery-section', function() {
-        $(this).parent().remove()
-    })
+        //remove gallery image
+        $(document).on('click', '.remove-gallery-section', function() {
+            $(this).parent().remove()
+        })
     </script>
     <script>
         $(document).ready(function() {

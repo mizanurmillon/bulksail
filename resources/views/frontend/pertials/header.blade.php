@@ -264,6 +264,25 @@
         </div>
     </div>
 </div>
+<!-- home categories list start -->
+  <div class="home-categories-list">
+    @if($categories->count() > 0)
+    @foreach ($categories as $category)
+    <div>
+      <div class="title">
+        <a href="{{ route('categorywise.product', $category->id) }}">{{ $category->category_name }}</a>
+      </div>
+      <div class="items">
+        @if ($category->product_subcategories->count() > 0)
+            @foreach ($category->product_subcategories as $subCategory)
+            <a href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->sub_category_name }}</a>
+            @endforeach
+        @endif
+      </div>
+    </div>
+      @endforeach
+    @endif
+  </div>
 
 <!-- home categories container start -->
 <div class="home-categories-container">
