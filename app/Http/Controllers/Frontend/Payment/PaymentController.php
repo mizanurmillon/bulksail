@@ -31,13 +31,7 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
         $CartItems = Cart::content();
-
-        if(count($CartItems) == 0){
-            session()->flash('error', 'Cart is empty');
-            return redirect()->back();
-        }
         foreach ($CartItems as $item) {
-
             $product = Product::find($item->id);
 
             if (!$product) {
