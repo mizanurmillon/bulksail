@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
+
     public function searchProducts(Request $request)
     {
         if ($request->ajax()) {
@@ -17,7 +18,7 @@ class SearchController extends Controller
             $output = '<div class="search-results-container">';
 
             if ($products->count() > 0) {
-                $output .= '<ul class="list-group" style="display:block; position:relative; z-index:1;">';
+                $output .= '<ul class="list-group" style="display:block; position:absolute; z-index:1;">';
                 foreach ($products as $product) {
                     $output .= '<li class="list-group-item text-center" data-id="' . $product->id . '">';
                     $output .= '<a class="text-dark" href="' . route('productDetails', $product->slug) . '">';
@@ -26,7 +27,7 @@ class SearchController extends Controller
                 }
                 $output .= '</ul>';
             } else {
-                $output .= '<ul class="list-group" style="display:block; position:relative; z-index:1;">';
+                $output .= '<ul class="list-group" style="display:block; position:absolute; z-index:1;">';
                 $output .= '<li class="list-group-item text-center">No Result Found</li>';
                 $output .= '</ul>';
             }
@@ -37,4 +38,6 @@ class SearchController extends Controller
 
         return response()->json(['error' => 'Invalid request'], 400);
     }
+
+
 }
