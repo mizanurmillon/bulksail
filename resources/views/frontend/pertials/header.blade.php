@@ -104,14 +104,14 @@
 <!-- header area starts -->
 <div class="px-3 pt-2 pb-0 mobile-search-bar-container">
     <div class="header-search-bar d-flex">
-        <input placeholder="Search...." type="text" class="GettingSearchValue" name="search_value">
-        <a href="javascript:void(0)" class="search-icon" id="search-button">
+        <input placeholder="Search...." type="text" class="GettingSearchValue1" name="search_value">
+        {{--  <a href="#" class="search-icon" id="search-button">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
                 <path
                     d="M14.5 15L19 19.5M16 10.5C16 13.8137 13.3137 16.5 10 16.5C6.68629 16.5 4 13.8137 4 10.5C4 7.18629 6.68629 4.5 10 4.5C13.3137 4.5 16 7.18629 16 10.5Z"
                     stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-        </a>
+        </a>  --}}
 
     </div>
 </div>
@@ -198,16 +198,18 @@
         </div>
     </div>
     <div class="header-search-bar">
-        <input placeholder="Search...." type="text" class="GettingSearchValue" name="search_value">
-        <a href="javascript:void(0)" class="search-icon" id="search-button">
+        <input placeholder="Search...." type="text" class="GettingSearchValue1" value=""
+            name="search_value">
+        {{--  <a href="javascript:void(0)" class="search-icon" id="search-button1">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
                 fill="none">
                 <path
                     d="M14.5 15L19 19.5M16 10.5C16 13.8137 13.3137 16.5 10 16.5C6.68629 16.5 4 13.8137 4 10.5C4 7.18629 6.68629 4.5 10 4.5C13.3137 4.5 16 7.18629 16 10.5Z"
                     stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-        </a>
+        </a>  --}}
     </div>
+
 
     {{--  <select class="nice-select ">
         <option value="1">English</option>
@@ -259,30 +261,31 @@
 
 <div class="container ">
     <div class="col-lg-6 m-auto">
-        <div class="product-search">
+        <div class="product-search position-relative">
 
         </div>
     </div>
 </div>
 <!-- home categories list start -->
-  <div class="home-categories-list">
-    @if($categories->count() > 0)
-    @foreach ($categories as $category)
-    <div>
-      <div class="title">
-        <a href="{{ route('categorywise.product', $category->id) }}">{{ $category->category_name }}</a>
-      </div>
-      <div class="items">
-        @if ($category->product_subcategories->count() > 0)
-            @foreach ($category->product_subcategories as $subCategory)
-            <a href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->sub_category_name }}</a>
-            @endforeach
-        @endif
-      </div>
-    </div>
-      @endforeach
+<div class="home-categories-list">
+    @if ($categories->count() > 0)
+        @foreach ($categories as $category)
+            <div>
+                <div class="title">
+                    <a href="{{ route('categorywise.product', $category->id) }}">{{ $category->category_name }}</a>
+                </div>
+                <div class="items">
+                    @if ($category->product_subcategories->count() > 0)
+                        @foreach ($category->product_subcategories as $subCategory)
+                            <a
+                                href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->sub_category_name }}</a>
+                        @endforeach
+                    @endif
+                </div>
+            </div>
+        @endforeach
     @endif
-  </div>
+</div>
 
 <!-- home categories container start -->
 <div class="home-categories-container">
@@ -354,4 +357,3 @@
     </span>
     <a href="{{ route('pickupLocations') }}">Pickup Instruction & Locations</a>
 </div>
-

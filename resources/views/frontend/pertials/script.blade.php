@@ -62,10 +62,17 @@
 
         });
         // Search Products Function
-       /* $(document).ready(function() {
-            $('.GettingSearchValue').on('keyup', function() {
-                var value = $(this).val();
-                if (value.trim() !== '') {
+        $(document).ready(function() {
+            $('.GettingSearchValue1').on('keyup', function() {
+                searchProducts(this)
+            });
+            $('#search-button1').on('click', function() {
+                searchProducts($('.GettingSearchValue1'));
+
+            });
+            function searchProducts(input) {
+                const value = $(input).val().trim();
+                if (value !== '') {
                     $.ajax({
                         url: "{{ route('searchProducts') }}",
                         type: 'GET',
@@ -78,18 +85,19 @@
                         error: function() {
                             $('.product-search').html(
                                 '<div class="text-center">An error occurred while searching.</div>'
-                                );
+                            );
                         }
                     });
                 } else {
                     $('.product-search').html('');
                 }
-            });
+            }
             $(document).on('click', '.list-group-item', function() {
                 let selectedText = $(this).text().trim();
-                $('.GettingSearchValue').val(selectedText);
+                $('.GettingSearchValue1').val(selectedText);
                 $('.product-search').html('');
             });
-        });*/
+        });
+
     </script>
     @stack('scripts')
