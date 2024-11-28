@@ -22,7 +22,11 @@
         <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
           <img src="{{ asset($slider->image ?? '') }}" class="d-block w-100" alt="banner">
           <div class="banner-section-btn">
+            @auth
+            @else
             <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+            @endauth
+
           </div>
         </div>
 

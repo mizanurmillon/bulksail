@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-     public function searchProducts(Request $request)
+    public function searchProducts(Request $request)
     {
         if ($request->ajax()) {
             $query = $request->get('search_value');
