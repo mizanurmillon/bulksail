@@ -6,11 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Laravel\Scout\Searchable;
 
 class Product extends Model
 {
-    use Searchable;
     protected $fillable = [
         'type',
         'category_id',
