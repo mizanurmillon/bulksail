@@ -10,7 +10,6 @@
         "barryvdh/laravel-dompdf": "^3.0",
         "intervention/image": "^3.9",
         "laravel/framework": "^11.9",
-        "laravel/scout": "^10.11",
         "laravel/tinker": "^2.9",
         "livewire/livewire": "^3.5",
         "php-flasher/flasher-laravel": "^2.1",
