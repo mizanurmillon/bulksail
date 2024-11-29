@@ -56,7 +56,7 @@
                                             @endforeach
                                         </div>
 
-                                    <a href="./products.html" class="common-btn d-flex mx-auto">Browse Products</a>
+                                    <a href="{{ route('products') }}" class="common-btn d-flex mx-auto">Browse Products</a>
                                     <p class="abosulte-text">Step 1</p>
                                 </div>
                             </div>
@@ -90,7 +90,12 @@
                                         </div>
                                         @endforeach
                                     </div>
-                                    <a href="./sign-up.html" class="common-btn d-flex mx-auto">Create Account</a>
+                                    @auth
+                                    <a href="{{ auth()->check() ? (auth()->user()->role === 'admin' ? route('dashboard') : route('profile')) : route('profile') }}" class="common-btn d-flex mx-auto">{{ auth()->user()->role === 'admin' ? 'Dashboard' : 'Profile' }}</a>
+                                    @else
+                                    <a href="{{ route('register') }}" class="common-btn d-flex mx-auto">Create Account</a>
+                                    @endauth
+
                                     <p class="abosulte-text">Step 2</p>
                                 </div>
                             </div>
@@ -124,7 +129,7 @@
                                         </div>
                                         @endforeach
                                     </div>
-                                    <a href="./delivery-schedule.html" class="common-btn d-flex mx-auto">Delivery
+                                    <a href="{{ route('deliveryDetails') }}" class="common-btn d-flex mx-auto">Delivery
                                         Schedule</a>
                                     <p class="abosulte-text">Step 3</p>
                                 </div>
@@ -159,7 +164,7 @@
                                         </div>
                                         @endforeach
                                     </div>
-                                    <a href="./pickup-locations.html" class="common-btn d-flex mx-auto">Pickup Instruction
+                                    <a href="{{ route('pickupLocations') }}" class="common-btn d-flex mx-auto">Pickup Instruction
                                         & Locations</a>
                                     <p class="abosulte-text">Step 4</p>
                                 </div>

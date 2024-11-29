@@ -55,12 +55,6 @@
             <!-- Custom Pagination -->
             <div class="pagination-wrapper">
                 <a class="prev-page-btn" href="#" id="prevPage">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
-                        <path d="M8.75755 4.94165L3.69922 9.99998L8.75755 15.0583" stroke="#575757" stroke-width="1.5"
-                            stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M17.8668 10H3.8418" stroke="#575757" stroke-width="1.5" stroke-miterlimit="10"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
                     <span>Previous</span>
                 </a>
                 <div class="pagination-container" id="customPagination">
@@ -68,13 +62,6 @@
                 </div>
                 <a class="next-page-btn" href="#" id="nextPage">
                     <span>Next</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
-                        <path d=" ```blade
-M12.8086 4.94165L17.8669 9.99998L12.8086 15.0583" stroke="#575757" stroke-width="1.5"
-                            stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M3.69922 10H17.7242" stroke="#575757" stroke-width="1.5" stroke-miterlimit="10"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
                 </a>
             </div>
         </div>

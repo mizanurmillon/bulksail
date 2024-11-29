@@ -93,11 +93,8 @@
 @push('script')
     <script src="{{ asset('backend/js/datatables/jquery-3.7.0.js') }}"></script>
     <script src="{{ asset('backend/js/datatables/data-tables.min.js') }}"></script>
-    <script src="{{ asset('backend/js/datatables/datatables.bootstrap5.min.js') }}"></script>
-    <script src="{{ asset('backend/js/datatables/buttons.bootstrap5.min.js') }}"></script>
     <script src="{{ asset('backend/js/datatables/jszip.min.js') }}"></script>
     <script src="{{ asset('backend/js/datatables/pdfmake.min.js') }}"></script>
-    <script src="{{ asset('backend/js/datatables/buttons.html5.min.js') }}"></script>
     <script src="{{ asset('backend/js/datatables/buttons.print.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.0/dist/sweetalert2.all.min.js"></script>
     <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>

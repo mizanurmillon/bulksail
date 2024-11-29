@@ -4,7 +4,6 @@
 
 @push('style')
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/css/dropify.css" type="text/css">
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.0/ckeditor5.css">
     <style>
         .ck-editor__editable_inline {
             min-height: 150px;
@@ -129,7 +128,7 @@
                         <div class="form-group">
                             <label for="address">Address</label>
                             <textarea  class="form-control @error('address') is-invalid @enderror" name="address" required
-                                placeholder="Enter Address here" id="address">{{ old('address', $setting->address ?? '') }}</textarea>
+                                placeholder="Enter Address here" id="address" rows="4">{{ old('address', $setting->address ?? '') }}</textarea>
                             @error('address')
                                 <div id="address-error" class="text-danger">{{ $message }}</div>
                             @enderror
@@ -138,7 +137,7 @@
                         <div class="form-group">
                             <label for="description">Description</label>
                             <textarea class="form-control @error('description') is-invalid @enderror" name="description"
-                                required placeholder="Enter Description here" id="description">{{ old('description', $setting->description ?? '') }}</textarea>
+                                required placeholder="Enter Description here" id="description" rows="4">{{ old('description', $setting->description ?? '') }}</textarea>
                             @error('description')
                                 <div id="description-error" class="text-danger">{{ $message }}</div>
                             @enderror
@@ -314,29 +313,8 @@
 
     {{-- Dropify script --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Dropify/0.2.2/js/dropify.min.js"></script>
-
-    {{-- CKEditor script --}}
-    <script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
-
     <script>
         // Initialize Dropify
         $('.dropify').dropify();
-
-        // Initialize CKEditor for the description field
-        // ClassicEditor
-        //     .create(document.querySelector('#description'),{
-        //         height: '500px',
-        //     })
-        //     .catch(error => {
-        //         console.error(error);
-        //     });
-
-        // ClassicEditor
-        //     .create(document.querySelector('#address'),{
-        //         height: '500px',
-        //     })
-        //     .catch(error => {
-        //         console.error(error);
-        //     });
     </script>
 @endpush
