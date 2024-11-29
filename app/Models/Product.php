@@ -11,6 +11,7 @@ class Product extends Model
 {
     protected $fillable = [
         'type',
+        'country_of_origin',
         'category_id',
         'subcategory_id',
         'freight_charge_id',
@@ -132,7 +133,7 @@ class Product extends Model
     {
         $freightCharge = $this->getFreightCharge('USVI');
 
-        if ($this->origin != 'USA') {
+        if ($this->country_of_origin != 'In USA') {
             $dutyAmount = $productPrice * 0.06;
             return $productPrice + $freightCharge + $dutyAmount;
         } else {

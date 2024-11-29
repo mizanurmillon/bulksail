@@ -122,6 +122,7 @@ class SpecialProductController extends Controller
             'description' => 'required|string',
             'short_description' => 'nullable|max:500|string',
             'additional_information' => 'nullable|string',
+            'country_of_origin' => 'required',
         ]);
         try {
             if ($request->hasFile('thumbnail') && $request->file('thumbnail')->isValid()) {
@@ -130,6 +131,7 @@ class SpecialProductController extends Controller
                 $thumbnail_path = 'backend/images/placeholder/image_placeholder.png';
             }
             $product = Product::create([
+                'country_of_origin' => $request->country_of_origin,
                 'type' => $request->special_order,
                 'title' => $request->title,
                 'slug' => $request->slug,
@@ -262,10 +264,11 @@ class SpecialProductController extends Controller
             'customer_price' => 'required|numeric',
             'business_price' => 'required|numeric',
             'quantity' => 'required|numeric',
-            'thumbnail' => 'required|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
+            'thumbnail' => 'nullable|image|max:2048|mimes:jpeg,png,jpg,gif,svg',
             'description' => 'required|string',
             'short_description' => 'nullable|max:500|string',
             'additional_information' => 'nullable|string',
+            'country_of_origin' => 'required',
         ]);
         // Find the product
         $product = Product::where('type', 'special')->findOrFail($id);
@@ -285,6 +288,8 @@ class SpecialProductController extends Controller
         DB::transaction(function () use ($request, $product, $thumbnail_path) {
             // Update basic product details
             $product->update([
+                'country_of_origin' => $request->country_of_origin,
+                'type' => $request->special_order,
                 'title' => $request->title,
                 'slug' => $request->slug,
                 'category_id' => $request->category_id,
