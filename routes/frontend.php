@@ -58,7 +58,8 @@ Route::post('/special-orders/store', [SpecialOrderController::class,'store'])->n
 Route::get('/get-location/{id}', [SpecialOrderController::class, 'getLocation']);
 
 //searchProducts route
-Route::get('/searchProducts', [SearchController::class, 'searchProducts'])->name('searchProducts');
+Route::get('/product-list', [SearchController::class, 'productList'])->name('product-list');
+Route::post('/search', [SearchController::class, 'search'])->name('search');
 
 //get-country routes
 Route::get('/get-country/{id}', [PageController::class, 'getCountry']);

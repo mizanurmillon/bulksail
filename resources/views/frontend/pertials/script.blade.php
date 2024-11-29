@@ -5,6 +5,7 @@
     <!-- Bootstrap JS (include Popper.js as well) -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
 
     <script>
         $(document).ready(function() {
@@ -61,43 +62,23 @@
             });
 
         });
-        // Search Products Function
-        $(document).ready(function() {
-            $('.GettingSearchValue1').on('keyup', function() {
-                searchProducts(this)
-            });
-            $('#search-button1').on('click', function() {
-                searchProducts($('.GettingSearchValue1'));
 
-            });
-            function searchProducts(input) {
-                const value = $(input).val().trim();
-                if (value !== '') {
-                    $.ajax({
-                        url: "{{ route('searchProducts') }}",
-                        type: 'GET',
-                        data: {
-                            search_value: value
-                        },
-                        success: function(data) {
-                            $('.product-search').html(data);
-                        },
-                        error: function() {
-                            $('.product-search').html(
-                                '<div class="text-center">An error occurred while searching.</div>'
-                            );
-                        }
-                    });
-                } else {
-                    $('.product-search').html('');
-                }
-            }
-            $(document).on('click', '.list-group-item', function() {
-                let selectedText = $(this).text().trim();
-                $('.GettingSearchValue1').val(selectedText);
-                $('.product-search').html('');
-            });
-        });
 
     </script>
+    <script>
+
+        var availableTags = [];
+        $.ajax({
+            url: "{{ route('product-list') }}",
+            type: 'GET',
+            success: function(response) {
+                startAutoComplete(response)
+            },
+        })
+        function startAutoComplete(availableTags) {
+            $( ".product_search" ).autocomplete({
+                source: availableTags
+            });
+        }
+        </script>
     @stack('scripts')
