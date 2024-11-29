@@ -263,13 +263,6 @@
     </div>
 </header>
 
-{{--  <div class="container ">
-    <div class="col-lg-6 m-auto">
-        <div class="product-search position-relative">
-
-        </div>
-    </div>
-</div>  --}}
 <!-- home categories list start -->
 <div class="home-categories-list">
     @if ($categories->count() > 0)
