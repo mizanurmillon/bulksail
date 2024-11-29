@@ -209,12 +209,11 @@
             </svg>
         </a>  --}}
     </div>
+    <select class="nice-select" onchange="langChange(this)">
 
-
-    {{--  <select class="nice-select ">
-        <option value="1">English</option>
-        <option value="4">Spanish</option>
-      </select>  --}}
+        <option @if(app()->getLocale() !== 'es') selected @endif value="en">English</option>
+        <option @if(app()->getLocale() === 'es') selected @endif value="es">Spanish</option>
+    </select>
     <div>
         @auth
             <div class="dropdown">
@@ -357,3 +356,39 @@
     </span>
     <a href="{{ route('pickupLocations') }}">Pickup Instruction & Locations</a>
 </div>
+
+<script>
+    function langChange(e){
+        var url = '{{ route('setLocale', ':code') }}';
+        $.ajax({
+            type: "POST",
+            url: url.replace(':code', e.value),
+            data: {
+                "_token": "{{ csrf_token() }}",
+            },
+            success: function (resp) {
+               //handle success
+            },
+            error: function (error) {
+               //handle error
+            }
+        })
+
+        if(e.value === 'es'){
+            doGTranslate('en|es');
+            doGTranslate('en|es');
+        }else {
+            doGTranslate('es|en');
+            doGTranslate('es|en');
+        }
+        return false;
+    }
+
+  {{--document.addEventListener('DOMContentLoaded',function (){--}}
+  {{--    @if(app()->getLocale() === 'es')--}}
+  {{--        doGTranslate('en|es');--}}
+  {{--    @else--}}
+  {{--        doGTranslate('es|en');--}}
+  {{--    @endif--}}
+  {{--})--}}
+</script>

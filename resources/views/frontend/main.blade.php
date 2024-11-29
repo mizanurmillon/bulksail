@@ -9,19 +9,14 @@
 
     <!-- ==== All Css Links ==== -->
     @include('frontend.pertials.style')
-
 </head>
 
-<body>
-
+<body class="top-0">
     @include('frontend.pertials.header')
-
     @yield('content')
-
     <!-- footer area starts -->
     @include('frontend.pertials.footer')
     <!-- footer area ends -->
-
     <!-- Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -44,10 +39,9 @@
             </div>
         </div>
     </div>
-
+    <div id="google_translate_element2"></div>
     <!-- ==== All Js Links ==== -->
     @include('frontend.pertials.script')
-
 </body>
 
 </html>
