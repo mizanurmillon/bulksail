@@ -145,7 +145,7 @@ class Product extends Model
         return $productPrice + $freightCharge;
     }
 
-    // Get Freight Charge for given destination and size
+
     private function getFreightCharge($destination)
     {
         $freightCharge = FreightCharge::where('size_category', $this->size)
