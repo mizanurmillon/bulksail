@@ -107,8 +107,8 @@
                                                 class="text-danger">*</span></span></label>
                                         <select name="country_of_origin" id="country_of_origin"
                                             class="form-control @error('country_of_origin') is-invalid @enderror">
-                                            <option value="In USA">In USA</option>
-                                            <option value="Outside of USA">Outside of USA</option>
+                                            <option value="in_usa">In USA</option>
+                                            <option value="out_usa">Outside of USA</option>
                                         </select>
                                         @error('country_of_origin')
                                             <div class="invalid-feedback">{{ $message }}</div>
