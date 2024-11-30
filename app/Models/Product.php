@@ -105,7 +105,7 @@ class Product extends Model
                 return $this->calculateStMaartenPrice($productPrice, $destination);
 
             default:
-                return $productPrice ;
+                return $productPrice;
         }
     }
 
@@ -153,7 +153,7 @@ class Product extends Model
             ->value('charge');
 
         if (is_null($freightCharge)) {
-            throw new \Exception("Freight charge not available for destination: $destination and size: $this->size");
+            return $freightCharge ? $freightCharge : null;
         }
 
         return $freightCharge;
