@@ -115,7 +115,7 @@
 
                     @foreach (auth()->user()->notifications as $notification)
                         <li class="{{ $notification->read_at ? 'read' : 'unread' }}" data-notification-id="{{ $notification->id }}">
-                            <a class="dropdown-item" href="javascript:void(0);">
+                            <a class="dropdown-item" href="{{ route('business.show',$notification->data['user_id']) }}">
                                 <div class="d-flex">
                                     <div class="flex-shrink-0 me-3">
                                         <div class="avatar avatar-online">
