@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Helpers\Helper;
-use App\Http\Controllers\Controller;
-use App\Mail\BusinessAccountMail;
-use App\Models\BusinessUser;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
-use Illuminate\Http\RedirectResponse;
+use App\Helpers\Helper;
+use Illuminate\View\View;
+use App\Models\BusinessUser;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules;
+use App\Mail\BusinessAccountMail;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Validation\Rules;
-use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Auth\Events\Registered;
+use App\Notifications\BusinessAccountRegistrationNotification;
 
 class RegisteredUserController extends Controller
 {
@@ -33,30 +34,35 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        // dd($request->all());
+        // Validate the request data
         $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:255', 'unique:'.User::class],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'username' => ['required', 'string', 'max:255', 'unique:' . User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'terms' => ['accepted'],
             'accountType' => ['required'],
             'island' => ['required'],
         ]);
 
+        // Handle file upload for trade license
         if ($request->hasFile('trade_license') && $request->file('trade_license')->isValid()) {
             $trade_license = Helper::fileUpload($request->file('trade_license'), 'user/trade_license', getFileName($request->file('trade_license')));
         } else {
             $trade_license = null;
         }
-        if($request->accountType == 'business') {
+
+        // Determine role and status based on account type
+        if ($request->accountType == 'business') {
             $role = 'business';
             $status = 'inactive';
-        }else{
+        } else {
             $role = 'user';
             $status = 'active';
         }
+
+        // Create user
         $user = User::create([
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
@@ -71,23 +77,34 @@ class RegisteredUserController extends Controller
             'role' => $role
         ]);
 
+        // Create the business user
         $businessUser = BusinessUser::create([
             'user_id' => $user->id,
             'business_name' => $request->business_name,
             'trade_license' => $trade_license
         ]);
-        $admin = User::where('role', 'admin')->get();
-        event(new Registered($user));
+
+        // Notify the user if it's a business account
         if ($request->accountType == 'business') {
-            $admin->each(function ($admin) use ($businessUser) {
-                Mail::to($admin->email)->send(new BusinessAccountMail($businessUser));
-            });
-            // Mail::to($admin->email)->send(new BusinessAccountMail($businessUser));
-            flash()->success('Registration Successfully Please wait for admin approval');
+            // Send the notification to the user
+            $user->notify(new BusinessAccountRegistrationNotification($user, 'Your business account has been successfully registered. Please wait for admin approval.'));
+
+            // Optionally, notify the admins as well
+            $adminUsers = User::where('role', 'admin')->get();
+            foreach ($adminUsers as $admin) {
+                Mail::to($admin->email)->send(new BusinessAccountMail($user));
+            }
+            // Send email verification for business accounts
+            $user->sendEmailVerificationNotification();
+
+            // Flash message and redirect
+            flash()->success('Registration successful. Please wait for admin approval.');
             return redirect(route('login', absolute: false));
         }
+
+        // Login the user and redirect if not a business account
         Auth::login($user);
-        flash()->success('Registration Successfully');
+        flash()->success('Registration successful.');
         return redirect(route('home', absolute: false));
     }
 }

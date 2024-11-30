@@ -8,6 +8,8 @@ use App\Models\Locations;
 use App\Models\ProductCategory;
 use App\Models\SocialLink;
 use App\Models\SystemSetting;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 

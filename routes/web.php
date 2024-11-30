@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Frontend\ProfileController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Route;
+
 
 require __DIR__.'/backend.php';
 require __DIR__.'/frontend.php';
@@ -35,3 +37,5 @@ Route::post('/set-locale/{locale}', function ($locale) {
     return response()->noContent();
 
 })->name('setLocale');
+
+// Route::get('/notify',[DashboardController::class, 'notify'])->name('notify');
