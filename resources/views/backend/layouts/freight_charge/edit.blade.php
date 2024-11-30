@@ -32,13 +32,12 @@
                                 @enderror
                             </div>
                             <div class="form-group mb-3">
-                                <label for="destination" class="form-lable">Destination<span class="text-danger">*</span></span></label>
+                                <label for="destination" class="form-lable">Destination<span class="text-danger">*</span></label>
                                 <select name="destination" class="form-control @error('destination') is-invalid @enderror" id="destination">
-                                    @if($locations->count() > 0)
-                                    @foreach($locations as $location)
-                                    <option value="{{ $location->location_name }}" @if($freightCharge->destination == $location->location_name) selected @endif>{{ $location->location_name }}</option>
-                                    @endforeach
-                                    @endif
+                                    <option value="">Select Destination</option>
+                                    <option value="BVI">BVI</option>
+                                    <option value="USVI">USVI</option>
+                                    <option value="St. Maarten">St. Maarten</option>
                                 </select>
                                 @error('size_category')
                                     <div class="invalid-feedback">{{ $message }}</div>

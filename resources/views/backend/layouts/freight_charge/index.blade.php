@@ -59,11 +59,9 @@
                                 <label for="destination" class="form-lable">Destination<span class="text-danger">*</span></span></label>
                                 <select name="destination" class="form-control @error('destination') is-invalid @enderror" id="destination">
                                     <option value="">Select Destination</option>
-                                    @if($locations->count() > 0)
-                                    @foreach ($locations as $location)
-                                    <option value="{{ $location->location_name }}">{{ $location->location_name }}</option>
-                                    @endforeach
-                                    @endif
+                                    <option value="BVI">BVI</option>
+                                    <option value="USVI">USVI</option>
+                                    <option value="St. Maarten">St. Maarten</option>
                                 </select>
                                 @error('size_category')
                                     <div class="invalid-feedback">{{ $message }}</div>

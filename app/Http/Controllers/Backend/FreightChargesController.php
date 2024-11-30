@@ -49,7 +49,7 @@ class FreightChargesController extends Controller
     {
         $request->validate([
             'size_category' => 'required',
-            'destination' => 'required',
+            'destination' => 'required|in:BVI,USVI,St. Maarten',
             'charge' => 'required|numeric'
         ]);
         try {
@@ -95,7 +95,7 @@ class FreightChargesController extends Controller
     {
         $request->validate([
             'size_category' => 'required',
-            'destination' => 'required',
+            'destination' => 'required|in:BVI,USVI,St. Maarten',
             'charge' => 'required|numeric'
         ]);
         try {

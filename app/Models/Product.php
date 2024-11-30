@@ -115,12 +115,10 @@ class Product extends Model
     private function calculateBVIPrice($productPrice, $destination): float
     {
         $freightCharge = $this->getFreightCharge($destination);
-        $insurance = $productPrice * 0.01;
+        $insurance = ($productPrice * 0.01);
         $totalDutyBase = $productPrice + $freightCharge + $insurance;
-
         $dutyRate = $this->getDutyRate() / 100;
         $dutyAmount = $totalDutyBase * $dutyRate;
-
         $wharfageCharge = $productPrice * 0.02;
 
         // Final price calculation for BVI
@@ -150,14 +148,12 @@ class Product extends Model
 
     private function getFreightCharge($destination)
     {
-        $freightCharge = FreightCharge::where('size_category', $this->size)
+        $freightCharge = FreightCharge::where('id', $this->freight_charge_id)
             ->where('destination', $destination)
             ->value('charge');
-
         if (is_null($freightCharge)) {
-            return $freightCharge ? $freightCharge : null;
+            return null;
         }
-
         return $freightCharge;
     }
 
