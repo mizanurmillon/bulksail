@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class FreightCharge extends Model
 {
     protected $fillable = [
-        'destination',
-        'size_category',
-        'charge',
+        'usvi_charge', 'bvi_charge', 'st_maarten', 'size_category'
     ];
 }

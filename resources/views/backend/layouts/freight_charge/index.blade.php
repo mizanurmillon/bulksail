@@ -20,8 +20,9 @@
                                 <tr>
                                     <th>Sl</th>
                                     <th>Size Category</th>
-                                    <th>Destination</th>
-                                    <th>Rate</th>
+                                    <th>BVI Charge</th>
+                                    <th>USVI Charge</th>
+                                    <th>St. Maarten</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -41,7 +42,7 @@
                         <form action="{{ route('freightCharges.store') }}" method="POST" class="mt-4">
                             @csrf
                             <div class="form-group mb-3">
-                                <label for="size_category" class="form-lable">Size Category <span class="text-danger">*</span></span></label>
+                                <label for="size_category" class="form-lable">Size Category <span class="text-danger">*</span></label>
                                 <select name="size_category" class="form-control @error('size_category') is-invalid @enderror" id="size_category">
                                     <option value="">Select Size Category</option>
                                     <option value="Small">Small</option>
@@ -56,22 +57,24 @@
                                 @enderror
                             </div>
                             <div class="form-group mb-3">
-                                <label for="destination" class="form-lable">Destination<span class="text-danger">*</span></span></label>
-                                <select name="destination" class="form-control @error('destination') is-invalid @enderror" id="destination">
-                                    <option value="">Select Destination</option>
-                                    <option value="BVI">BVI</option>
-                                    <option value="USVI">USVI</option>
-                                    <option value="St. Maarten">St. Maarten</option>
-                                </select>
-                                @error('size_category')
+                                <label for="bvi_charge" class="form-lable">BVI Freight Charge && Rate<span class="text-danger">*</span></label>
+                                <input type="text" id="bvi_charge" name="bvi_charge" class="form-control @error('bvi_charge') is-invalid @enderror">
+                                @error('bvi_charge')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="form-group mb-3">
-                                <label for="charge" class="form-lable">Freight Charge && Rate<span class="text-danger">*</span></span></label>
-                                <input type="text" id="charge" name="charge" class="form-control @error('charge') is-invalid @enderror">
-                                @error('charge')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                <label for="usvi_charge" class="form-lable">USVI Freight Charge && Rate<span class="text-danger">*</span></label>
+                                <input type="text" id="usvi_charge" name="usvi_charge" class="form-control @error('usvi_charge') is-invalid @enderror">
+                                @error('usvi_charge')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="st_maarten" class="form-lable">St. Maarten Freight Charge && Rate<span class="text-danger">*</span></label>
+                                <input type="text" id="st_maarten" name="st_maarten" class="form-control @error('st_maarten') is-invalid @enderror">
+                                @error('st_maarten')
+                                <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="mb-3">
@@ -145,14 +148,20 @@
                         searchable: true
                     },
                     {
-                        data: 'destination',
-                        name: 'destination',
+                        data: 'bvi_charge',
+                        name: 'bvi_charge',
                         orderable: true,
                         searchable: true
                     },
                     {
-                        data: 'charge',
-                        name: 'charge',
+                        data: 'usvi_charge',
+                        name: 'usvi_charge',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'st_maarten',
+                        name: 'st_maarten',
                         orderable: true,
                         searchable: true
                     },

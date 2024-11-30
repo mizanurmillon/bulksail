@@ -19,9 +19,15 @@ class FreightChargesController extends Controller
             $data = FreightCharge::latest();
             return DataTables::of($data)
              ->addIndexColumn()
-             ->editColumn('charge', function ($data) {
-                return '$'.$data->charge;
+             ->editColumn('bvi_charge', function ($data) {
+                return '$'.number_format($data->bvi_charge, 2);
              })
+            ->editColumn('st_maarten', function ($data) {
+                return '$'.number_format($data->st_maarten, 2);
+            })
+            ->editColumn('usvi_charge', function ($data) {
+                return '$'.number_format($data->usvi_charge, 2);
+            })
             ->addColumn('action', function ($data) {
                 return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                     <a href="' . route('freightCharges.edit', $data->id) . '" type="button" class="btn btn-primary text-white" title="Edit"><i class="bx bx-pencil"></i></a>
@@ -30,8 +36,7 @@ class FreightChargesController extends Controller
             ->rawColumns(['action'])
             ->make(true);
         }
-        $locations = Locations::all();
-        return view('backend.layouts.freight_charge.index', compact('locations'));
+        return view('backend.layouts.freight_charge.index');
     }
 
     /**
@@ -48,15 +53,17 @@ class FreightChargesController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'size_category' => 'required',
-            'destination' => 'required|in:BVI,USVI,St. Maarten',
-            'charge' => 'required|numeric'
+            'size_category' => 'required|string|unique:freight_charges,size_category',
+            'usvi_charge' => 'required|numeric',
+            'bvi_charge' => 'required|numeric',
+            'st_maarten' => 'required|numeric',
         ]);
         try {
             FreightCharge::create([
                 'size_category' => $request->size_category,
-                'destination' => $request->destination,
-                'charge' => $request->charge
+                'usvi_charge' => $request->usvi_charge,
+                'bvi_charge' => $request->bvi_charge,
+                'st_maarten' => $request->st_maarten,
             ]);
             flash()->success('freight charge created successfully');
             return redirect()->back();
@@ -94,15 +101,17 @@ class FreightChargesController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'size_category' => 'required',
-            'destination' => 'required|in:BVI,USVI,St. Maarten',
-            'charge' => 'required|numeric'
+            'size_category' => 'required|string|unique:freight_charges,size_category,' . $id,
+            'usvi_charge' => 'required|numeric',
+            'bvi_charge' => 'required|numeric',
+            'st_maarten' => 'required|numeric',
         ]);
         try {
             FreightCharge::find($id)->update([
                 'size_category' => $request->size_category,
-                'destination' => $request->destination,
-                'charge' => $request->charge
+                'usvi_charge' => $request->usvi_charge,
+                'bvi_charge' => $request->bvi_charge,
+                'st_maarten' => $request->st_maarten,
             ]);
             flash()->success('freight charge updated successfully');
             return redirect()->route('freightCharges.index');
@@ -131,3 +140,5 @@ class FreightChargesController extends Controller
         }
     }
 }
+
+

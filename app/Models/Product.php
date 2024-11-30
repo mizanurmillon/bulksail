@@ -101,20 +101,20 @@ class Product extends Model
         switch ($destination) {
             case 'Tortola':
             case 'St. Thomas':
-                return $this->calculateBVIPrice($productPrice, $destination);
+                return $this->calculateBVIPrice($productPrice);
             case 'St. Croix':
-                return $this->calculateUSVIPrice($productPrice, $destination);
+                return $this->calculateUSVIPrice($productPrice);
             case 'St. Maarten':
-                return $this->calculateStMaartenPrice($productPrice, $destination);
+                return $this->calculateStMaartenPrice($productPrice);
             default:
                 throw new \Exception('Invalid destination');
         }
     }
 
     // Calculate BVI Price
-    private function calculateBVIPrice($productPrice, $destination): float
+    private function calculateBVIPrice($productPrice): float
     {
-        $freightCharge = $this->getFreightCharge($destination);
+        $freightCharge = $this->getFreightCharge('bvi_charge');
         $insurance = ($productPrice * 0.01);
         $totalDutyBase = $productPrice + $freightCharge + $insurance;
         $dutyRate = $this->getDutyRate() / 100;
@@ -126,9 +126,9 @@ class Product extends Model
     }
 
     // Calculate USVI Price
-    private function calculateUSVIPrice($productPrice, $destination)
+    private function calculateUSVIPrice($productPrice)
     {
-        $freightCharge = $this->getFreightCharge($destination);
+        $freightCharge = $this->getFreightCharge('usvi_charge');
 
         if ($this->country_of_origin != 'in_usa') {
             $dutyAmount = $productPrice * 0.06;
@@ -139,18 +139,17 @@ class Product extends Model
     }
 
     // Calculate St. Maarten Price
-    private function calculateStMaartenPrice($productPrice, $destination)
+    private function calculateStMaartenPrice($productPrice)
     {
-        $freightCharge = $this->getFreightCharge($destination);
+        $freightCharge = $this->getFreightCharge('st_maarten');
         return $productPrice + $freightCharge;
     }
 
 
-    private function getFreightCharge($destination)
+    private function getFreightCharge($area)
     {
         $freightCharge = FreightCharge::where('id', $this->freight_charge_id)
-            ->where('destination', $destination)
-            ->value('charge');
+            ->value($area);
         if (is_null($freightCharge)) {
             return null;
         }
