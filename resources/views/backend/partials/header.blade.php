@@ -24,27 +24,21 @@
 
         <ul class="navbar-nav flex-row align-items-center ms-auto">
             <!-- User -->
-
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar">
                         <img src="{{ asset('/backend/images/notification-alert.svg') }}" alt
                             class="w-px-40 h-auto rounded-circle" />
                     </div>
-                    @if (auth()->user()->unreadNotifications->count() > 0)
-                        <span class="badge badge-danger">{{ auth()->user()->unreadNotifications->count() }}</span>
-                    @endif
                 </a>
 
-                @php
-                    $count = auth()->user()->unreadNotifications();
-                    // dd($count);
-                @endphp
+                {{-- @php
+                     $all = auth()->user()->unreadNotifications();
+                     dd($all);
 
-
-
+                @endphp --}}
                 <ul class="dropdown-menu dropdown-menu-end">
-                    @foreach (auth()->user()->unreadNotifications as $notification)
+                    @foreach (auth()->user()->notifications as $notification)
                         <li>
                             <a class="dropdown-item" href="#">
                                 <div class="d-flex">
@@ -55,6 +49,9 @@
                                         </div>
                                     </div>
                                     <div class="flex-grow-1">
+                                        @php
+                                            App\Models\User::find($notification->data['user_id']);
+                                        @endphp
                                         <span class="fw-semibold d-block">{{ $notification->data['user_id'] }}
                                             {{ $notification->data['user_id'] }}</span>
                                         <small class="text-muted">{{ $notification->data['message'] }}</small>
@@ -63,26 +60,15 @@
                             </a>
                         </li>
                         @if (!$loop->last)
+                            <!-- Add divider only if it's not the last notification -->
                             <li>
                                 <div class="dropdown-divider"></div>
                             </li>
                         @endif
                     @endforeach
+
                 </ul>
             </li>
-
-
-
-
-
-
-
-
-
-
-
-
-
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
