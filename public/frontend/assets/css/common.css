@@ -601,28 +601,26 @@ main {
 }
 
 .home-categories-list {
-  position: absolute;
-  top: 100px;
-  left: 20px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  position: fixed;
+  top: 0px;
+  left: -300px;
   gap: 20px;
   width: 90%;
-  max-width: 900px;
+  width: 300px;
   background-color: #fff;
   box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   padding: 20px 20px;
   border-radius: 8px;
-  transition: top 0.5s ease, opacity 0.3s ease, visibility 0.5s ease;
+  transition: left 0.5s ease, opacity 0.3s ease, visibility 0.5s ease;
   z-index: 1;
   opacity: 0;
   visibility: hidden;
-  height: 190px;
+  height: 100vh;
   overflow-y: auto;
 }
 
 .home-categories-list.open {
-  top: 120px;
+  left: 0px;
   opacity: 1;
   z-index: 10;
   visibility: visible;
@@ -657,6 +655,7 @@ main {
   font-weight: 700;
   line-height: 20px;
 }
+
 
 /* header categories end */
 

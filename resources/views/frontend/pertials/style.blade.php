@@ -109,6 +109,47 @@
             display: flex;
         }
 
+        .categories-sidebar-title {
+            font-size: 24px;
+        }
+
+        .accordion-item {
+            border: none;
+            background-color: transparent;
+        }
+
+        .accordion-button {
+            border: none;
+            box-shadow: none !important;
+            background-color: transparent;
+            font-size: 18px;
+            padding-left: 8px;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none !important;
+        }
+
+        /* Adjust subcategory links */
+        .subcategory-link {
+            text-decoration: none;
+            color: #000;
+            display: block;
+            padding: 5px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f8f8f8;
+        }
+
+        .subcategory-link:hover {
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        .category-icon {
+            margin-right: 10px;
+        }
+
+
         @media screen and (min-width: 1300px) {
             .menu-trigger {
                 display: flex;
