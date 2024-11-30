@@ -52,6 +52,11 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth:web', 'admin'])->name('dashboard');
+Route::post('/notifications/{notificationId}/read', [DashboardController::class, 'markAsRead'])->name('notifications.markAsRead');
+Route::post('/notifications/mark-all-read', [DashboardController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
+
+
+
 
 //Attribute Routes
 Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
