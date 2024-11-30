@@ -31,8 +31,14 @@
                             class="w-px-40 h-auto rounded-circle" />
                     </div>
                 </a>
+
+                {{-- @php
+                     $all = auth()->user()->unreadNotifications();
+                     dd($all);
+
+                @endphp --}}
                 <ul class="dropdown-menu dropdown-menu-end">
-                    @foreach (auth()->user()->unreadNotifications as $notification)
+                    @foreach (auth()->user()->notifications as $notification)
                         <li>
                             <a class="dropdown-item" href="#">
                                 <div class="d-flex">
@@ -43,8 +49,11 @@
                                         </div>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <span class="fw-semibold d-block">{{ $notification->data['first_name'] }}
-                                            {{ $notification->data['last_name'] }}</span>
+                                        @php
+                                            App\Models\User::find($notification->data['user_id']);
+                                        @endphp
+                                        <span class="fw-semibold d-block">{{ $notification->data['user_id'] }}
+                                            {{ $notification->data['user_id'] }}</span>
                                         <small class="text-muted">{{ $notification->data['message'] }}</small>
                                     </div>
                                 </div>

@@ -87,15 +87,16 @@ class RegisteredUserController extends Controller
         // Notify the user if it's a business account
         if ($request->accountType == 'business') {
             // Send the notification to the user
-            $user->notify(new BusinessAccountRegistrationNotification($user, 'Your business account has been successfully registered. Please wait for admin approval.'));
+            // $user->notify(new BusinessAccountRegistrationNotification($user, 'Your business account has been successfully registered. Please wait for admin approval.'));
 
             // Optionally, notify the admins as well
             $adminUsers = User::where('role', 'admin')->get();
             foreach ($adminUsers as $admin) {
+                $admin->notify(new BusinessAccountRegistrationNotification($user, 'New business account has been registered. Please review the account'));
                 Mail::to($admin->email)->send(new BusinessAccountMail($user));
             }
             // Send email verification for business accounts
-            $user->sendEmailVerificationNotification();
+            // $user->sendEmailVerificationNotification();
 
             // Flash message and redirect
             flash()->success('Registration successful. Please wait for admin approval.');
