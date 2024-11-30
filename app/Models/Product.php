@@ -33,21 +33,26 @@ class Product extends Model
         'product_subcategory_id',
     ];
 
+    // Relationships
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
+
     public function subcategory()
     {
         return $this->belongsTo(SubCategory::class, 'subcategory_id');
     }
+
     public function images()
     {
         return $this->hasMany(ProductImage::class);
     }
+
     public function attribute_values()
     {
-        return $this->belongsToMany(AttributeValue::class, 'product_attribute_values', 'product_id', 'attribute_value_id')->withPivot('attribute_id')->groupBy('attribute_id');
+        return $this->belongsToMany(AttributeValue::class, 'product_attribute_values', 'product_id', 'attribute_value_id')
+            ->withPivot('attribute_id')->groupBy('attribute_id');
     }
 
     public function productAttributeValues()
@@ -70,96 +75,96 @@ class Product extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    // Calculate Final Price
 
-    public  function calculateFinalPrice()
+    /**
+     * @throws \Exception
+     */
+    public function calculateFinalPrice()
     {
-
+        // Get location from session or user profile
         $locationId = session('location_id', null);
-
-
         $session_location = $locationId ? Locations::find($locationId) : null;
-
         // Get the authenticated user
         $user = Auth::user();
-
-
         // Determine the destination
         $destination = (Auth::check() && $user)
             ? ($user->island ? $user->island : 'St. Thomas')
             : ($session_location ? $session_location->location_name : 'St. Thomas');
+        if (Auth::check() && Auth::user()->role === 'business') {
+            $productPrice = $this->business_price;
+        }else{
+            $productPrice = $this->customer_price;
+        }
 
-
-
-        $productPrice = $this->customer_price;
         // Calculate based on destination
         switch ($destination) {
-            case 'St. Thomas':
-                return $this->calculateBVIPrice($productPrice);
-
             case 'Tortola':
-                return $this->calculateBVIPrice($productPrice);
-
-
+            case 'St. Thomas':
+                return $this->calculateBVIPrice($productPrice, $destination);
             case 'St. Croix':
-                return $this->calculateUSVIPrice($productPrice);
-
+                return $this->calculateUSVIPrice($productPrice, $destination);
             case 'St. Maarten':
-                return $this->calculateStMaartenPrice($productPrice);
-
+                return $this->calculateStMaartenPrice($productPrice, $destination);
             default:
-                throw new \Exception("Invalid destination");
+                throw new \Exception('Invalid destination');
         }
     }
 
-    private function calculateBVIPrice($productPrice)
+    // Calculate BVI Price
+    private function calculateBVIPrice($productPrice, $destination): float
     {
-        $freightCharge = $this->getFreightCharge('BVI');
+        $freightCharge = $this->getFreightCharge($destination);
         $insurance = $productPrice * 0.01;
         $totalDutyBase = $productPrice + $freightCharge + $insurance;
 
-
-        $dutyRate = $this->getDutyRate('BVI') / 100;
-        // return $dutyRate;
+        $dutyRate = $this->getDutyRate() / 100;
         $dutyAmount = $totalDutyBase * $dutyRate;
-
 
         $wharfageCharge = $productPrice * 0.02;
 
-        // Final price
+        // Final price calculation for BVI
         return $productPrice + $freightCharge + $dutyAmount + $wharfageCharge;
     }
 
-    private function calculateUSVIPrice($productPrice)
+    // Calculate USVI Price
+    private function calculateUSVIPrice($productPrice, $destination)
     {
-        $freightCharge = $this->getFreightCharge('USVI');
+        $freightCharge = $this->getFreightCharge($destination);
 
-        if ($this->country_of_origin != 'In USA') {
+        if ($this->country_of_origin != 'in_usa') {
             $dutyAmount = $productPrice * 0.06;
             return $productPrice + $freightCharge + $dutyAmount;
-        } else {
-            return $productPrice + $freightCharge;
         }
-    }
 
-    private function calculateStMaartenPrice($productPrice)
-    {
-        $freightCharge = $this->getFreightCharge('St. Maarten');
         return $productPrice + $freightCharge;
     }
 
-    private function getFreightCharge($destination)
+    // Calculate St. Maarten Price
+    private function calculateStMaartenPrice($productPrice, $destination)
     {
-
-        return FreightCharge::where('size_category', $this->size)
-            ->where('destination', $destination)
-            ->value('charge');
+        $freightCharge = $this->getFreightCharge($destination);
+        return $productPrice + $freightCharge;
     }
 
-    private function getDutyRate($destination)
-    {
 
+    private function getFreightCharge($destination)
+    {
+        $freightCharge = FreightCharge::where('size_category', $this->size)
+            ->where('destination', $destination)
+            ->value('charge');
+
+        if (is_null($freightCharge)) {
+            return $freightCharge ? $freightCharge : null;
+        }
+
+        return $freightCharge;
+    }
+
+    // Get Duty Rate based on category
+    private function getDutyRate()
+    {
         return SubCategory::where('category_id', $this->category_id)
-            // ->where('destination', $destination)
             ->value('rate_of_duty');
     }
 }

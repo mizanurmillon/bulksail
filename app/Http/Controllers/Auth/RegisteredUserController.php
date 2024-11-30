@@ -43,7 +43,7 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'terms' => ['accepted'],
             'accountType' => ['required'],
-            'island' => ['required'],
+            'island' => ['required','in:Tortola,St. Thomas,St. Croix,St. Maarten'],
         ]);
 
         // Handle file upload for trade license

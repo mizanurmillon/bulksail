@@ -65,6 +65,7 @@ class PageController extends Controller
         $product = Product::with('productAttributeValues.attribute', 'productAttributeValues.attributeValue','images')
             ->where('slug', $slug)
             ->first();
+        // dd($product->calculateFinalPrice());
 
         // Group the attributes by their name and format the output to return only the value and value_id
         $groupedAttributes = $product->productAttributeValues->groupBy(function ($productAttributeValue) {
