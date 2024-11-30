@@ -76,41 +76,43 @@ class Product extends Model
     }
 
     // Calculate Final Price
+
+    /**
+     * @throws \Exception
+     */
     public function calculateFinalPrice()
     {
         // Get location from session or user profile
         $locationId = session('location_id', null);
         $session_location = $locationId ? Locations::find($locationId) : null;
-
         // Get the authenticated user
         $user = Auth::user();
-
-        // Determine the destination dynamically
+        // Determine the destination
         $destination = (Auth::check() && $user)
             ? ($user->island ? $user->island : 'St. Thomas')
             : ($session_location ? $session_location->location_name : 'St. Thomas');
-
-        $productPrice = $this->customer_price;
+        if (Auth::check() && Auth::user()->role === 'business') {
+            $productPrice = $this->business_price;
+        }else{
+            $productPrice = $this->customer_price;
+        }
 
         // Calculate based on destination
         switch ($destination) {
-            case 'St. Thomas':
             case 'Tortola':
+            case 'St. Thomas':
                 return $this->calculateBVIPrice($productPrice, $destination);
-
             case 'St. Croix':
                 return $this->calculateUSVIPrice($productPrice, $destination);
-
             case 'St. Maarten':
                 return $this->calculateStMaartenPrice($productPrice, $destination);
-
             default:
-                return $productPrice;
+                throw new \Exception('Invalid destination');
         }
     }
 
     // Calculate BVI Price
-    private function calculateBVIPrice($productPrice, $destination)
+    private function calculateBVIPrice($productPrice, $destination): float
     {
         $freightCharge = $this->getFreightCharge($destination);
         $insurance = $productPrice * 0.01;
