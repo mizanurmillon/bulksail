@@ -32,6 +32,13 @@ class BusinessController extends Controller
                     }
                 return '<img class="rounded" style="width: 50px; height: 50px;" src="'.$url.'">';
              })
+             ->addColumn('trade_license', function ($data) {
+                 $url = asset($data->business_user->trade_license);
+                 if(empty($data->business_user->trade_license)) {
+                     $url = asset('backend/images/placeholder/image_placeholder.png');
+                 }
+                 return '<img class="rounded" style="width: 50px; height: 50px;" src="'.$url.'">';
+             })
              ->addColumn('status', function ($data) {
                 if ($data->status == "active") {
                     return '<span class="badge bg-label-success me-1">Approved</span>';
@@ -54,7 +61,7 @@ class BusinessController extends Controller
                 return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                     <a href="' . route('business.show', $data->id) . '" type="button" class="btn btn-primary text-white" title="view"><i class="bx bx-show"></i></a></div>';
              })
-            ->rawColumns(['action','status','photo','business_name','approve_status'])
+            ->rawColumns(['action','status','photo','business_name','approve_status','trade_license'])
             ->make(true);
         }
         return view('backend.layouts.business.index');

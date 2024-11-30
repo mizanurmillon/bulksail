@@ -106,8 +106,8 @@
     <form action="{{ route('search') }}" method="POST">
         @csrf
         <div class="header-search-bar d-flex">
-            <input placeholder="Search...." type="search" required class="product_search text-black" name="search_value"
-                style="max-width: 382px !important;">
+            <input placeholder="Search...." type="search" required class="product_search text-black"
+                name="search_value" style="max-width: 382px !important;">
             <button type="submit" class="search-icon border-0" id="search-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
                     fill="none">
@@ -216,8 +216,8 @@
         </form>
     </div>
     <select class="nice-select" onchange="langChange(this)">
-        <option @if(app()->getLocale() !== 'es') selected @endif value="en">English</option>
-        <option @if(app()->getLocale() === 'es') selected @endif value="es">Spanish</option>
+        <option @if (app()->getLocale() !== 'es') selected @endif value="en">English</option>
+        <option @if (app()->getLocale() === 'es') selected @endif value="es">Spanish</option>
     </select>
     <div>
         @auth
@@ -263,26 +263,44 @@
     </div>
 </header>
 
-<!-- home categories list start -->
+
+
 <div class="home-categories-list">
-    @if ($categories->count() > 0)
-        @foreach ($categories as $category)
-            <div>
-                <div class="title">
-                    <a href="{{ route('categorywise.product', $category->id) }}">{{ $category->category_name }}</a>
-                </div>
-                <div class="items">
-                    @if ($category->product_subcategories->count() > 0)
-                        @foreach ($category->product_subcategories as $subCategory)
-                            <a
-                                href="{{ route('subcategorywise.product', $subCategory->id) }}">{{ $subCategory->sub_category_name }}</a>
-                        @endforeach
-                    @endif
+    <div class="categories-sidebar-title">All Categories</div>
+    <div class="accordion mt-3" id="categoryAccordion">
+        @forelse ($categories as $key => $category)
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading{{ $key }}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapse{{ $key }}" aria-expanded="false"
+                        aria-controls="collapse{{ $key }}">
+                        {{ $category->category_name }}
+                    </button>
+                </h2>
+                <div id="collapse{{ $key }}" class="accordion-collapse collapse"
+                    aria-labelledby="heading{{ $key }}" data-bs-parent="#categoryAccordion">
+                    <div class="accordion-body">
+                        @forelse ($category->product_subcategories as $subCategory)
+                            <a href="{{ route('subcategorywise.product', $subCategory->id) }}"
+                                class="subcategory-link">
+                                {{ $subCategory->sub_category_name }}
+                            </a>
+                        @empty
+                            <p>No subcategories available</p>
+                        @endforelse
+                    </div>
                 </div>
             </div>
-        @endforeach
-    @endif
+        @empty
+            <p>No categories available</p>
+        @endforelse
+    </div>
 </div>
+
+
+
+
+
 
 <!-- home categories container start -->
 <div class="home-categories-container">
@@ -356,7 +374,7 @@
 </div>
 
 <script>
-    function langChange(e){
+    function langChange(e) {
         var url = '{{ route('setLocale', ':code') }}';
         $.ajax({
             type: "POST",
@@ -364,29 +382,29 @@
             data: {
                 "_token": "{{ csrf_token() }}",
             },
-            success: function (resp) {
-               //handle success
+            success: function(resp) {
+                //handle success
             },
-            error: function (error) {
-               //handle error
+            error: function(error) {
+                //handle error
             }
         })
 
-        if(e.value === 'es'){
+        if (e.value === 'es') {
             doGTranslate('en|es');
             doGTranslate('en|es');
-        }else {
+        } else {
             doGTranslate('es|en');
             doGTranslate('es|en');
         }
         return false;
     }
 
-  {{--document.addEventListener('DOMContentLoaded',function (){--}}
-  {{--    @if(app()->getLocale() === 'es')--}}
-  {{--        doGTranslate('en|es');--}}
-  {{--    @else--}}
-  {{--        doGTranslate('es|en');--}}
-  {{--    @endif--}}
-  {{--})--}}
+    {{-- document.addEventListener('DOMContentLoaded',function (){ --}}
+    {{--    @if (app()->getLocale() === 'es') --}}
+    {{--        doGTranslate('en|es'); --}}
+    {{--    @else --}}
+    {{--        doGTranslate('es|en'); --}}
+    {{--    @endif --}}
+    {{-- }) --}}
 </script>

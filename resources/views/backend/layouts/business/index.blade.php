@@ -22,6 +22,7 @@
                                         <th>#</th>
                                         <th>Photo</th>
                                         <th>Business Name</th>
+                                        <th>Trade License</th>
                                         <th>Client Name</th>
                                         <th>Email</th>
                                         <th>Phone</th>
@@ -98,14 +99,20 @@
                         {
                             data: 'photo',
                             name: 'photo',
-                            orderable: true,
-                            searchable: true
+                            orderable: false,
+                            searchable: false
                         },
                         {
                             data: 'business_name',
                             name: 'business_name',
                             orderable: true,
                             searchable: true
+                        },
+                        {
+                            data: 'trade_license',
+                            name: 'trade_license',
+                            orderable: false,
+                            searchable: false
                         },
                         {
                             data: 'name',
