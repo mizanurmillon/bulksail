@@ -41,7 +41,7 @@
                 <div class="row">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Create New/ Special Product</h4>
+                            <h4 class="card-title">Create New Product</h4>
                             <form action="{{ route('products.store') }}" method="POST" class="mt-4"
                                 enctype="multipart/form-data">
                                 @csrf
@@ -77,7 +77,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group mb-3 col-lg-6">
+                                    <div class="form-group mb-3 col-lg-4">
                                         <label for="product_category_id" class="form-lable">Product Category <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="product_category_id" id="product_category_id"
@@ -91,7 +91,7 @@
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-                                    <div class="form-group mb-3 col-lg-6">
+                                    <div class="form-group mb-3 col-lg-4">
                                         <label for="product_subcategory_id" class="form-lable">Product SubCategory <span
                                                 class="text-danger">*</span></span></label>
                                         <select name="product_subcategory_id" id="product_subcategory_id"
@@ -99,6 +99,18 @@
 
                                         </select>
                                         @error('subcategory_id')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mb-3 col-lg-4">
+                                        <label for="country_of_origin" class="form-lable">Country of Origin<span
+                                                class="text-danger">*</span></span></label>
+                                        <select name="country_of_origin" id="country_of_origin"
+                                            class="form-control @error('country_of_origin') is-invalid @enderror">
+                                            <option value="In USA">In USA</option>
+                                            <option value="Outside of USA">Outside of USA</option>
+                                        </select>
+                                        @error('country_of_origin')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>

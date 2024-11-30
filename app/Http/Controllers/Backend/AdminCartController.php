@@ -51,7 +51,6 @@ class AdminCartController extends Controller
         $cart_id = $request->input('cart_id');
 
         SpecialCart::where('id', $cart_id)->delete();
-        // SpecialCartItem::where('id', $cart_id)->delete();
 
         flash()->success('Product removed successfully');
         return redirect()->back();

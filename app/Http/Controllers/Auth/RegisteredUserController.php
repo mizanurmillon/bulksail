@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Helpers\Helper;
 use App\Http\Controllers\Controller;
+use App\Mail\BusinessAccountMail;
 use App\Models\BusinessUser;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -11,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -74,9 +76,13 @@ class RegisteredUserController extends Controller
             'business_name' => $request->business_name,
             'trade_license' => $trade_license
         ]);
-
+        $admin = User::where('role', 'admin')->get();
         event(new Registered($user));
         if ($request->accountType == 'business') {
+            $admin->each(function ($admin) use ($businessUser) {
+                Mail::to($admin->email)->send(new BusinessAccountMail($businessUser));
+            });
+            // Mail::to($admin->email)->send(new BusinessAccountMail($businessUser));
             flash()->success('Registration Successfully Please wait for admin approval');
             return redirect(route('login', absolute: false));
         }

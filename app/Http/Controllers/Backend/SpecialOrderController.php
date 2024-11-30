@@ -129,10 +129,16 @@ class SpecialOrderController extends Controller
     public function sendMail($id){
         $specialOrder = SpecialOrder::with('category','location')->find($id);
         $carts = SpecialCart::where('special_order_id', $specialOrder->id)->with(['special_orders', 'special_cart_items.product'])->get();
-        Mail::to($specialOrder->email)->send(new SpecialOrderMail($specialOrder,$carts));
-        SpecialOrder::where('id', $id)->update(['status' => 'approved']);
-        flash()->success('Mail sent successfully.');
-        return redirect()->route('special_orders.index');
+        if($carts->isEmpty()){
+            flash()->error('Cart is empty.');
+            return redirect()->back();
+        }else{
+            Mail::to($specialOrder->email)->send(new SpecialOrderMail($specialOrder,$carts));
+            SpecialOrder::where('id', $id)->update(['status' => 'approved']);
+            flash()->success('Mail sent successfully.');
+            return redirect()->route('special_orders.index');
+        }
+
     }
 
 
