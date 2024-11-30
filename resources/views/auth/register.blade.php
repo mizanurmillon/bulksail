@@ -65,7 +65,7 @@
                                 Island<span>*</span></label>
                             <select id="island" class="tm-select-island @error('island') is-invalid @enderror" name="island">
                                 <option value="">Select your Island</option>
-                                <option value="ST Thomas">ST Thomas</option>
+                                <option value="St. Thomas">ST Thomas</option>
                                 <option value="Tortola">Tortola</option>
                                 <option value="St. Maarten">St. Maarten</option>
                                 <option value="St. Croix">St. Croix</option>
