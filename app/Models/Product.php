@@ -74,37 +74,25 @@ class Product extends Model
     {
 
         $locationId = session('location_id', null);
-
-
         $session_location = $locationId ? Locations::find($locationId) : null;
-
         // Get the authenticated user
         $user = Auth::user();
-
-
         // Determine the destination
         $destination = (Auth::check() && $user)
             ? ($user->island ? $user->island : 'St. Thomas')
             : ($session_location ? $session_location->location_name : 'St. Thomas');
 
 
-
         $productPrice = $this->customer_price;
         // Calculate based on destination
         switch ($destination) {
+            case 'Tortola':
             case 'St. Thomas':
                 return $this->calculateBVIPrice($productPrice);
-
-            case 'Tortola':
-                return $this->calculateBVIPrice($productPrice);
-
-
             case 'St. Croix':
                 return $this->calculateUSVIPrice($productPrice);
-
             case 'St. Maarten':
                 return $this->calculateStMaartenPrice($productPrice);
-
             default:
                 throw new \Exception("Invalid destination");
         }
