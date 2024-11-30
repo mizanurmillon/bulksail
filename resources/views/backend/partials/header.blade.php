@@ -24,13 +24,25 @@
 
         <ul class="navbar-nav flex-row align-items-center ms-auto">
             <!-- User -->
+
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar">
                         <img src="{{ asset('/backend/images/notification-alert.svg') }}" alt
                             class="w-px-40 h-auto rounded-circle" />
                     </div>
+                    @if (auth()->user()->unreadNotifications->count() > 0)
+                        <span class="badge badge-danger">{{ auth()->user()->unreadNotifications->count() }}</span>
+                    @endif
                 </a>
+
+                @php
+                    $count = auth()->user()->unreadNotifications();
+                    // dd($count);
+                @endphp
+
+
+
                 <ul class="dropdown-menu dropdown-menu-end">
                     @foreach (auth()->user()->unreadNotifications as $notification)
                         <li>
@@ -43,23 +55,34 @@
                                         </div>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <span class="fw-semibold d-block">{{ $notification->data['first_name'] }}
-                                            {{ $notification->data['last_name'] }}</span>
+                                        <span class="fw-semibold d-block">{{ $notification->data['user_id'] }}
+                                            {{ $notification->data['user_id'] }}</span>
                                         <small class="text-muted">{{ $notification->data['message'] }}</small>
                                     </div>
                                 </div>
                             </a>
                         </li>
                         @if (!$loop->last)
-                            <!-- Add divider only if it's not the last notification -->
                             <li>
                                 <div class="dropdown-divider"></div>
                             </li>
                         @endif
                     @endforeach
-
                 </ul>
             </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
