@@ -72,11 +72,11 @@
                         <input type="hidden" name="attributes[{{ $attributeName }}]" id="selected-{{ $attributeName }}">
                         @foreach ($attributeValues as $attributeValue)
                             <div id="{{ $attributeValue['value_id'] }}" class="size mb-2" style="width: 70px">
-                                <input type="radio" name="attribute_{{ $attributeName }}"
+                                <input id="{{ $attributeValue['value_id'] }}" type="radio" name="attribute_{{ $attributeName }}"
                                        value="{{ $attributeValue['value_id'] }}"
                                        class="attribute-option"
                                        data-attribute-name="{{ $attributeName }}">
-                                {{ $attributeValue['value'] }}
+                                <label for="{{ $attributeValue['value_id'] }}">{{ $attributeValue['value'] }}</label>
                             </div>
                         @endforeach
                     </div>
@@ -284,7 +284,7 @@
 
 
         //   update size input
-        const sizeElements = document.querySelectorAll('.size');
+        /*const sizeElements = document.querySelectorAll('.size');
         const inputElement = document.getElementById('product-size');
         sizeElements.forEach(size => {
             size.addEventListener('click', function() {
@@ -297,7 +297,7 @@
                 // Set hidden input value to clicked size's id
                 inputElement.value = this.id;
             });
-        });
+        });*/
         //   update size input
         /*const colorElements = document.querySelectorAll('.color');
         const inputElement = document.getElementById('product-color');

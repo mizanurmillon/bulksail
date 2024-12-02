@@ -1,32 +1,24 @@
-
 <style>
     .unread {
-    background-color: #f8f9fa; /* Light background for unread */
-}
+        background-color: #f8f9fa;
+        /* Light background for unread */
+    }
 
-.read {
-    background-color: #dde2e7; /* Darker background for read */
-    color: white; /* Darker background for read */
-}
+    .read {
+        background-color: #dde2e7;
+        /* Darker background for read */
+        color: white;
+        /* Darker background for read */
+    }
 
-.unread a {
-    font-weight: bold;
-}
+    .unread a {
+        font-weight: bold;
+    }
 
-.read a {
-    font-weight: normal;
-}
-
+    .read a {
+        font-weight: normal;
+    }
 </style>
-
-
-
-
-
-
-
-
-
 <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
     id="layout-navbar">
     <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
@@ -53,7 +45,7 @@
 
         <ul class="navbar-nav flex-row align-items-center ms-auto">
             <!-- User -->
-            {{-- <li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar">
                         <img src="{{ asset('/backend/images/notification-alert.svg') }}" alt
@@ -62,13 +54,24 @@
                 </a>
 
                 <ul class="dropdown-menu dropdown-menu-end">
+                    <!-- "Mark All as Read" button -->
+                    <li>
+                        <button id="markAllAsRead" class="dropdown-item text-muted">
+                            Mark All as Read
+                        </button>
+                    </li>
+
+                    <li>
+                        <div class="dropdown-divider"></div>
+                    </li>
+
                     @foreach (auth()->user()->notifications as $notification)
                         <li class="{{ $notification->read_at ? 'read' : 'unread' }}"
                             data-notification-id="{{ $notification->id }}">
-                            <a class="dropdown-item" href="{{ route('business.show',$notification->data['user_id'] ) }}">
+                            <a class="dropdown-item" href="{{ route('business.show', $notification->data['user_id']) }}">
                                 <div class="d-flex">
                                     <div class="flex-shrink-0 me-3">
-                                        <div class="avatar avatar-online">
+                                        <div class="avatar">
                                             <img src="{{ auth()->user()->avatar ? asset(auth()->user()->avatar) : asset('/backend/images/user.png') }}"
                                                 alt class="w-px-40 h-auto rounded-circle" />
                                         </div>
@@ -91,64 +94,7 @@
                         @endif
                     @endforeach
                 </ul>
-            </li> --}}
-
-            <li class="nav-item navbar-dropdown dropdown-user dropdown">
-                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
-                    <div class="avatar">
-                        <img src="{{ asset('/backend/images/notification-alert.svg') }}" alt
-                            class="w-px-40 h-auto rounded-circle" />
-                    </div>
-                </a>
-
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <!-- "Mark All as Read" button -->
-                    <li>
-                        <button id="markAllAsRead" class="dropdown-item text-muted">
-                            Mark All as Read
-                        </button>
-                    </li>
-
-                    <li>
-                        <div class="dropdown-divider"></div>
-                    </li>
-
-                    @foreach (auth()->user()->notifications as $notification)
-                        <li class="{{ $notification->read_at ? 'read' : 'unread' }}" data-notification-id="{{ $notification->id }}">
-                            <a class="dropdown-item" href="{{ route('business.show',$notification->data['user_id']) }}">
-                                <div class="d-flex">
-                                    <div class="flex-shrink-0 me-3">
-                                        <div class="avatar avatar-online">
-                                            <img src="{{ auth()->user()->avatar ? asset(auth()->user()->avatar) : asset('/backend/images/user.png') }}"
-                                                alt class="w-px-40 h-auto rounded-circle" />
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        @php
-                                            $user = App\Models\User::find($notification->data['user_id']);
-                                        @endphp
-                                        <span class="fw-semibold d-block">{{ $user->first_name }} {{ $user->last_name }}</span>
-                                        <small class="text-muted">{{ $notification->data['message'] }}</small>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        @if (!$loop->last)
-                            <li>
-                                <div class="dropdown-divider"></div>
-                            </li>
-                        @endif
-                    @endforeach
-                </ul>
             </li>
-
-
-
-
-
-
-
-
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown">
                     <div class="avatar avatar-online">
