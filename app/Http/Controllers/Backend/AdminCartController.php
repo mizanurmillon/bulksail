@@ -25,7 +25,7 @@ class AdminCartController extends Controller
             $cart = SpecialCart::create([
                 'special_order_id' => $request->special_order_id,
                 'quantity' => $request->quantity,
-                'price' => $request->customer_price,
+                'price' => $request->customer_price * $request->quantity,
             ]);
             // dd($cart);
 

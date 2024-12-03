@@ -98,7 +98,7 @@
           <div class="d-flex flex-column ">
             @if(auth()->check())
 
-                <a href="{{ route('checkout') }}" class="section-btn text-center w-100 mt-4">Proceed to checkout</a>
+                <a href="{{ route('checkout', ['special_order' =>  request('id') ]) }}" class="section-btn text-center w-100 mt-4">Proceed to checkout</a>
             @else
             <a href="{{ route('login', ['special_order' => 'special_order'] ) }}" class="section-btn text-center w-100 mt-4">Login to checkout</a>
             @endif

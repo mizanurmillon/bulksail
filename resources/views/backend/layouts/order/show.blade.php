@@ -85,7 +85,7 @@
                                         <td><img src="{{is_url($item->product?->thumbnail) ? $item->product?->thumbnail : asset($item->product?->thumbnail ? $item->product?->thumbnail : '/backend/images/product.png')}}" alt="" class="rounded" style="width: 6rem; height: 6rem;"></td>
                                         <td>{{$item->product?->title ?? ''}}</td>
                                         <td>${{$item->price ?? ''}}</td>
-                                        <td>{{$item->quantity ?? ''}}</td>
+                                        <td>x{{$item->quantity ?? ''}}</td>
                                         <td>${{number_format($item->quantity * $item->price ?? '')}}</td>
                                     </tr>
                                 @endforeach
@@ -96,7 +96,7 @@
                         <div mt-6>
                             <div class="d-flex justify-content-between">
                                 <p class="fw-bold p-0 m-0">Quantity</p>
-                                <p class="p-0 m-0">${{$order->orderItems->sum('quantity') ?? ''}}</p>
+                                <p class="p-0 m-0">x{{$order->orderItems->sum('quantity') ?? ''}}</p>
                             </div>
                             <hr>
                             <div class="d-flex justify-content-between">

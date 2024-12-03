@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\OrderStatusHistory;
 use App\Models\Payment;
 use App\Models\Product;
+use App\Models\SpecialCart;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -45,8 +46,8 @@ class PaymentController extends Controller
             }
         }
         $location = Locations::all();
-        return view('frontend.layouts.checkout.index',compact('CartItems','location'));
-    //    return view('test',compact('CartItems'));
+        return view('frontend.layouts.checkout.index', compact('CartItems', 'location'));
+        //    return view('test',compact('CartItems'));
     }
 
     /**
@@ -57,7 +58,7 @@ class PaymentController extends Controller
     public function processPayment(Request $request): RedirectResponse
     {
         // dd($request->all());
-         $request->validate([
+        $request->validate([
             'name' => 'required|string|max:255',
             'phone' => ['required'],
             'address' => 'required|string|max:255',
@@ -69,9 +70,18 @@ class PaymentController extends Controller
             'email' => 'required|email',
         ]);
         $items = Cart::content();
+        // dd($items);
 
+        $special_cart_total = 0;
+        $special_cart_total = SpecialCart::where('special_order_id', $request->special_order)->with(['special_cart_items'])->sum('price');
+        // dd($special_carts);
 
-        $total = (float) Cart::total();
+        if ($special_cart_total) {
+            $total = $special_cart_total;
+        } else {
+            $total = (float) Cart::total();
+        }
+
         // dd($total);
         // order table update
         $order = new Order;
@@ -86,7 +96,7 @@ class PaymentController extends Controller
         $order->state_id = $request->state_id;
         $order->postal_code = $request->postal_code;
         $order->country_id = $request->country_id;
-        $order->total_amount = Cart::total();
+        $order->total_amount = $total;
         $order->status = 'pending';
         $order->save();
 
@@ -96,20 +106,46 @@ class PaymentController extends Controller
             'content' => 'Order Created'
         ]);
 
-        // order item table update
-        foreach ($items as $item) {
-            $product = Product::find($item->id);
-            // dd($product);
+        $carts = SpecialCart::where('special_order_id', $request->special_order)->with(['special_cart_items'])->get();
+        // dd($carts);
 
-            $orderItem = new OrderItem();
-            $orderItem->order_id = $order->id;
-            $orderItem->product_id = $item->id;
-            $orderItem->supplier_id = $product->supplier_id;
-            $orderItem->quantity = $item->qty;
-            $orderItem->price = $item->price;
-            $orderItem->save();
+        if ($carts) {
+            foreach ($carts as $cart) {
+                foreach ($cart->special_cart_items as $item) {
+                    $product = Product::find($item->product_id);
+                    // dd($product);
+
+                    $orderItem = new OrderItem();
+                    $orderItem->order_id = $order->id;
+                    $orderItem->product_id = $product->id;
+                    $orderItem->supplier_id = $product->supplier_id;
+                    $orderItem->quantity = $cart->quantity;
+                    $orderItem->price = $cart->price;
+                    $orderItem->save();
+                }
+            }
         }
 
+        foreach ($items as $item) {
+                $product = Product::find($item->id);
+                // dd($product);
+
+                $orderItem = new OrderItem();
+                $orderItem->order_id = $order->id;
+                $orderItem->product_id = $item->id;
+                $orderItem->supplier_id = $product->supplier_id;
+                $orderItem->quantity = $item->qty;
+                $orderItem->price = $item->price;
+                $orderItem->save();
+            }
+
+
+
+
+
+
+
+        // order item table update
 
         // payment update
         $cardNumber = $request->input('card_number');
@@ -155,6 +191,5 @@ class PaymentController extends Controller
         } else {
             return back()->with('error', "Payment failed: " . $response->getMessages()->getMessage()[0]->getText());
         }
-
     }
 }

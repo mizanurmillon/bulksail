@@ -90,6 +90,7 @@ class CartController extends Controller
     public function cart($id)
     {
         $carts = SpecialCart::where('special_order_id', $id)->with(['special_orders', 'special_cart_items.product'])->get();
+        // dd($carts);
         $products = Product::where('status', 'active')->limit(8)->get();
         return view('frontend.layouts.my_cart.special_cart', compact('carts','products'));
     }

@@ -88,13 +88,13 @@
                 @foreach($carts as $cart)
                     @foreach ($cart->special_cart_items as $item)
                     @php
-                        $itemTotal = $cart->price * $cart->quantity;
+                        $itemTotal = $cart->price;
                         $grandTotal += $itemTotal;
                     @endphp
                     <tr>
                         <td>{{ $item->product->title }}</td>
                         <td>{{ $cart->quantity }}</td>
-                        <td>${{ $cart->price * $cart->quantity }}</td>
+                        <td>${{ $cart->price }}</td>
                     </tr>
                     @endforeach
                 @endforeach

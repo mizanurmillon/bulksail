@@ -35,7 +35,10 @@
                     <form class="login-form tm-checkout-form" action="{{ route('checkout.store') }}" method="POST">
                         @csrf
 
+                        <input type="hidden" name="special_order" value="{{ request('special_order') }}" id="special_order" >
                         <!-- Full Name -->
+
+
                         <div class="tm-input-group">
                             <label for="fullName">Full Name<span>*</span></label>
                             <input type="text" id="name" placeholder="Adam Smith" name="name"
