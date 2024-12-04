@@ -34,7 +34,7 @@
                 @foreach ($carts as $cart)
                     @foreach ($cart->special_cart_items as $item)
                     @php
-                    $itemTotal = $item->product->calculateFinalPrice() * $cart->quantity;
+                    $itemTotal = $item->product->customer_price * $cart->quantity;
                     $grandTotal += $itemTotal;
                     @endphp
                         <tr>
@@ -63,7 +63,7 @@
                                     @endif
                                 </ul>
                             </td>  --}}
-                            <td>${{ $item->product->calculateFinalPrice() * $cart->quantity }}</td>
+                            <td>${{ $item->product->customer_price * $cart->quantity }}</td>
 
                         </tr>
                     @endforeach
