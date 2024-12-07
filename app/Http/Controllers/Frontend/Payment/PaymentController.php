@@ -47,7 +47,6 @@ class PaymentController extends Controller
         }
         $location = Locations::all();
         return view('frontend.layouts.checkout.index', compact('CartItems', 'location'));
-        //    return view('test',compact('CartItems'));
     }
 
     /**
@@ -57,10 +56,9 @@ class PaymentController extends Controller
      */
     public function processPayment(Request $request): RedirectResponse
     {
-        // dd($request->all());
         $request->validate([
             'name' => 'required|string|max:255',
-            'phone' => ['required'],
+            'phone' => 'required',
             'address' => 'required|string|max:255',
             'location_id' => 'required|string|max:255',
             'postal_code' => 'required|string|max:255',
@@ -68,21 +66,17 @@ class PaymentController extends Controller
             'state_id' => 'required|string|max:255',
             'country_id' => 'required|string|max:255',
             'email' => 'required|email',
+            'card_number' => 'required|numeric|digits:16',
+            'expiration_date' => 'required|date_format:m/y|after_or_equal:today',
+            'cvv' => 'required|numeric|digits:4'
         ]);
-        $items = Cart::content();
-        // dd($items);
-
         $special_cart_total = 0;
         $special_cart_total = SpecialCart::where('special_order_id', $request->special_order)->with(['special_cart_items'])->sum('price');
-        // dd($special_carts);
-
         if ($special_cart_total) {
             $total = $special_cart_total;
         } else {
-            $total = (float) Cart::total();
+            $total = Cart::total();
         }
-
-        // dd($total);
         // order table update
         $order = new Order;
         $order->user_id = Auth::user()->id;
@@ -106,15 +100,86 @@ class PaymentController extends Controller
             'content' => 'Order Created'
         ]);
 
+        // Process order items
+        $this->processOrderItems($order, $request);
+
+        // Process payment (authorize only)
+        $paymentStatus = $this->processPaymentTransaction($request, $total);
+
+        // Return response based on payment status
+        if ($paymentStatus['success']) {
+            // Payment is authorized, but not captured. Admin must approve the order.
+            return back()->with('success', 'Payment authorized successfully! Admin will approve the order.');
+        } else {
+            return back()->with('error', 'Payment failed: ' . $paymentStatus['message']);
+        }
+    }
+
+    private function processPaymentTransaction($request, $total)
+    {
+        // Merchant authentication setup
+        $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
+        $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
+        $merchantAuthentication->setTransactionKey(env('AUTHORIZENET_TRANSACTION_KEY'));
+
+        // Credit card details
+        $creditCard = new AnetAPI\CreditCardType();
+        $creditCard->setCardNumber($request->input('card_number'));
+        $creditCard->setExpirationDate($request->input('expiration_date'));
+        $creditCard->setCardCode($request->input('cvv'));
+
+        $payment = new AnetAPI\PaymentType();
+        $payment->setCreditCard($creditCard);
+
+        // Create transaction request
+        $transactionRequestType = new AnetAPI\TransactionRequestType();
+        $transactionRequestType->setTransactionType("authOnlyTransaction");  // Authorization only
+        $transactionRequestType->setAmount($total);  // Amount to be authorized
+        $transactionRequestType->setPayment($payment);
+
+        // Create transaction request
+        $createTransactionRequest = new AnetAPI\CreateTransactionRequest();
+        $createTransactionRequest->setMerchantAuthentication($merchantAuthentication);
+        $createTransactionRequest->setRefId("ref" . time());
+        $createTransactionRequest->setTransactionRequest($transactionRequestType);
+
+        // Execute the transaction
+        $controller = new AnetController\CreateTransactionController($createTransactionRequest);
+        $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
+
+        // Check if response is valid
+        if ($response != null) {
+            $tresponse = $response->getTransactionResponse();
+
+            if ($tresponse != null) {
+                // Check if the transaction was successful
+                if ($tresponse->getResponseCode() == "1") {
+                    return ['success' => true, 'message' => 'Payment authorized successfully'];
+                } else {
+                    // Handle case where there are errors in the transaction
+                    $errors = $tresponse->getErrors();
+                    $errorMessage = $errors ? $errors[0]->getErrorText() : 'Unknown error occurred';
+                    return ['success' => false, 'message' => 'Payment failed: ' . $errorMessage];
+                }
+            } else {
+                // Handle case when there is no transaction response
+                return ['success' => false, 'message' => 'Payment failed: No transaction response returned'];
+            }
+        } else {
+            // Handle case when the response from Authorize.Net is null (no response)
+            return ['success' => false, 'message' => 'Payment failed: No response from Authorize.Net'];
+        }
+    }
+    private function processOrderItems($order, $request)
+    {
+        // Assuming you have special carts and regular carts to process
         $carts = SpecialCart::where('special_order_id', $request->special_order)->with(['special_cart_items'])->get();
-        // dd($carts);
 
         if ($carts) {
             foreach ($carts as $cart) {
                 foreach ($cart->special_cart_items as $item) {
                     $product = Product::find($item->product_id);
-                    // dd($product);
-
+                    // Create order item for each special cart item
                     $orderItem = new OrderItem();
                     $orderItem->order_id = $order->id;
                     $orderItem->product_id = $product->id;
@@ -126,70 +191,18 @@ class PaymentController extends Controller
             }
         }
 
+        // Process regular cart items
+        $items = Cart::content();
         foreach ($items as $item) {
-                $product = Product::find($item->id);
-                // dd($product);
-
-                $orderItem = new OrderItem();
-                $orderItem->order_id = $order->id;
-                $orderItem->product_id = $item->id;
-                $orderItem->supplier_id = $product->supplier_id;
-                $orderItem->quantity = $item->qty;
-                $orderItem->price = $item->price;
-                $orderItem->save();
-            }
-
-
-
-
-
-
-
-        // order item table update
-
-        // payment update
-        $cardNumber = $request->input('card_number');
-        $expirationDate = $request->input('expiration_date');
-        $cvv = $request->input('cvv');
-
-        $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
-        $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
-        $merchantAuthentication->setTransactionKey(env('AUTHORIZENET_TRANSACTION_KEY'));
-
-        $creditCard = new AnetAPI\CreditCardType();
-        $creditCard->setCardNumber($cardNumber);
-        $creditCard->setExpirationDate($expirationDate);
-        $creditCard->setCardCode($cvv);
-
-        $payment = new AnetAPI\PaymentType();
-        $payment->setCreditCard($creditCard);
-
-        $transactionRequestType = new AnetAPI\TransactionRequestType();
-        $transactionRequestType->setTransactionType("authCaptureTransaction");
-        $transactionRequestType->setAmount($total);
-
-
-        $transactionRequestType->setPayment($payment);
-
-        $request = new AnetAPI\CreateTransactionRequest();
-        $request->setMerchantAuthentication($merchantAuthentication);
-        $request->setRefId("ref" . time());
-        $request->setTransactionRequest($transactionRequestType);
-
-        $controller = new AnetController\CreateTransactionController($request);
-        $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
-
-        if ($response != null) {
-            // changes
-            $tresponse = $response->getTransactionResponse();
-
-            if ($tresponse != null & $tresponse->getResponseCode() == "1") {
-                return back()->with('success', 'Payment  successful!');
-            } else {
-                return back()->with('error', "Payment failed: ");
-            }
-        } else {
-            return back()->with('error', "Payment failed: " . $response->getMessages()->getMessage()[0]->getText());
+            $product = Product::find($item->id);
+            // Create order item for each regular cart item
+            $orderItem = new OrderItem();
+            $orderItem->order_id = $order->id;
+            $orderItem->product_id = $item->id;
+            $orderItem->supplier_id = $product->supplier_id;
+            $orderItem->quantity = $item->qty;
+            $orderItem->price = $item->price;
+            $orderItem->save();
         }
     }
 }

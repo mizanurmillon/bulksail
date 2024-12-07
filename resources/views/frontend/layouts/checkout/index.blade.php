@@ -155,7 +155,7 @@
 
                                 <input id="card_holder_name" type="text"
                                     class="form-control @error('card_holder_name') is-invalid @enderror"
-                                    name="card_holder_name" required autocomplete="off" placeholder="Enter Name">
+                                    name="card_holder_name" autocomplete="off" placeholder="Enter Name">
 
                                 @error('card_holder_name')
                                     <span class="invalid-feedback" role="alert">
@@ -170,8 +170,7 @@
                                     class="col-form-label text-md-right">{{ __('Card Number') }}</label>
 
                                 <input id="card_number" type="text"
-                                    class="form-control @error('card_number') is-invalid @enderror" name="card_number"
-                                    required autocomplete="off" maxlength="16" placeholder="Card Number">
+                                    class="form-control @error('card_number') is-invalid @enderror" name="card_number" autocomplete="off" maxlength="16" placeholder="Card Number">
 
                                 @error('card_number')
                                     <span class="invalid-feedback" role="alert">
@@ -189,7 +188,7 @@
 
                                     <input id="expiration_date" type="text"
                                         class="form-control @error('expiration_date') is-invalid @enderror"
-                                        name="expiration_date" required autocomplete="off" maxlength="5"
+                                        name="expiration_date" autocomplete="off" maxlength="5"
                                         placeholder="12/27">
 
                                     @error('expiration_date')
@@ -205,7 +204,7 @@
                                         class="col-form-label text-md-right">{{ __('CVV') }}</label>
 
                                     <input id="cvv" type="text"
-                                        class="form-control @error('cvv') is-invalid @enderror" name="cvv" required
+                                        class="form-control @error('cvv') is-invalid @enderror" name="cvv"
                                         autocomplete="off" maxlength="4" placeholder="1234" maxlength="4">
 
                                     @error('cvv')
