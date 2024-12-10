@@ -121,10 +121,10 @@ class OrderController extends Controller
             }
             if($request->status == OrderStatus::CONFIRMED){
                 $systemSetting = SystemSetting::first();
-                Mail::to('mr7517218@gmail.com')->send(new OrderConfirmMail($order, $systemSetting));
+                Mail::to($order->email)->send(new OrderConfirmMail($order, $systemSetting));
             }
             if ($request->status == OrderStatus::CANCELED) {
-                Mail::to('mr7517218@gmail.com')->send(new OrderCancelMail($order));
+                Mail::to($order->email)->send(new OrderCancelMail($order));
                 foreach ($order->orderItems as $orderItem) {
                     $orderItem->product->quantity = $orderItem->product->quantity + $orderItem->quantity;
                     Product::find($orderItem->product_id)->update([
@@ -239,7 +239,7 @@ class OrderController extends Controller
     {
         $order = Order::with('orderItems')->findOrFail($id);
         $systemSetting = SystemSetting::first();
-        Mail::to('mr7517218@gmail.com')->send(new QuantityUpdateMail($order, $systemSetting));
+        Mail::to($order->email)->send(new QuantityUpdateMail($order, $systemSetting));
         flash()->success('Email sent successfully! and sent updated quantity mail message to customer.');
         return redirect()->back();
     }
@@ -249,7 +249,7 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
         $order->status = OrderStatus::CANCELED;
         $order->save();
-        Mail::to('mr7517218@gmail.com')->send(new OrderCancelMail($order));
+        Mail::to($order->email)->send(new OrderCancelMail($order));
         foreach ($order->orderItems as $orderItem) {
             $orderItem->product->quantity = $orderItem->product->quantity + $orderItem->quantity;
             Product::find($orderItem->product_id)->update([
