@@ -82,7 +82,7 @@
 <body>
     <div class="email-container">
         <div class="header">
-            <h1>Welcome Aboard!</h1>
+            <h1>Welcome to Bulksail!</h1>
             <p>Your journey starts here 🚀</p>
         </div>
         <div class="content">

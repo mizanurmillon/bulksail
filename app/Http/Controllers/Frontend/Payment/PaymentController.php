@@ -13,6 +13,7 @@ use App\Models\SpecialCart;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use net\authorize\api\constants\ANetEnvironment;
 use net\authorize\api\contract\v1 as AnetAPI;
 use net\authorize\api\controller as AnetController;
@@ -56,6 +57,7 @@ class PaymentController extends Controller
      */
     public function processPayment(Request $request): RedirectResponse
     {
+
         $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'required',
@@ -75,8 +77,10 @@ class PaymentController extends Controller
         if ($special_cart_total) {
             $total = $special_cart_total;
         } else {
-            $total = Cart::total();
+            $total = floatval(str_replace(',', '', Cart::total()));
         }
+        // dd($total);
+        DB::beginTransaction();
         // order table update
         $order = new Order;
         $order->user_id = Auth::user()->id;
@@ -99,19 +103,16 @@ class PaymentController extends Controller
             'order_id' => $order->id,
             'content' => 'Order Created'
         ]);
-
-        // Process order items
         $this->processOrderItems($order, $request);
-
-        // Process payment (authorize only)
         $paymentStatus = $this->processPaymentTransaction($request, $total);
-
-        // Return response based on payment status
         if ($paymentStatus['success']) {
-            // Payment is authorized, but not captured. Admin must approve the order.
+            DB::commit();
+            Cart::destroy();
+            SpecialCart::where('special_order_id', $request->special_order)->delete();
             return back()->with('success', 'Payment authorized successfully! Admin will approve the order.');
         } else {
-            return back()->with('error', 'Payment failed: ' . $paymentStatus['message']);
+            DB::rollBack();
+            return back()->with('error', 'Payment failed! ' . $paymentStatus['message']);
         }
     }
 
@@ -146,40 +147,34 @@ class PaymentController extends Controller
         // Execute the transaction
         $controller = new AnetController\CreateTransactionController($createTransactionRequest);
         $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
-
         // Check if response is valid
         if ($response != null) {
             $tresponse = $response->getTransactionResponse();
 
             if ($tresponse != null) {
-                // Check if the transaction was successful
                 if ($tresponse->getResponseCode() == "1") {
                     return ['success' => true, 'message' => 'Payment authorized successfully'];
                 } else {
-                    // Handle case where there are errors in the transaction
                     $errors = $tresponse->getErrors();
                     $errorMessage = $errors ? $errors[0]->getErrorText() : 'Unknown error occurred';
-                    return ['success' => false, 'message' => 'Payment failed: ' . $errorMessage];
+                    return ['success' => false, 'message' => $errorMessage];
                 }
             } else {
-                // Handle case when there is no transaction response
                 return ['success' => false, 'message' => 'Payment failed: No transaction response returned'];
             }
         } else {
-            // Handle case when the response from Authorize.Net is null (no response)
             return ['success' => false, 'message' => 'Payment failed: No response from Authorize.Net'];
         }
     }
     private function processOrderItems($order, $request)
     {
-        // Assuming you have special carts and regular carts to process
         $carts = SpecialCart::where('special_order_id', $request->special_order)->with(['special_cart_items'])->get();
 
         if ($carts) {
             foreach ($carts as $cart) {
                 foreach ($cart->special_cart_items as $item) {
                     $product = Product::find($item->product_id);
-                    // Create order item for each special cart item
+
                     $orderItem = new OrderItem();
                     $orderItem->order_id = $order->id;
                     $orderItem->product_id = $product->id;
@@ -195,7 +190,7 @@ class PaymentController extends Controller
         $items = Cart::content();
         foreach ($items as $item) {
             $product = Product::find($item->id);
-            // Create order item for each regular cart item
+
             $orderItem = new OrderItem();
             $orderItem->order_id = $order->id;
             $orderItem->product_id = $item->id;

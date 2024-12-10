@@ -8,6 +8,7 @@ use function Laravel\Prompts\select;
 class OrderStatus extends Enum
 {
     const PENDING = 'pending';
+    const CONFIRMED = 'confirmed';
     const PROCESSING = 'processing';
     const SHIPPED = 'shipped';
     const DELIVERED = 'delivered';
@@ -16,6 +17,7 @@ class OrderStatus extends Enum
     {
         return [
             self::PENDING    => 'yellow',
+            self::CONFIRMED  => 'blue',
             self::PROCESSING => 'blue',
             self::SHIPPED    => 'orange',
             self::DELIVERED  => 'green',

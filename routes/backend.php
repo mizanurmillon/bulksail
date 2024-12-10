@@ -42,15 +42,6 @@ use Illuminate\Support\Facades\Route;
 
 
 
-
-
-
-
-
-
-
-
-
 Route::get('dashboard', [DashboardController::class, 'index'])->middleware(['auth:web', 'admin'])->name('dashboard');
 Route::post('/notifications/{notificationId}/read', [DashboardController::class, 'markAsRead'])->name('notifications.markAsRead');
 Route::post('/notifications/mark-all-read', [DashboardController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
@@ -108,6 +99,16 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::post('/generate-purchase-order', [OrderController::class, 'generatePO'])->name('generatePO');
      Route::get('/order/show/{id}', [OrderController::class, 'show'])->name('orders.show');
      Route::post('/order/note/{id}', [OrderController::class, 'note'])->name('order.note');
+
+     Route::patch('/update-quantity/{id}', [OrderController::class, 'updateQuantity'])->name('update.quantity');
+     Route::post('/order/confirm/{id}', [OrderController::class, 'confirmOrder'])->name('order.confirm');
+     Route::post('/order/cancel/{id}', [OrderController::class, 'cancelOrder'])->name('orders.cancel');
+
+     //user order confirm routes require
+     Route::get('/confirm/{id}', [OrderController::class, 'confirmUserOrder'])->name('confirm');
+     Route::get('/cancel/{id}', [OrderController::class, 'cancelUserOrder'])->name('cancel');
+
+     Route::post('/order.send-email/{id}', [OrderController::class, 'sendEmail'])->name('order.send-email');
 
  });
 
@@ -189,23 +190,8 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
 
 
 });
-
-
-
-
-
-
-
-
-
-
-
 //Settings Routes
 Route::controller(ProfileController::class)->group(function () {
-
-    Route::get('/profile/index', 'index')->name('profile.index');
-
-    Route::post('/profile/update', 'update')->name('profile.update');
 
     Route::post('/profile/password', 'updatePassword')->name('profile.password');
     Route::post('/profilePicture/update', 'UpdateProfilePicture')->name('profilePicture.update');

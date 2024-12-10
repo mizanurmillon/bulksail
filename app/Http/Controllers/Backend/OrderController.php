@@ -4,17 +4,21 @@ namespace App\Http\Controllers\Backend;
 
 use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
-
+use App\Mail\OrderCancelMail;
+use App\Mail\OrderConfirmMail;
+use App\Mail\QuantityUpdateMail;
 use App\Models\Order;
-use App\Models\OrderItem;
 
+use App\Models\OrderItem;
 use App\Models\OrderStatusHistory;
 use App\Models\Product;
 use App\Models\Supplier;
-use Barryvdh\DomPDF\Facade\Pdf;
 
+use App\Models\SystemSetting;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Yajra\DataTables\Facades\DataTables;
 
 
@@ -92,23 +96,37 @@ class OrderController extends Controller
     public function changeStatus(Request $request, $id)
     {
         $request->validate([
-            'status'=>'required|in:'.implode(',',OrderStatus::keys()),
+            'status' => 'required|in:' . implode(',', OrderStatus::keys()),
         ]);
         try {
             $statusDescription = match ($request->status) {
                 OrderStatus::PENDING => 'Order has been created and is pending.',
+                OrderStatus::CONFIRMED => 'Order has been confirmed.',
                 OrderStatus::PROCESSING => 'Order is being processed.',
                 OrderStatus::SHIPPED => 'Order has been shipped.',
                 OrderStatus::DELIVERED => 'Order has been delivered',
                 OrderStatus::CANCELED => 'Order has been canceled.',
                 default => 'Status updated.',
             };
-            $order = Order::with('user','orderItems')->findOrFail($id);
-            if (empty($order)) return response()->json(['message'=>'Order not found'],404);
+            $order = Order::with('user', 'orderItems')->findOrFail($id);
+            if (empty($order)) return response()->json(['message' => 'Order not found'], 404);
             $order->status = $request->status;
-            if($request->status == OrderStatus::DELIVERED){
+            if ($request->status == OrderStatus::DELIVERED) {
                 foreach ($order->orderItems as $orderItem) {
                     $orderItem->product->quantity = $orderItem->product->quantity - $orderItem->quantity;
+                    Product::find($orderItem->product_id)->update([
+                        'quantity' => $orderItem->product->quantity,
+                    ]);
+                }
+            }
+            if($request->status == OrderStatus::CONFIRMED){
+                $systemSetting = SystemSetting::first();
+                Mail::to('mr7517218@gmail.com')->send(new OrderConfirmMail($order, $systemSetting));
+            }
+            if ($request->status == OrderStatus::CANCELED) {
+                Mail::to('mr7517218@gmail.com')->send(new OrderCancelMail($order));
+                foreach ($order->orderItems as $orderItem) {
+                    $orderItem->product->quantity = $orderItem->product->quantity + $orderItem->quantity;
                     Product::find($orderItem->product_id)->update([
                         'quantity' => $orderItem->product->quantity,
                     ]);
@@ -117,17 +135,17 @@ class OrderController extends Controller
             $order->save();
 
             OrderStatusHistory::create([
-                'order_id'=>$order->id,
+                'order_id' => $order->id,
                 'content' => $statusDescription
             ]);
             return response()->json([
                 'status' => $order->status,
-                'message'=>'Status updated successfully.'
+                'message' => 'Status updated successfully.'
             ]);
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return response()->json([
-                'message'=>$exception->getMessage()
-            ],500);
+                'message' => $exception->getMessage()
+            ], 500);
         }
     }
 
@@ -158,9 +176,9 @@ class OrderController extends Controller
 
     public function show($id)
     {
-        $order = Order::with('user')->with(['payments', 'orderItems', 'orderStatusHistories','notes','location','country_name','state_name','city_name'])->findOrFail($id);
+        $order = Order::with('user')->with(['payments', 'orderItems', 'orderStatusHistories', 'notes', 'location', 'country_name', 'state_name', 'city_name'])->findOrFail($id);
         // dd($order->country_name);
-        if (empty($order)){
+        if (empty($order)) {
             abort(404);
         }
         return view('backend.layouts.order.show', compact('order'));
@@ -174,10 +192,119 @@ class OrderController extends Controller
 
         $order = Order::findOrFail($id);
         $order->notes()->create([
-            'description'=>$request->note,
+            'description' => $request->note,
         ]);
         flash()->success("Note added successfully");
         return redirect()->back();
+    }
 
+
+    public function updateQuantity(Request $request, $id)
+    {
+        // dd($request->all());
+        $validated = $request->validate([
+            'quantity' => 'required|integer|min:1',
+        ]);
+
+        try {
+            $item = OrderItem::with('order', 'product')->findOrFail($id);
+            $item->quantity = $validated['quantity'];
+            $item->save();
+
+            $totalPrice = $item->price * $validated['quantity'] ;
+
+            // update order table total price
+
+            $order = $item->order;
+            $order->total_amount = $totalPrice ;
+            $order->save();
+
+            // Recalculate total price
+            $totalQuantity = $order->orderItems->sum('quantity');
+            return response()->json([
+                'success' => true,
+                'message' => 'Quantity updated successfully!',
+                'totalPrice' => $totalPrice,
+                'totalQuantity' => $totalQuantity
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    public function sendEmail($id)
+    {
+        $order = Order::with('orderItems')->findOrFail($id);
+        $systemSetting = SystemSetting::first();
+        Mail::to('mr7517218@gmail.com')->send(new QuantityUpdateMail($order, $systemSetting));
+        flash()->success('Email sent successfully! and sent updated quantity mail message to customer.');
+        return redirect()->back();
+    }
+
+    public function cancelOrder($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = OrderStatus::CANCELED;
+        $order->save();
+        Mail::to('mr7517218@gmail.com')->send(new OrderCancelMail($order));
+        foreach ($order->orderItems as $orderItem) {
+            $orderItem->product->quantity = $orderItem->product->quantity + $orderItem->quantity;
+            Product::find($orderItem->product_id)->update([
+                'quantity' => $orderItem->product->quantity,
+            ]);
+        }
+        OrderStatusHistory::create([
+            'order_id' => $order->id,
+            'content' => 'Order has been canceled.'
+        ]);
+        return response()->json([
+            'success' => true,
+            'order_status' => $order->status,
+            'message' => 'Order canceled successfully.'
+        ]);
+    }
+
+    public function confirmOrder($id)
+    {
+        $systemSetting = SystemSetting::first();
+        $order = Order::with('orderItems')->findOrFail($id);
+        $order->status = OrderStatus::CONFIRMED;
+        $order->save();
+        Mail::to('mr7517218@gmail.com')->send(new OrderConfirmMail($order, $systemSetting));
+        OrderStatusHistory::create([
+            'order_id' => $order->id,
+            'content' => 'Order has been confirmed.'
+        ]);
+        flash()->success('Order confirmed successfully');
+        return redirect()->back();
+    }
+
+    public function confirmUserOrder($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = OrderStatus::CONFIRMED;
+        $order->save();
+        OrderStatusHistory::create([
+            'order_id' => $order->id,
+            'content' => 'Order has been confirmed.'
+        ]);
+        flash()->success('Order confirmed successfully');
+        return to_route('home');
+    }
+
+    public function cancelUserOrder($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = OrderStatus::CANCELED;
+        $order->save();
+        OrderStatusHistory::create([
+            'order_id' => $order->id,
+            'content' => 'Order has been canceled.'
+        ]);
+        flash()->success('Order canceled successfully');
+        return to_route('home');
     }
 }

@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('postal_code')->nullable();
             $table->string('country')->nullable();
             $table->string('total_amount');
-            $table->enum('status', ['new','pending', 'delivered', 'canceled','processing','shipped'])->default('new');
+            $table->enum('status', ['confirmed','pending', 'delivered', 'canceled','processing','shipped'])->default('pending');
             $table->timestamps();
         });
     }
