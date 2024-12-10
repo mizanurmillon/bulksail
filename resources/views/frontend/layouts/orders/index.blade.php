@@ -46,12 +46,14 @@
                                         <td>
                                             @if($order->status == 'pending')
                                             <span class="badge badge-warning bg-warning">Pending</span>
+                                            @elseif($order->status == 'confirmed')
+                                            <span class="badge badge-success bg-success">Confirmed</span>
                                             @elseif($order->status == 'processing')
                                             <span class="badge badge-primary bg-primary">Processing</span>
-                                            @elseif($order->status == 'delivered')
-                                            <span class="badge badge-success bg-success">Delivered</span>
                                             @elseif($order->status == 'shipped')
                                             <span class="badge badge-info bg-info">Shipped</span>
+                                            @elseif($order->status == 'delivered')
+                                            <span class="badge badge-success bg-success">Delivered</span>
                                             @elseif($order->status == 'canceled')
                                             <span class="badge badge-danger bg-danger">Canceled</span>
                                             @else
