@@ -122,7 +122,7 @@
                             <form method="POST" action="{{ route('order.send-email', $order->id) }}">
                                 @csrf
                                 <button type="submit" class="btn btn-info btn-sm float-end mt-2"
-                                    style="border: none"><i class='bx bx-mail-send'></i> Send Mail</button>
+                                    style="border: none"><i class='bx bx-mail-send'></i> Change Quantity Order Send Mail</button>
                             </form>
                         </div>
                         <hr>

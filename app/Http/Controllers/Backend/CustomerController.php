@@ -100,7 +100,11 @@ class CustomerController extends Controller
                     $status = '<span class="badge badge-danger bg-danger">Unknown</span>';
                    if($data->status == 'pending'){
                         $status = '<span class="badge badge-warning bg-warning">Pending</span>';
-                   }elseif($data->status == 'processing'){
+                    }
+                    elseif($data->status == 'confirmed'){
+                            $status = '<span class="badge badge-info bg-info">Confirmed</span>';
+                    }
+                    elseif($data->status == 'processing'){
                         $status = '<span class="badge badge-primary bg-primary">Processing</span>';
                    }elseif($data->status == 'delivered'){
                         $status = '<span class="badge badge-success bg-success">Delivered</span>';

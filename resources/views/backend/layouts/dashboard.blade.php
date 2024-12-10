@@ -128,6 +128,8 @@
                           <td>
                             @if($order->status == 'pending')
                             <span class="badge bg-label-warning me-1">Pending</span>
+                            @elseif($order->status == 'confirmed')
+                            <span class="badge bg-label-success me-1">Confirmed</span>
                             @elseif($order->status == 'processing')
                             <span class="badge bg-label-primary me-1">Processing</span>
                             @elseif($order->status == 'delivered')
