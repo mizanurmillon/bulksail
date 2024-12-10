@@ -104,7 +104,7 @@ class PaymentController extends Controller
             'content' => 'Order Created'
         ]);
         $this->processOrderItems($order, $request);
-        $paymentStatus = $this->processPaymentTransaction($request, $total);
+        $paymentStatus = $this->processPaymentTransaction($request, $total, $order);
         if ($paymentStatus['success']) {
             DB::commit();
             Cart::destroy();
@@ -116,8 +116,10 @@ class PaymentController extends Controller
         }
     }
 
-    private function processPaymentTransaction($request, $total)
+    private function processPaymentTransaction($request, $total, $order)
     {
+
+        // dd($order);
         // Merchant authentication setup
         $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
         $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
@@ -137,6 +139,9 @@ class PaymentController extends Controller
         $transactionRequestType->setTransactionType("authOnlyTransaction");  // Authorization only
         $transactionRequestType->setAmount($total);  // Amount to be authorized
         $transactionRequestType->setPayment($payment);
+        // dd($transactionRequestType);
+
+
 
         // Create transaction request
         $createTransactionRequest = new AnetAPI\CreateTransactionRequest();
@@ -144,9 +149,22 @@ class PaymentController extends Controller
         $createTransactionRequest->setRefId("ref" . time());
         $createTransactionRequest->setTransactionRequest($transactionRequestType);
 
+        // dd($createTransactionRequest);
+
         // Execute the transaction
         $controller = new AnetController\CreateTransactionController($createTransactionRequest);
         $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
+
+        // $payment = new Payment();
+        // $payment->user_id = Auth::user()->id;
+        // $payment->order_id = $order->id;
+        // $payment->amount = $total;
+        // $payment->status = $transactionRequestType['transactionType'] == "authOnlyTransaction"? 'pending' : '';
+        // $payment->payment_method = $createTransactionRequest['accountType'];
+        // $payment->save();
+
+
+        dd($response);
         // Check if response is valid
         if ($response != null) {
             $tresponse = $response->getTransactionResponse();
