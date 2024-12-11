@@ -271,6 +271,23 @@ class OrderController extends Controller
     {
         $systemSetting = SystemSetting::first();
         $order = Order::with('orderItems')->findOrFail($id);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         $order->status = OrderStatus::CONFIRMED;
         $order->save();
         Mail::to('mr7517218@gmail.com')->send(new OrderConfirmMail($order, $systemSetting));

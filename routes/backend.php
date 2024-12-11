@@ -101,7 +101,10 @@ Route::middleware(['auth:web', 'admin'])->prefix('admin')->group(function () {
      Route::post('/order/note/{id}', [OrderController::class, 'note'])->name('order.note');
 
      Route::patch('/update-quantity/{id}', [OrderController::class, 'updateQuantity'])->name('update.quantity');
+
      Route::post('/order/confirm/{id}', [OrderController::class, 'confirmOrder'])->name('order.confirm');
+
+
      Route::post('/order/cancel/{id}', [OrderController::class, 'cancelOrder'])->name('orders.cancel');
 
      //user order confirm routes require
