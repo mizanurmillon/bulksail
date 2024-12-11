@@ -155,13 +155,7 @@ class PaymentController extends Controller
         $controller = new AnetController\CreateTransactionController($createTransactionRequest);
         $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
 
-        // $payment = new Payment();
-        // $payment->user_id = Auth::user()->id;
-        // $payment->order_id = $order->id;
-        // $payment->amount = $total;
-        // $payment->status = $transactionRequestType['transactionType'] == "authOnlyTransaction"? 'pending' : '';
-        // $payment->payment_method = $createTransactionRequest['accountType'];
-        // $payment->save();
+
 
 
         // dd($response);
