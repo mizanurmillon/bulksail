@@ -161,8 +161,8 @@
                             <input type="hidden" name="order_id" value="{{ $order->id }}">
                             <button type="submit" class="btn btn-primary float-end ml-3" style="margin-left: 1rem">Confirm
                                 Order</button>
-                            <button type="button" class="btn btn-danger float-end mr-2"
-                                onclick="cancelOrder({{ $order->id }})">Cancel Order</button>
+                            <button {{ $order->status == 'canceled' ? 'disabled' : '' }} type="button" class="btn btn-danger float-end mr-2"
+                                onclick="cancelOrder({{ $order->id }})">  Cancel Order</button>
                         </form>
                         <div class="mt-4">
                             <h4>Notes:</h4>

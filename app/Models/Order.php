@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['user_id', 'order_number','name', 'email', 'phone', 'address', 'city', 'island', 'state', 'postal_code', 'country','total_amount', 'status','location_id','country_id','state_id','city_id'];
+    protected $fillable = ['user_id', 'order_number','name', 'email', 'phone', 'address', 'city', 'island', 'state', 'postal_code', 'country','total_amount', 'status','location_id','country_id','state_id','city_id','transaction_id'];
 
     public function location(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

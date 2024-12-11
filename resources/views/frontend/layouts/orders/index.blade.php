@@ -8,7 +8,7 @@
 
     <!-- All custom CSS Links -->
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/helper.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/commons.css') }}" />
+    <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/common.css') }}" />
     <link rel="stylesheet" type="text/css" href="{{ asset('frontend/assets/css/tarek.css') }}" />
 @endpush
 
