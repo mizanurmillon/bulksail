@@ -22,12 +22,11 @@
         <div class="carousel-inner">
             <div class="carousel-item active">
                 <img src="{{ asset('frontend/assets/images/banner-img-1.png') }}" class="banner-img  w-100" alt="banner">
-                <img src="{{ asset('frontend/assets/images/mobile-banner-2.png') }}" class="mobile-banner-img  w-100"
-                    alt="banner">
+                <img src="{{ asset('frontend/assets/images/mobile-banner-2.png') }}" class="mobile-banner-img  w-100" alt="banner">
                 <div class="banner-section-btn">
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-desktop">Create Your Free Account Today</a>
                     @endauth
                 </div>
                 <div class="banner-mobile-content">
@@ -38,22 +37,21 @@
                     </p>
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-mobile">Create Your Free Account Today</a>
                     @endauth
                 </div>
             </div>
             <div class="carousel-item">
                 <!-- <img src="{{ asset('frontend/assets/images/banner-img-2.png') }}" class="d-block w-100" alt="banner">
-                    <div class="banner-section-btn">
-                      <a href="#all-products" class="section-btn">Explore New Products And Savings Now</a>
-                    </div> -->
+                <div class="banner-section-btn">
+                  <a href="#all-products" class="section-btn">Explore New Products And Savings Now</a>
+                </div> -->
                 <img src="{{ asset('frontend/assets/images/banner-img-2.png') }}" class="banner-img  w-100" alt="banner">
-                <img src="{{ asset('frontend/assets/images/mobile-banner-3.png') }}" class="mobile-banner-img  w-100"
-                    alt="banner">
+                <img src="{{ asset('frontend/assets/images/mobile-banner-3.png') }}" class="mobile-banner-img  w-100" alt="banner">
                 <div class="banner-section-btn">
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-desktop">Create Your Free Account Today</a>
                     @endauth
                 </div>
                 <div class="banner-mobile-content">
@@ -65,22 +63,21 @@
                     </p>
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-mobile">Create Your Free Account Today</a>
                     @endauth
                 </div>
             </div>
             <div class="carousel-item">
                 <!-- <img src="{{ asset('frontend/assets/images/banner-img-3.png') }}" class="d-block w-100" alt="banner">
-                    <div class="banner-section-btn">
-                      <a href="./special-order.html" class="section-btn">Submit Your Special Order Today</a>
-                    </div> -->
+                <div class="banner-section-btn">
+                  <a href="./special-order.html" class="section-btn">Submit Your Special Order Today</a>
+                </div> -->
                 <img src="{{ asset('frontend/assets/images/banner-img-3.png') }}" class="banner-img  w-100" alt="banner">
-                <img src="{{ asset('frontend/assets/images/mobile-banner-4.png') }}" class="mobile-banner-img  w-100"
-                    alt="banner">
+                <img src="{{ asset('frontend/assets/images/mobile-banner-4.png') }}" class="mobile-banner-img  w-100" alt="banner">
                 <div class="banner-section-btn">
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-desktop">Create Your Free Account Today</a>
                     @endauth
                 </div>
                 <div class="banner-mobile-content">
@@ -96,23 +93,19 @@
                     </p>
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-mobile">Create Your Free Account Today</a>
                     @endauth
                 </div>
             </div>
             <div class="carousel-item">
                 <!-- <img src="{{ asset('frontend/assets/images/banner-img-4.png') }}" class="d-block w-100" alt="banner">
-                    <div class="banner-section-btn">
-                      <a href="./how-works.html" class="section-btn">Learn More About Our Seamless Delivery</a>
-                    </div> -->
-                <img src="{{ asset('frontend/assets/images/banner-img-4.png') }}" class="banner-img  w-100" alt="banner">
-                <img src="{{ asset('frontend/assets/images/mobile-banner-5.png') }}" class="mobile-banner-img  w-100"
-                    alt="banner">
                 <div class="banner-section-btn">
-                    @auth
-                    @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
-                    @endauth
+                  <a href="./how-works.html" class="section-btn">Learn More About Our Seamless Delivery</a>
+                </div> -->
+                <img src="{{ asset('frontend/assets/images/banner-img-4.png') }}" class="banner-img  w-100" alt="banner">
+                <img src="{{ asset('frontend/assets/images/mobile-banner-5.png') }}" class="mobile-banner-img  w-100" alt="banner">
+                <div class="banner-section-btn">
+                    <a href="{{ route('register') }}" class="section-btn banner-action-desktop">Create Your Free Account Today</a>
                 </div>
                 <div class="banner-mobile-content">
                     <h2>We Handle the Logistics and Duties</h2>
@@ -122,7 +115,7 @@
                     </p>
                     @auth
                     @else
-                        <a href="{{ route('register') }}" class="section-btn">Create Your Free Account Today</a>
+                    <a href="{{ route('register') }}" class="section-btn banner-action-mobile">Create Your Free Account Today</a>
                     @endauth
                 </div>
             </div>
