@@ -118,7 +118,7 @@ class PaymentController extends Controller
 
     private function processPaymentTransaction($request, $total)
     {
-
+        // dd($total);
         // dd($order);
         // Merchant authentication setup
         $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
