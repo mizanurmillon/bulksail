@@ -104,7 +104,7 @@ class PaymentController extends Controller
             'content' => 'Order Created'
         ]);
         $this->processOrderItems($order, $request);
-        $paymentStatus = $this->processPaymentTransaction($request, $total, $order);
+        $paymentStatus = $this->processPaymentTransaction($request, $total);
         if ($paymentStatus['success']) {
             DB::commit();
             Cart::destroy();
@@ -116,7 +116,7 @@ class PaymentController extends Controller
         }
     }
 
-    private function processPaymentTransaction($request, $total, $order)
+    private function processPaymentTransaction($request, $total)
     {
 
         // dd($order);
@@ -164,7 +164,7 @@ class PaymentController extends Controller
         // $payment->save();
 
 
-        dd($response);
+        // dd($response);
         // Check if response is valid
         if ($response != null) {
             $tresponse = $response->getTransactionResponse();
