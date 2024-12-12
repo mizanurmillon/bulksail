@@ -399,12 +399,4 @@
         }
         return false;
     }
-
-    {{-- document.addEventListener('DOMContentLoaded',function (){ --}}
-    {{--    @if (app()->getLocale() === 'es') --}}
-    {{--        doGTranslate('en|es'); --}}
-    {{--    @else --}}
-    {{--        doGTranslate('es|en'); --}}
-    {{--    @endif --}}
-    {{-- }) --}}
 </script>
