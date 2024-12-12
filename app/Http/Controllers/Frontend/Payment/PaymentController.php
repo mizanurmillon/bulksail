@@ -109,7 +109,7 @@ class PaymentController extends Controller
             DB::commit();
             Cart::destroy();
             SpecialCart::where('special_order_id', $request->special_order)->delete();
-            return back()->with('success', 'Payment authorized successfully! Admin will approve the order.');
+            return redirect()->route('home')->with('success', 'Payment authorized successfully! Admin will approve the order.');
         } else {
             DB::rollBack();
             return back()->with('error', 'Payment failed! ' . $paymentStatus['message']);
