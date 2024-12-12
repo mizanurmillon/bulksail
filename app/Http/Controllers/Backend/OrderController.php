@@ -94,196 +94,170 @@ class OrderController extends Controller
         }
         return view('backend.layouts.order.index');
     }
-
     public function changeStatus(Request $request, $id)
     {
         $request->validate([
             'status' => 'required|in:' . implode(',', OrderStatus::keys()),
         ]);
+
         try {
-            $statusDescription = match ($request->status) {
-                OrderStatus::PENDING => 'Order has been created and is pending.',
-                OrderStatus::CONFIRMED => 'Order has been confirmed.',
-                OrderStatus::PROCESSING => 'Order is being processed.',
-                OrderStatus::SHIPPED => 'Order has been shipped.',
-                OrderStatus::DELIVERED => 'Order has been delivered',
-                OrderStatus::CANCELED => 'Order has been canceled.',
-                default => 'Status updated.',
-            };
+            // Find order
             $order = Order::with('user', 'orderItems')->findOrFail($id);
-            if (empty($order)) return response()->json(['message' => 'Order not found'], 404);
+
+            // Fetch status description
+            $statusDescription = $this->getStatusDescription($request->status);
+
+            // Handle status-specific logic
+            switch ($request->status) {
+                case OrderStatus::DELIVERED:
+                    $this->handleDeliveredStatus($order);
+                    break;
+
+                case OrderStatus::CONFIRMED:
+                    $this->handleConfirmedStatus($order);
+                    break;
+
+                case OrderStatus::CANCELED:
+                    $this->handleCanceledStatus($order);
+                    break;
+            }
+
+            // Save updated status
             $order->status = $request->status;
-            if ($request->status == OrderStatus::DELIVERED) {
-                foreach ($order->orderItems as $orderItem) {
-                    $orderItem->product->quantity = $orderItem->product->quantity - $orderItem->quantity;
-                    Product::find($orderItem->product_id)->update([
-                        'quantity' => $orderItem->product->quantity,
-                    ]);
-                }
-            }
-            if ($request->status == OrderStatus::CONFIRMED) {
-                $systemSetting = SystemSetting::first();
-                $order = Order::with('orderItems')->findOrFail($id);
-
-                if (!$order->transaction_id) {
-                    return back()->with('error', 'No transaction ID found for this order.');
-                }
-
-                // Merchant authentication setup
-                $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
-                $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
-                $merchantAuthentication->setTransactionKey(env('AUTHORIZENET_TRANSACTION_KEY'));
-
-                // Create capture request
-                $transactionRequestType = new AnetAPI\TransactionRequestType();
-                $transactionRequestType->setTransactionType("priorAuthCaptureTransaction");
-                $transactionRequestType->setAmount($order->total_amount);
-                $transactionRequestType->setRefTransId($order->transaction_id);
-
-                // Create the transaction request
-                $createTransactionRequest = new AnetAPI\CreateTransactionRequest();
-                $createTransactionRequest->setMerchantAuthentication($merchantAuthentication);
-                $createTransactionRequest->setRefId("ref" . time());
-                $createTransactionRequest->setTransactionRequest($transactionRequestType);
-
-                // Execute the transaction
-                $controller = new AnetController\CreateTransactionController($createTransactionRequest);
-                $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
-
-                // Check if the response is valid
-                if ($response != null) {
-                    $tresponse = $response->getTransactionResponse();
-
-                    if ($tresponse != null) {
-                        if ($tresponse->getResponseCode() == "1") {
-                            // Update order status to 'completed'
-                            $order->status = OrderStatus::CONFIRMED;
-                            $order->save();
-                            Mail::to($order->email)->send(new OrderConfirmMail($order, $systemSetting));
-                            OrderStatusHistory::create([
-                                'order_id' => $order->id,
-                                'content' => 'Order has been confirmed.'
-                            ]);
-                            return response()->json([
-                                'success' => true,
-                                'order_status' => $order->status,
-                                'message' => 'Order confirmed successfully.'
-                            ]);
-
-                        } else {
-                            $errors = $tresponse->getErrors();
-                            $errorMessage = $errors ? $errors[0]->getErrorText() : 'Unknown error occurred';
-                            // return back()->with('error', 'Capture failed! ' . $errorMessage);
-                            return response()->json([
-                                'success' => false,
-                                'error' => 'Capture failed!: ' . $errorMessage
-                            ]);
-                        }
-                    } else {
-                        return response()->json([
-                            'success' => false,
-                            'message' => 'Invalid response from Authorize.Net'
-                        ]);
-                    }
-                } else {
-                    return response()->json([
-                        'success' => false,
-                        'message' => 'Invalid response from Authorize.Net'
-                    ]);
-                }
-            }
-            if ($request->status == OrderStatus::CANCELED) {
-                $order = Order::findOrFail($id);
-                if (!$order->transaction_id) {
-                    return back()->with('error', 'No transaction ID found for this order.');
-                }
-                // Merchant authentication setup
-                $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
-                $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
-                $merchantAuthentication->setTransactionKey(env('AUTHORIZENET_TRANSACTION_KEY'));
-
-                // Create void request
-                $transactionRequestType = new AnetAPI\TransactionRequestType();
-                $transactionRequestType->setTransactionType("voidTransaction");
-                $transactionRequestType->setRefTransId($order->transaction_id);
-
-                // Create the transaction request
-                $createTransactionRequest = new AnetAPI\CreateTransactionRequest();
-                $createTransactionRequest->setMerchantAuthentication($merchantAuthentication);
-                $createTransactionRequest->setRefId("ref" . time());
-                $createTransactionRequest->setTransactionRequest($transactionRequestType);
-
-                // Execute the transaction
-                $controller = new AnetController\CreateTransactionController($createTransactionRequest);
-                $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
-
-                // Check if the response is valid
-                if ($response != null) {
-                    $tresponse = $response->getTransactionResponse();
-
-                    if ($tresponse != null) {
-                        if ($tresponse->getResponseCode() == "1") {
-                            // Update order status to 'cancelled'
-                            $order->status = OrderStatus::CANCELED;
-                            $order->save();
-
-                            // Log order history
-                            OrderStatusHistory::create([
-                                'order_id' => $order->id,
-                                'content' => 'Order has been cancelled. Authorization voided successfully.',
-                            ]);
-
-                            Mail::to($order->email)->send(new OrderCancelMail($order));
-                            foreach ($order->orderItems as $orderItem) {
-                                $orderItem->product->quantity = $orderItem->product->quantity + $orderItem->quantity;
-                                Product::find($orderItem->product_id)->update([
-                                    'quantity' => $orderItem->product->quantity,
-                                ]);
-                            }
-
-                            return response()->json([
-                                'success' => true,
-                                'order_status' => $order->status,
-                                'message' => 'Order cancelled and payment voided successfully.'
-                            ]);
-                            // return back()->with('success', 'Order cancelled and payment voided successfully.');
-                        } else {
-                            $errors = $tresponse->getErrors();
-                            $errorMessage = $errors ? $errors[0]->getErrorText() : 'Unknown error occurred';
-                            return response()->json([
-                                'success' => false,
-                                'error' => 'Void failed: ' . $errorMessage
-                            ]);
-                        }
-                    } else {
-                        return response()->json([
-                            'success' => false,
-                            'error' => 'Void failed: No transaction response received'
-                        ]);
-                    }
-                } else {
-                    return response()->json([
-                        'success' => false,
-                        'error' => 'Void failed: No response from Authorize.Net'
-                    ]);
-                }
-            }
             $order->save();
 
+            // Record status change in history
             OrderStatusHistory::create([
                 'order_id' => $order->id,
-                'content' => $statusDescription
+                'content' => $statusDescription,
             ]);
+
             return response()->json([
-                'status' => $order->status,
+                'success' => true,
+                'order_status' => $order->status,
                 'message' => 'Status updated successfully.'
             ]);
         } catch (\Exception $exception) {
+            \Log::error('Error updating order status: ' . $exception->getMessage());
+
             return response()->json([
-                'message' => $exception->getMessage()
+                'success' => false,
+                'message' => $exception->getMessage(),
             ], 500);
         }
     }
+
+    /**
+     * Get status description.
+     */
+    private function getStatusDescription($status)
+    {
+        return match ($status) {
+            OrderStatus::PENDING => 'Order has been created and is pending.',
+            OrderStatus::CONFIRMED => 'Order has been confirmed.',
+            OrderStatus::PROCESSING => 'Order is being processed.',
+            OrderStatus::SHIPPED => 'Order has been shipped.',
+            OrderStatus::DELIVERED => 'Order has been delivered.',
+            OrderStatus::CANCELED => 'Order has been canceled.',
+            default => 'Status updated.',
+        };
+    }
+
+    /**
+     * Handle DELIVERED status.
+     */
+    private function handleDeliveredStatus($order)
+    {
+        foreach ($order->orderItems as $orderItem) {
+            $product = Product::find($orderItem->product_id);
+            $product->quantity -= $orderItem->quantity;
+            $product->save();
+        }
+    }
+
+    /**
+     * Handle CONFIRMED status.
+     */
+    private function handleConfirmedStatus($order)
+    {
+        if (!$order->transaction_id) {
+            throw new \Exception('No transaction ID found for this order.');
+        }
+
+        $systemSetting = SystemSetting::first();
+
+        // Merchant authentication setup
+        $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
+        $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
+        $merchantAuthentication->setTransactionKey(env('AUTHORIZENET_TRANSACTION_KEY'));
+
+        // Create capture request
+        $transactionRequestType = new AnetAPI\TransactionRequestType();
+        $transactionRequestType->setTransactionType("priorAuthCaptureTransaction");
+        $transactionRequestType->setAmount($order->total_amount);
+        $transactionRequestType->setRefTransId($order->transaction_id);
+
+        $createTransactionRequest = new AnetAPI\CreateTransactionRequest();
+        $createTransactionRequest->setMerchantAuthentication($merchantAuthentication);
+        $createTransactionRequest->setRefId("ref" . time());
+        $createTransactionRequest->setTransactionRequest($transactionRequestType);
+
+        $controller = new AnetController\CreateTransactionController($createTransactionRequest);
+        $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
+
+        if ($response && $response->getTransactionResponse() && $response->getTransactionResponse()->getResponseCode() == "1") {
+            $order->status = OrderStatus::CONFIRMED;
+            $order->save();
+
+            Mail::to($order->email)->send(new OrderConfirmMail($order, $systemSetting));
+        } else {
+            $errors = $response->getTransactionResponse()->getErrors();
+            throw new \Exception($errors[0]->getErrorText());
+        }
+    }
+
+    /**
+     * Handle CANCELED status.
+     */
+    private function handleCanceledStatus($order)
+    {
+        if (!$order->transaction_id) {
+            throw new \Exception('No transaction ID found for this order.');
+        }
+
+        // Merchant authentication setup
+        $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
+        $merchantAuthentication->setName(env('AUTHORIZENET_API_LOGIN_ID'));
+        $merchantAuthentication->setTransactionKey(env('AUTHORIZENET_TRANSACTION_KEY'));
+
+        // Create void request
+        $transactionRequestType = new AnetAPI\TransactionRequestType();
+        $transactionRequestType->setTransactionType("voidTransaction");
+        $transactionRequestType->setRefTransId($order->transaction_id);
+
+        $createTransactionRequest = new AnetAPI\CreateTransactionRequest();
+        $createTransactionRequest->setMerchantAuthentication($merchantAuthentication);
+        $createTransactionRequest->setRefId("ref" . time());
+        $createTransactionRequest->setTransactionRequest($transactionRequestType);
+
+        $controller = new AnetController\CreateTransactionController($createTransactionRequest);
+        $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::SANDBOX);
+
+        if ($response && $response->getTransactionResponse() && $response->getTransactionResponse()->getResponseCode() == "1") {
+            foreach ($order->orderItems as $orderItem) {
+                $product = Product::find($orderItem->product_id);
+                $product->quantity += $orderItem->quantity;
+                $product->save();
+            }
+
+            Mail::to($order->email)->send(new OrderCancelMail($order));
+        } else {
+            $errors = $response->getTransactionResponse()->getErrors();
+            $errorMessage = $errors ? $errors[0]->getErrorText() : 'Unknown error occurred';
+            throw new \Exception('Void failed: ' . $errorMessage);
+        }
+    }
+
 
     public function generatePO(Request $request)
     {
