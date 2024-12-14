@@ -107,21 +107,14 @@
                                                 ${{ number_format($item->price, 2) }}</td>
                                             <td class="item-subtotal">
                                                 ${{ number_format($item->quantity * $item->price, 2) }}</td>
-                                            {{--  <td>
-                                                <form method="POST" action="{{ route('order.send-email', $item->id) }}">
-                                                    @csrf
-                                                    <input type="hidden" name="order_item_id" value="{{ $item->id }}">
-                                                    <button type="submit" class="btn btn-info btn-sm"
-                                                        style="border: none"><i class='bx bx-mail-send'></i></button>
-                                                </form>
-                                            </td>  --}}
+
                                         </tr>
                                     @endforeach
                                 </tbody>
                             </table>
                             <form method="POST" action="{{ route('order.send-email', $order->id) }}">
                                 @csrf
-                                <button type="submit" class="btn btn-info btn-sm float-end mt-2"
+                                <button type="submit" {{ $order->status == 'confirmed' ? 'disabled' : '' }} {{ $order->status == 'canceled' ? 'disabled' : '' }} class="btn btn-info btn-sm float-end mt-2"
                                     style="border: none"><i class='bx bx-mail-send'></i> Change Quantity Order Send Mail</button>
                             </form>
                         </div>
@@ -159,9 +152,9 @@
                         <form action="{{ route('order.confirm', $order->id) }}" method="POST" class="mb-4">
                             @csrf
                             <input type="hidden" name="order_id" value="{{ $order->id }}">
-                            <button type="submit" class="btn btn-primary float-end ml-3" style="margin-left: 1rem">Confirm
+                            <button type="submit" {{ $order->status == 'confirmed' ? 'disabled' : '' }} {{ $order->status == 'canceled' ? 'disabled' : '' }} class="btn btn-primary float-end ml-3" style="margin-left: 1rem">Confirm
                                 Order</button>
-                            <button {{ $order->status == 'canceled' ? 'disabled' : '' }} type="button" class="btn btn-danger float-end mr-2"
+                            <button {{ $order->status == 'canceled' ? 'disabled' : '' }} {{ $order->status == 'confirmed' ? 'disabled' : '' }} type="button" class="btn btn-danger float-end mr-2"
                                 onclick="cancelOrder({{ $order->id }})">  Cancel Order</button>
                         </form>
                         <div class="mt-4">
