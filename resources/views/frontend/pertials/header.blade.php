@@ -243,11 +243,11 @@
 </header>
 
 <!-- header area starts -->
-<div style="background-color: #262E60; margin-top: -4px; " class="px-3 pt-2 pb-0 mobile-search-bar-container">
+<div style="background-color: #262E60; margin-top: -4px; padding:5px !important;" class="px-3 pt-2 pb-0 mobile-search-bar-container">
     <form action="{{ route('search') }}" method="POST">
         @csrf
         <div class="header-search-bar d-flex">
-            <input placeholder="Search...." type="search" required class="product_search text-black"
+            <input placeholder="Search...." type="search" required class="product_search"
                 name="search_value" style="max-width: 382px !important;">
             <button type="submit" class="search-icon border-0" id="search-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
