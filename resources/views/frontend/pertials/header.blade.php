@@ -243,7 +243,7 @@
 </header>
 
 <!-- header area starts -->
-<div class="px-3 pt-2 pb-0 mobile-search-bar-container">
+<div style="background-color: #262E60; margin-top: -4px; " class="px-3 pt-2 pb-0 mobile-search-bar-container">
     <form action="{{ route('search') }}" method="POST">
         @csrf
         <div class="header-search-bar d-flex">

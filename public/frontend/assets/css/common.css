@@ -1030,9 +1030,42 @@ footer {
   .mobile-header .header-search-bar input {
     width: 160px;
   }
+  .products-container {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 12px;
+    row-gap: 20px;
+  }
+  .products-container .action-btn {
+    display: flex;
+    padding: 8px 8px;
+    font-size: 13px;
+  }
+  .products-container .action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 }
 
 @media only screen and (min-width: 650px) {
+  .products-container .action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .products-container .action-btn {
+    display: flex;
+    padding: 10px 25px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid #333;
+    color: #2f2f2f;
+    font-family: Inter;
+    font-size: 14px;
+  }
   .mobile-header .header-search-bar input {
     width: auto;
   }
