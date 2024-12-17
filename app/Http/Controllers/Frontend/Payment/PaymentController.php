@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend\Payment;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PaymentHoldMail;
 use App\Models\Locations;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -10,10 +11,12 @@ use App\Models\OrderStatusHistory;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\SpecialCart;
+use App\Models\SystemSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use net\authorize\api\constants\ANetEnvironment;
 use net\authorize\api\contract\v1 as AnetAPI;
 use net\authorize\api\controller as AnetController;
@@ -109,6 +112,8 @@ class PaymentController extends Controller
             DB::commit();
             Cart::destroy();
             SpecialCart::where('special_order_id', $request->special_order)->delete();
+            $systemSetting = SystemSetting::first();
+            Mail::to($order->email)->send(new PaymentHoldMail($order, $systemSetting));
             return redirect()->route('home')->with('success', 'Payment authorized successfully! Admin will approve the order.');
         } else {
             DB::rollBack();
